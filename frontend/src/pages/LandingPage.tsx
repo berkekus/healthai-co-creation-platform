@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ROUTES } from '../constants/routes'
 import LandingFooter from '../components/layout/LandingFooter'
 import { useAuthStore } from '../store/authStore'
-import LanguageToggle from '../components/ui/LanguageToggle'
+import Navbar from '../components/layout/Navbar'
 
 // ─────────────────────────────────────────────────────────────────────
 // HEALTH AI · Co-Creation Platform — Landing (Faz 0 refresh)
@@ -21,6 +21,13 @@ import LanguageToggle from '../components/ui/LanguageToggle'
 // sits on a calm off-white surface.
 // ─────────────────────────────────────────────────────────────────────
 
+/**
+ * Landing sections that are switched off but kept: their content is not ready to
+ * stand behind (made-up upcoming features, unverified counts). Set a flag to true
+ * to bring the section back; its markup and translations are still in place.
+ */
+export const LANDING_SECTIONS = { upcoming: false, stats: false } as const
+
 // ── Icon helper ─────────────────────────────────────────────────────
 function Icon({ name, className = '', filled = false }: { name: string; className?: string; filled?: boolean }) {
   return (
@@ -33,207 +40,34 @@ function Icon({ name, className = '', filled = false }: { name: string; classNam
   )
 }
 
-// ── Logo ────────────────────────────────────────────────────────────
-function Logo({ inverted = false }: { inverted?: boolean }) {
-  // On dark sections both marks flatten to white — the EU mono-white variant.
-  const invert = inverted ? { filter: 'brightness(0) invert(1)' } : undefined
+// ── Structured collaboration: a card that opens to explain itself ──
+function StructuredCard({ title, body, tone }: { title: string; body: string; tone: 'white' | 'teal' }) {
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+  const surface = tone === 'white'
+    ? 'bg-white border border-neutral-100'
+    : 'bg-hai-teal'
   return (
-    <div className="flex items-center gap-2.5 shrink-0">
-      {/* The HealthAI lockup is ~4.6:1, so at 375px it alone fills the brand's
-          share of the nav. Below sm the Erasmus+ mark would push the wordmark
-          under the sign-up button, so it only joins from sm up. */}
-      <img
-        src="/images/erasmus-logo.png"
-        alt="Erasmus+"
-        className="hidden sm:block h-9 md:h-11 w-auto"
-        style={invert}
-      />
-      <span aria-hidden className={`hidden sm:block h-6 w-px ${inverted ? 'bg-white/30' : 'bg-neutral-200'}`} />
-      <img
-        src="/images/healthailogo.svg"
-        alt="HealthAI"
-        className="h-5 sm:h-6 md:h-7 w-auto"
-        style={invert}
-      />
-    </div>
-  )
-}
-
-// ── Top Nav ─────────────────────────────────────────────────────────
-
-/**
- * Thin vertical separator rendered between center-nav links.
- * Lives outside every `<a>`'s hover box on purpose — the rounded-lg black/5
- * wash can animate freely without ever clipping against a hard divider line.
- * `aria-hidden` so screen readers skip it.
- */
-function NavDivider() {
-  return <span aria-hidden className="mx-0.5 h-4 w-px self-center bg-neutral-200" />
-}
-
-function TopNav() {
-  const user = useAuthStore(state => state.user)
-  const { t } = useTranslation()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  const anchorLinks = [
-    { href: '#platform', label: t('landing.nav.platform') },
-    { href: '#directory', label: t('landing.nav.directory') },
-    { href: '#how',       label: t('landing.nav.how') },
-    { href: '#trust',     label: t('landing.nav.trust') },
-  ]
-
-  // Signed in, the marketing anchors and "Request Access" are the wrong offer —
-  // that button led back to account creation for someone who already has an
-  // account. Show the three places they actually came for instead.
-  const appLinks = [
-    { to: ROUTES.DASHBOARD, label: t('nav.dashboard') },
-    { to: ROUTES.POSTS,     label: t('landing.nav.findProjects') },
-    { to: ROUTES.MEETINGS,  label: t('landing.nav.myMeetingRequests') },
-  ]
-
-  return (
-    <>
-      {/* px steps down under sm: the brand mark is a fixed-ratio image now, so
-          unlike the old text wordmark it cannot reflow when the right-hand
-          cluster crowds it — the extra 16px keeps a visible gap at 375px. */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center gap-3 px-4 sm:px-6 md:px-12 py-5 bg-transparent font-body">
-        <Logo />
-
-        {/* Center pill — hidden below lg */}
-        {/* The bar is a pill, so link hovers are pills too; rounded-lg read as rectangles inside it. */}
-        <div className="hidden lg:flex items-center bg-white/25 rounded-full p-1 border border-white/40 shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
-          <div className="flex items-center bg-white rounded-full h-full">
-            {user ? (
-              <div className="flex items-center px-1">
-                {appLinks.map((link, i) => (
-                  <span key={link.to} className="flex items-center">
-                    {i > 0 && <NavDivider />}
-                    <Link to={link.to} className="text-neutral-900 font-semibold text-sm px-4 py-2 rounded-full hover:text-neutral-900 hover:bg-black/5 transition-colors duration-200 ease-in-out">{link.label}</Link>
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <>
-                <div className="flex items-center px-1">
-                  {anchorLinks.map((link, i) => (
-                    <span key={link.href} className="flex items-center">
-                      {i > 0 && <NavDivider />}
-                      <a href={link.href} className="text-neutral-900 font-semibold text-sm px-4 py-2 rounded-full hover:text-neutral-900 hover:bg-black/5 transition-colors duration-200 ease-in-out">{link.label}</a>
-                    </span>
-                  ))}
-                  <NavDivider />
-                  <Link to={ROUTES.ABOUT} className="text-neutral-900 font-semibold text-sm px-4 py-2 rounded-full hover:text-neutral-900 hover:bg-black/5 transition-colors duration-200 ease-in-out">
-                    {t('nav.about')}
-                  </Link>
-                </div>
-                <div className="pl-1.5 pr-1.5 py-1.5 border-l border-neutral-100">
-                  <Link
-                    to={user ? ROUTES.POSTS : ROUTES.REGISTER}
-                    className="inline-block bg-hai-plum text-white px-5 py-2 rounded-full font-bold text-sm shadow-[0_4px_14px_-4px_rgba(54,33,62,0.35)] hover:bg-black hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-8px_rgba(54,33,62,0.5)] active:translate-y-0 active:shadow-[0_3px_10px_-4px_rgba(54,33,62,0.3)] transition-all duration-[250ms] ease-out"
-                  >
-                    {t(user ? 'landing.nav.findProjects' : 'landing.actions.requestAccess')}
-                  </Link>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* Right cluster */}
-        <div className="flex items-center gap-2 md:gap-3">
-          {/* Signed in, the pill already carries Dashboard — a second button
-              for it here would just be the same link twice. */}
-          {!user && (
-            <>
-              <Link
-                to={ROUTES.LOGIN}
-                className="hidden sm:inline-flex text-neutral-900 font-bold text-sm px-5 py-2.5 rounded-full border border-neutral-900/30 bg-white/0 shadow-[0_2px_8px_-4px_rgba(0,0,0,0.15)] hover:bg-white/70 hover:border-neutral-900/50 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-10px_rgba(0,0,0,0.25)] active:translate-y-0 active:shadow-[0_2px_8px_-4px_rgba(0,0,0,0.15)] transition-all duration-[250ms] ease-out"
-              >
-                {t('landing.actions.signIn')}
-              </Link>
-              <Link
-                to={user ? ROUTES.POSTS : ROUTES.REGISTER}
-                className="bg-black text-white px-5 md:px-6 py-2.5 rounded-full font-bold text-sm shadow-[0_6px_18px_-8px_rgba(0,0,0,0.4)] hover:bg-neutral-800 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-10px_rgba(0,0,0,0.45)] active:translate-y-0 active:shadow-[0_4px_12px_-6px_rgba(0,0,0,0.35)] transition-all duration-[250ms] ease-out"
-              >
-                {t('landing.actions.signUp')}
-              </Link>
-            </>
-          )}
-          <LanguageToggle compact className="border-white/60 bg-white/70 shadow-[0_6px_18px_-10px_rgba(0,0,0,0.35)] hover:bg-white" />
-
-          {/* Mobile hamburger — below lg the centre pill is hidden, so this is the
-              only way to the nav; signed-in users need it just as much. */}
-          {(
-            <button
-              onClick={() => setMobileMenuOpen(o => !o)}
-              aria-label={t('landing.nav.toggleMenu')}
-              aria-expanded={mobileMenuOpen}
-              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full bg-white/70 border border-white/50 text-neutral-800 shadow-[0_4px_14px_-4px_rgba(0,0,0,0.18)] transition hover:bg-white"
-            >
-              {mobileMenuOpen
-                ? <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                : <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-              }
-            </button>
-          )}
-        </div>
-      </nav>
-
-      {/* Mobile dropdown menu — anchor links + CTA */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed top-[72px] inset-x-4 z-40 rounded-2xl bg-white/95 border border-white/60 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)] py-3 font-body">
-          {user ? (
-            appLinks.map(link => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-5 py-3 text-sm font-semibold text-neutral-800 hover:bg-black/5 transition-colors rounded-xl mx-2"
-              >
-                {link.label}
-              </Link>
-            ))
-          ) : (
-          <>
-          {anchorLinks.map(link => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-5 py-3 text-sm font-semibold text-neutral-800 hover:bg-black/5 transition-colors rounded-xl mx-2"
-            >
-              {link.label}
-            </a>
-          ))}
-          <Link
-            to={ROUTES.ABOUT}
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-5 py-3 text-sm font-semibold text-neutral-800 hover:bg-black/5 transition-colors rounded-xl mx-2"
-          >
-            {t('nav.about')}
-          </Link>
-          <div className="mx-2 mt-2 pt-2 border-t border-neutral-200 flex gap-2">
-            <Link
-              to={ROUTES.LOGIN}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center py-2.5 text-sm font-bold text-neutral-800 border border-neutral-300 rounded-full hover:bg-neutral-50 transition-colors"
-            >
-              {t('landing.actions.signIn')}
-            </Link>
-            <Link
-              to={user ? ROUTES.POSTS : ROUTES.REGISTER}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center py-2.5 text-sm font-bold bg-hai-plum text-white rounded-full hover:bg-black transition-colors"
-            >
-              {t('landing.actions.signUp')}
-            </Link>
-          </div>
-          </>
-          )}
-        </div>
+    <div className={`${surface} rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-md transition-shadow`}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(o => !o)}
+        className="w-full p-7 flex items-center justify-between gap-4 text-left group"
+      >
+        <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{title}</span>
+        {/* The icon font draws from the words "add"/"remove"; keep them out of the button's name. */}
+        <span aria-hidden="true" className="flex">
+          <Icon name={open ? 'remove' : 'add'} className={tone === 'white' ? 'text-neutral-500 group-hover:text-neutral-900 transition-colors' : 'text-neutral-900'} />
+        </span>
+      </button>
+      {open && (
+        <p id={panelId} className="px-7 pb-7 -mt-2 font-body text-base leading-relaxed text-neutral-800">
+          {body}
+        </p>
       )}
-    </>
+    </div>
   )
 }
 
@@ -507,7 +341,7 @@ export default function LandingPage() {
 
   return (
     <div className="landing-page min-h-screen flex flex-col font-body overflow-x-hidden antialiased">
-      <TopNav />
+      <Navbar variant="landing" />
 
       <main className="landing-main flex-grow pb-0 relative">
         {/* Keep the hero and long content panel in normal document flow.
@@ -738,6 +572,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
+              {LANDING_SECTIONS.stats && (
               <div className="landing-stats-grid relative z-10 mt-8 grid gap-0 overflow-hidden rounded-[18px] border shadow-[0_28px_80px_-58px_rgba(54,33,62,0.36)] md:grid-cols-2 lg:grid-cols-4">
                 {[
                   ['public', t('landing.stats.countriesValue'), t('landing.stats.countriesLabel'), t('landing.stats.countriesDesc')],
@@ -757,6 +592,7 @@ export default function LandingPage() {
                   </div>
                 ))}
               </div>
+              )}
             </div>
           </section>
 
@@ -765,7 +601,7 @@ export default function LandingPage() {
             <div className="bg-white rounded-full p-5 md:p-6 shadow-sm border border-neutral-100 flex items-center justify-between gap-4 flex-wrap">
               <h2 className="text-xl md:text-2xl font-headline font-bold text-neutral-900 ml-2 md:ml-4">{t('landing.cta.ready')}</h2>
               <Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} className="bg-hai-teal text-hai-plum px-7 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all">
-                {t(user ? 'landing.nav.findProjects' : 'landing.actions.requestAccess')}
+                {t(user ? 'landing.nav.findProjects' : 'landing.actions.signUp')}
               </Link>
             </div>
           </section>
@@ -776,7 +612,7 @@ export default function LandingPage() {
         {/* ── end hero and content group ────────── */}
 
         {/* ── HOW IT WORKS · interactive step-by-step guide ───── */}
-        <section id="how" className="w-full bg-hai-offwhite py-24 md:py-28 border-t border-neutral-200">
+        <section id="how" className="w-full bg-hai-offwhite py-24 md:py-28 border-t border-neutral-200 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
 
             {/* Section header */}
@@ -940,39 +776,16 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ── STACKED HEADLINES · guarantees ─────────────────── */}
+        {/* ── STRUCTURED COLLABORATION ──────────────────────── */}
+        {/* Carries the mint dot surface of the old GDPR headline block, which repeated the platform section. */}
         <section
           id="trust"
-          className="w-full bg-hai-mint py-6 pb-28"
+          className="w-full bg-hai-mint py-28 md:py-32 relative scroll-mt-24"
           style={{
             backgroundImage: 'radial-gradient(circle at center, rgb(var(--landing-dot) / var(--landing-dot-alpha)) 2px, transparent 2px)',
             backgroundSize: '32px 32px',
           }}
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-8 text-center flex flex-col gap-6 pt-10">
-            <div className="border-y border-hai-teal/50 py-4">
-              <h2 className="text-5xl md:text-7xl font-headline font-bold text-hai-plum tracking-normal">{t('landing.trust.gdprNative')}</h2>
-            </div>
-            <div className="border-b border-hai-teal/50 pb-4">
-              <h2 className="text-5xl md:text-7xl font-headline font-bold text-hai-plum tracking-normal">{t('landing.trust.europeanInstitutions')}</h2>
-            </div>
-            <div className="border-b border-hai-teal/50 py-8 max-w-3xl mx-auto w-full">
-              <p className="text-hai-plum font-semibold text-lg leading-relaxed">
-                {t('landing.trust.body')}
-              </p>
-            </div>
-            <div className="border-b border-hai-teal/50 pb-4">
-              <h3 className="text-5xl md:text-7xl font-headline font-bold text-hai-plum tracking-normal">{t('landing.trust.auditTrail')}</h3>
-            </div>
-            <div className="border-b border-hai-teal/50 pb-4">
-              <h3 className="text-5xl md:text-7xl font-headline font-bold text-hai-plum tracking-normal">{t('landing.trust.zeroPatientData')}</h3>
-            </div>
-          </div>
-        </section>
-
-        {/* ── STRUCTURED COLLABORATION ──────────────────────── */}
-        <section className="w-full bg-hai-offwhite py-28 md:py-32 relative">
-          <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-hai-mint to-transparent pointer-events-none" />
           <div className="max-w-5xl mx-auto px-6 md:px-8 relative z-10">
             <h2 className="text-[3rem] md:text-[5rem] font-headline font-bold landing-text tracking-normal leading-tight mb-10">
               {t('landing.structured.titleLine1')}<br />{t('landing.structured.titleLine2')}
@@ -989,21 +802,12 @@ export default function LandingPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-5">
-                <div className="bg-white rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-neutral-100 flex items-center justify-between group cursor-pointer hover:shadow-md transition-shadow">
-                  <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{t('landing.structured.directoryMatching')}</span>
-                  <Icon name="add" className="text-neutral-500 group-hover:text-neutral-900 transition-colors" />
-                </div>
-                <div className="bg-white rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-neutral-100 flex items-center justify-between group cursor-pointer hover:shadow-md transition-shadow">
-                  <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{t('landing.structured.institutionalVerification')}</span>
-                  <Icon name="add" className="text-neutral-500 group-hover:text-neutral-900 transition-colors" />
-                </div>
+                <StructuredCard tone="white" title={t('landing.structured.directoryMatching')} body={t('landing.structured.directoryMatchingDesc')} />
+                <StructuredCard tone="white" title={t('landing.structured.institutionalVerification')} body={t('landing.structured.institutionalVerificationDesc')} />
               </div>
 
               <div className="space-y-5">
-                <div className="bg-hai-teal rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] flex items-center justify-between group cursor-pointer hover:shadow-md transition-shadow h-[88px]">
-                  <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{t('landing.structured.ndaMeetingFlow')}</span>
-                  <Icon name="add" className="text-neutral-900" />
-                </div>
+                <StructuredCard tone="teal" title={t('landing.structured.ndaMeetingFlow')} body={t('landing.structured.ndaMeetingFlowDesc')} />
                 <div className="bg-hai-teal rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] flex items-center justify-between">
                   <span className="font-body text-base md:text-lg font-semibold text-neutral-900 max-w-[170px] leading-tight">{t('landing.structured.questionsPrompt')}</span>
                   <Link to={ROUTES.PRIVACY} className="bg-hai-plum text-hai-mint px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all shadow-sm whitespace-nowrap">
@@ -1015,7 +819,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ── UPCOMING FEATURES ──────────────────────────────── */}
+        {/* ── UPCOMING FEATURES (hidden: see LANDING_SECTIONS) ── */}
+        {LANDING_SECTIONS.upcoming && (
         <section className="w-full bg-hai-offwhite py-24 border-t border-neutral-200">
           <div className="max-w-5xl mx-auto px-6 md:px-8 text-center mb-14">
             <h2 className="text-[4rem] md:text-[7rem] font-headline font-bold landing-text tracking-normal leading-tight mb-4">
@@ -1043,6 +848,7 @@ export default function LandingPage() {
             ))}
           </div>
         </section>
+        )}
       </main>
 
       <LandingFooter />

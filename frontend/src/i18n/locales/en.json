@@ -9,7 +9,7 @@
   },
   "nav": {
     "dashboard": "Dashboard",
-    "browse": "Browse Posts",
+    "browse": "Find Projects",
     "meetings": "Meetings",
     "admin": "Admin",
     "home": "Home",
@@ -113,6 +113,9 @@
       "directoryMatching": "Directory & Matching",
       "institutionalVerification": "Verified Accounts",
       "ndaMeetingFlow": "NDA & Meeting Flow",
+      "directoryMatchingDesc": "Clinicians and engineers publish short, structured posts: the health domain, the expertise they need, the project stage and the commitment expected. The directory ranks posts by how well they fit your profile, so partners are found by design, not by coincidence or personal networks.",
+      "institutionalVerificationDesc": "Every account starts with a confirmed email address and states its role and institution, so you know who you are talking to before the first meeting.",
+      "ndaMeetingFlowDesc": "Interest starts with a short message. The post owner proposes times, the other side picks one, and you meet on your own Zoom or Teams. Ideas stay high-level until both sides choose to go further, and the post closes as \"Partner Found\" once a collaboration forms.",
       "questionsPrompt": "Have any questions about the platform?",
       "readPolicy": "Read policy →"
     },
@@ -144,7 +147,7 @@
         "profile": {
           "name": "Profile",
           "tagline": "Teach the platform who you are.",
-          "desc": "Complete your role, institution, city, country, expertise, and collaboration interests. These fields power the profile match score users see on Browse Posts.",
+          "desc": "Complete your role, institution, city, country, expertise, and collaboration interests. These fields power the profile match score users see on Find Projects.",
           "screen": "Profile",
           "routeLabel": "Open profile",
           "checkpoints": ["Verify your email", "Add city and country", "Choose expertise and interests"]
@@ -152,16 +155,16 @@
         "browse": {
           "name": "Browse",
           "tagline": "AI-ranked posts first, filters second.",
-          "desc": "Browse Posts sorts opportunities by profile fit, shows a visible match badge, keeps filters tied to backend data, and paginates long result sets.",
-          "screen": "Browse Posts",
-          "routeLabel": "Browse opportunities",
+          "desc": "Find Projects sorts opportunities by profile fit, shows a visible match badge, keeps filters tied to backend data, and paginates long result sets.",
+          "screen": "Find Projects",
+          "routeLabel": "Find projects",
           "checkpoints": ["Review AI best match scores", "Use domain, stage, status, and location filters", "Move between result pages without endless scrolling"]
         },
         "post": {
           "name": "Post",
           "tagline": "Publish a clean collaboration request.",
           "desc": "Use the post form to describe the clinical problem, needed expertise, project stage, collaborator type, and location. Posts stay structured enough to match and search well.",
-          "screen": "Post Opportunity",
+          "screen": "Create a project post",
           "routeLabel": "Create post",
           "checkpoints": ["Write a specific title and summary", "Select domain, stage, and collaborator type", "Keep patient data and files out of the post"]
         },
@@ -254,7 +257,7 @@
       "needsEngineering": "Needs engineering",
       "needsClinical": "Needs clinical input"
     },
-    "browse": "Browse Posts",
+    "browse": "Find Projects",
     "myPosts": "My Posts",
     "newPost": "New post",
     "heroBadgeAll": "05 Directory",
@@ -421,6 +424,7 @@
     "nearMe": "Near me · {{location}}",
     "searchLocationPlaceholder": "Search city or country...",
     "postedByOptions": {
+      "myself": "Myself",
       "anyone": "Anyone",
       "engineer": "Engineer",
       "clinician": "Clinician"
@@ -440,7 +444,7 @@
       "postsTitle": "No posts yet",
       "postsDesc": "Your published and draft opportunities will appear here.",
       "opportunitiesTitle": "No opportunities yet",
-      "opportunitiesDesc": "Be the first to post a collaboration opportunity."
+      "opportunitiesDesc": "Be the first to create a project post."
     },
     "aiMatch": "AI match",
     "profileMatch": "Profile match",
@@ -657,7 +661,7 @@
     "subtitle": "Here's what's happening on HealthAI.",
     "signedInAs": "Signed in as",
     "tagline": "Collaborate, innovate, and build the future of healthcare — together.",
-    "postOpportunity": "Post an opportunity",
+    "postOpportunity": "Create a project post",
     "weeklyOverview": "Weekly overview",
     "myPosts": "My posts",
     "totalCreated": "Total created",
@@ -676,21 +680,21 @@
     "hoverProfiles": "Hover profiles for details.",
     "slotPending": "Slot pending",
     "savedPosts": "Saved posts",
-    "browseAll": "Browse all",
+    "browseAll": "Find projects",
     "removeFromSaved": "Remove from saved",
     "quickActions": "Quick actions",
     "newPost": "New post",
-    "browsePosts": "Browse posts",
+    "browsePosts": "Find projects",
     "viewMeetings": "View meetings",
     "getStarted": "Get started",
     "onboarding": {
       "profileTitle": "Complete your profile",
       "profileBody": "Add your expertise tags, bio, and institution so collaborators can find you.",
       "profileCta": "Go to profile",
-      "browseTitle": "Browse the directory",
+      "browseTitle": "Find projects",
       "browseBody": "Explore active collaboration opportunities from clinicians and engineers.",
-      "browseCta": "Browse directory",
-      "postTitle": "Post an opportunity",
+      "browseCta": "Find projects",
+      "postTitle": "Create a project post",
       "postBody": "Have a project idea? Post it and let the right partner find you.",
       "postCta": "Post now"
     },
@@ -1069,7 +1073,7 @@
     "startOver": "Start over",
     "restored": "We kept what you had typed before the page reloaded.",
     "backToDirectory": "Back to directory",
-    "heading": "Post a collaboration opportunity.",
+    "heading": "Create a project post.",
     "desc": "Connect with the right partner across engineering and healthcare. No file uploads — details are shared in meetings under NDA.",
     "saveDraft": "Save as draft",
     "savingDraft": "Saving draft…",
@@ -1099,7 +1103,7 @@
       "desc": "The link may be broken, the post may have been removed, or the page was moved somewhere else entirely. Check the URL or pick one of the shortcuts below.",
       "goBack": "Go back",
       "backHome": "Back to home",
-      "browsePosts": "Browse posts",
+      "browsePosts": "Find projects",
       "quickLinks": "Quick links",
       "dashboard": "Dashboard",
       "meetings": "Meetings",
@@ -1410,7 +1414,7 @@
   "postDetail": {
     "publishing": "Publishing…",
     "noticeDraftSaved": "Draft saved. Only you can see it until you publish it.",
-    "noticePublished": "Your post is live. Other members can now find it in Browse Posts.",
+    "noticePublished": "Your post is live. Other members can now find it in Find Projects.",
     "backToDirectory": "Back to directory",
     "loadFailedTitle": "Could not load this post",
     "loadFailedDesc": "There was a problem loading this listing. Please check your connection and try again.",

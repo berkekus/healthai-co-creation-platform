@@ -9,7 +9,7 @@
   },
   "nav": {
     "dashboard": "Panel",
-    "browse": "Explorar publicaciones",
+    "browse": "Buscar proyectos",
     "meetings": "Reuniones",
     "admin": "Administración",
     "home": "Inicio",
@@ -113,6 +113,9 @@
       "directoryMatching": "Directorio y Emparejamiento",
       "institutionalVerification": "Cuentas verificadas",
       "ndaMeetingFlow": "NDA y Flujo de Reuniones",
+      "directoryMatchingDesc": "Clínicos e ingenieros publican anuncios breves y estructurados: el ámbito sanitario, la experiencia que necesitan, la fase del proyecto y el compromiso esperado. El directorio ordena los anuncios según lo bien que encajan con tu perfil, para que los socios se encuentren por diseño y no por casualidad o por contactos personales.",
+      "institutionalVerificationDesc": "Cada cuenta empieza con una dirección de correo confirmada e indica su función e institución, para que sepas con quién hablas antes de la primera reunión.",
+      "ndaMeetingFlowDesc": "El interés empieza con un mensaje breve. Quien publica propone horarios, la otra parte elige uno y os reunís en vuestro propio Zoom o Teams. Las ideas se mantienen a alto nivel hasta que ambas partes deciden avanzar, y el anuncio se cierra como \"Socio encontrado\" cuando se forma una colaboración.",
       "questionsPrompt": "¿Tienes alguna pregunta sobre la plataforma?",
       "readPolicy": "Leer política →"
     },
@@ -144,7 +147,7 @@
         "profile": {
           "name": "Perfil",
           "tagline": "Enseña a la plataforma quién eres.",
-          "desc": "Completa tu rol, institución, ciudad, país, experiencia e intereses de colaboración. Estos campos determinan la puntuación de coincidencia de perfil que ven los usuarios en Explorar publicaciones.",
+          "desc": "Completa tu rol, institución, ciudad, país, experiencia e intereses de colaboración. Estos campos determinan la puntuación de coincidencia de perfil que ven los usuarios en Buscar proyectos.",
           "screen": "Perfil",
           "routeLabel": "Abrir perfil",
           "checkpoints": ["Verifica tu correo", "Añade ciudad y país", "Elige experiencia e intereses"]
@@ -152,16 +155,16 @@
         "browse": {
           "name": "Explorar",
           "tagline": "Primero publicaciones clasificadas por IA, luego filtros.",
-          "desc": "Explorar publicaciones ordena las oportunidades según la afinidad con tu perfil, muestra una insignia de coincidencia visible, mantiene los filtros vinculados a los datos del backend y pagina los resultados largos.",
-          "screen": "Explorar publicaciones",
-          "routeLabel": "Explorar oportunidades",
+          "desc": "Buscar proyectos ordena las oportunidades según la afinidad con tu perfil, muestra una insignia de coincidencia visible, mantiene los filtros vinculados a los datos del backend y pagina los resultados largos.",
+          "screen": "Buscar proyectos",
+          "routeLabel": "Buscar proyectos",
           "checkpoints": ["Revisa las mejores puntuaciones de coincidencia de la IA", "Usa los filtros de dominio, etapa, estado y ubicación", "Navega entre páginas de resultados sin desplazamiento infinito"]
         },
         "post": {
           "name": "Publicar",
           "tagline": "Publica una solicitud de colaboración clara.",
           "desc": "Usa el formulario de publicación para describir el problema clínico, la experiencia necesaria, la etapa del proyecto, el tipo de colaborador y la ubicación. Las publicaciones se mantienen lo bastante estructuradas para coincidir y buscarse bien.",
-          "screen": "Publicar oportunidad",
+          "screen": "Crear una publicación de proyecto",
           "routeLabel": "Crear publicación",
           "checkpoints": ["Escribe un título y resumen específicos", "Selecciona dominio, etapa y tipo de colaborador", "Mantén los datos de pacientes y archivos fuera de la publicación"]
         },
@@ -254,7 +257,7 @@
       "needsEngineering": "Busca ingeniería",
       "needsClinical": "Busca aporte clínico"
     },
-    "browse": "Explorar publicaciones",
+    "browse": "Buscar proyectos",
     "myPosts": "Mis publicaciones",
     "newPost": "Nueva publicación",
     "heroBadgeAll": "05 Directorio",
@@ -421,6 +424,7 @@
     "nearMe": "Cerca de mí · {{location}}",
     "searchLocationPlaceholder": "Buscar ciudad o país...",
     "postedByOptions": {
+      "myself": "Yo",
       "anyone": "Cualquiera",
       "engineer": "Ingeniero",
       "clinician": "Clínico"
@@ -440,7 +444,7 @@
       "postsTitle": "Aún no hay publicaciones",
       "postsDesc": "Tus oportunidades publicadas y en borrador aparecerán aquí.",
       "opportunitiesTitle": "Aún no hay oportunidades",
-      "opportunitiesDesc": "Sé el primero en publicar una oportunidad de colaboración."
+      "opportunitiesDesc": "Sé el primero en crear una publicación de proyecto."
     },
     "aiMatch": "Coincidencia con IA",
     "profileMatch": "Coincidencia de perfil",
@@ -657,7 +661,7 @@
     "subtitle": "Esto es lo que está pasando en HealthAI.",
     "signedInAs": "Sesión iniciada como",
     "tagline": "Colabora, innova y construye juntos el futuro de la salud.",
-    "postOpportunity": "Publicar una oportunidad",
+    "postOpportunity": "Crear una publicación de proyecto",
     "weeklyOverview": "Resumen semanal",
     "myPosts": "Mis publicaciones",
     "totalCreated": "Total creadas",
@@ -676,21 +680,21 @@
     "hoverProfiles": "Pasa el cursor sobre los perfiles para ver detalles.",
     "slotPending": "Horario pendiente",
     "savedPosts": "Publicaciones guardadas",
-    "browseAll": "Ver todas",
+    "browseAll": "Buscar proyectos",
     "removeFromSaved": "Quitar de guardados",
     "quickActions": "Acciones rápidas",
     "newPost": "Nueva publicación",
-    "browsePosts": "Explorar publicaciones",
+    "browsePosts": "Buscar proyectos",
     "viewMeetings": "Ver reuniones",
     "getStarted": "Empezar",
     "onboarding": {
       "profileTitle": "Completa tu perfil",
       "profileBody": "Añade tus etiquetas de especialidad, biografía e institución para que los colaboradores puedan encontrarte.",
       "profileCta": "Ir al perfil",
-      "browseTitle": "Explora el directorio",
+      "browseTitle": "Buscar proyectos",
       "browseBody": "Descubre oportunidades de colaboración activas de clínicos e ingenieros.",
-      "browseCta": "Explorar directorio",
-      "postTitle": "Publica una oportunidad",
+      "browseCta": "Buscar proyectos",
+      "postTitle": "Crear una publicación de proyecto",
       "postBody": "¿Tienes una idea de proyecto? Publícala y deja que el socio adecuado te encuentre.",
       "postCta": "Publicar ahora"
     },
@@ -1069,7 +1073,7 @@
     "startOver": "Empezar de nuevo",
     "restored": "Hemos conservado lo que habías escrito antes de recargar la página.",
     "backToDirectory": "Volver al directorio",
-    "heading": "Publica una oportunidad de colaboración.",
+    "heading": "Crea una publicación de proyecto.",
     "desc": "Conecta con el socio adecuado entre ingeniería y salud. Sin archivos adjuntos — los detalles se comparten en las reuniones bajo NDA.",
     "saveDraft": "Guardar como borrador",
     "savingDraft": "Guardando borrador…",
@@ -1099,7 +1103,7 @@
       "desc": "Puede que el enlace esté roto, que la publicación se haya eliminado o que la página se haya movido a otro lugar. Comprueba la URL o elige uno de los accesos directos a continuación.",
       "goBack": "Volver",
       "backHome": "Volver al inicio",
-      "browsePosts": "Explorar publicaciones",
+      "browsePosts": "Buscar proyectos",
       "quickLinks": "Enlaces rápidos",
       "dashboard": "Panel",
       "meetings": "Reuniones",
@@ -1410,7 +1414,7 @@
   "postDetail": {
     "publishing": "Publicando…",
     "noticeDraftSaved": "Borrador guardado. Solo tú puedes verlo hasta que lo publiques.",
-    "noticePublished": "Tu publicación ya está activa. Los demás miembros pueden encontrarla en Explorar publicaciones.",
+    "noticePublished": "Tu publicación ya está activa. Los demás miembros pueden encontrarla en Buscar proyectos.",
     "backToDirectory": "Volver al directorio",
     "loadFailedTitle": "No se pudo cargar esta publicación",
     "loadFailedDesc": "Hubo un problema al cargar esta publicación. Comprueba tu conexión e inténtalo de nuevo.",

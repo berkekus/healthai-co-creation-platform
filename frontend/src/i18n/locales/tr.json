@@ -9,7 +9,7 @@
   },
   "nav": {
     "dashboard": "Kontrol Paneli",
-    "browse": "İlanları Keşfet",
+    "browse": "Proje Bul",
     "meetings": "Toplantılar",
     "admin": "Yönetim",
     "home": "Ana Sayfa",
@@ -113,6 +113,9 @@
       "directoryMatching": "Dizin ve Eşleştirme",
       "institutionalVerification": "Doğrulanmış Hesaplar",
       "ndaMeetingFlow": "NDA ve Toplantı Süreci",
+      "directoryMatchingDesc": "Klinisyenler ve mühendisler kısa, yapılandırılmış ilanlar yayınlar: sağlık alanı, aranan uzmanlık, projenin aşaması ve beklenen katkı düzeyi. Dizin ilanları profilinize ne kadar uyduğuna göre sıralar; böylece ortaklar tesadüfle ya da kişisel çevreyle değil, bilinçli olarak bulunur.",
+      "institutionalVerificationDesc": "Her hesap doğrulanmış bir e-posta adresiyle başlar ve rolünü ve kurumunu belirtir; böylece ilk toplantıdan önce kiminle konuştuğunuzu bilirsiniz.",
+      "ndaMeetingFlowDesc": "İlgi kısa bir mesajla başlar. İlan sahibi zaman önerir, karşı taraf birini seçer ve kendi Zoom ya da Teams hesabınızda görüşürsünüz. İki taraf da ilerlemeye karar verene kadar fikirler genel düzeyde kalır; bir işbirliği kurulduğunda ilan \"Ortak Bulundu\" olarak kapanır.",
       "questionsPrompt": "Platform hakkında sorularınız mı var?",
       "readPolicy": "Politikayı oku →"
     },
@@ -144,7 +147,7 @@
         "profile": {
           "name": "Profil",
           "tagline": "Platforma kim olduğunu öğret.",
-          "desc": "Rolünüzü, kurumunuzu, şehir ve ülkenizi, uzmanlığınızı ve iş birliği ilgi alanlarınızı tamamlayın. Bu alanlar, İlanları Keşfet'te görülen profil eşleşme puanını besler.",
+          "desc": "Rolünüzü, kurumunuzu, şehir ve ülkenizi, uzmanlığınızı ve iş birliği ilgi alanlarınızı tamamlayın. Bu alanlar, Proje Bul'te görülen profil eşleşme puanını besler.",
           "screen": "Profil",
           "routeLabel": "Profili aç",
           "checkpoints": ["E-postanızı doğrulayın", "Şehir ve ülke ekleyin", "Uzmanlık ve ilgi alanlarını seçin"]
@@ -152,16 +155,16 @@
         "browse": {
           "name": "Keşfet",
           "tagline": "Önce AI sıralı ilanlar, sonra filtreler.",
-          "desc": "İlanları Keşfet, fırsatları profil uyumuna göre sıralar, görünür bir eşleşme rozeti gösterir, filtreleri arka uç verisiyle senkron tutar ve uzun sonuç listelerini sayfalara böler.",
-          "screen": "İlanları Keşfet",
-          "routeLabel": "Fırsatlara göz at",
+          "desc": "Proje Bul, fırsatları profil uyumuna göre sıralar, görünür bir eşleşme rozeti gösterir, filtreleri arka uç verisiyle senkron tutar ve uzun sonuç listelerini sayfalara böler.",
+          "screen": "Proje Bul",
+          "routeLabel": "Proje bul",
           "checkpoints": ["En iyi AI eşleşme puanlarını inceleyin", "Alan, aşama, durum ve konum filtrelerini kullanın", "Sonsuz kaydırma olmadan sonuç sayfaları arasında gezinin"]
         },
         "post": {
           "name": "İlan Ver",
           "tagline": "Net bir iş birliği talebi yayınlayın.",
           "desc": "Klinik problemi, gereken uzmanlığı, proje aşamasını, iş birliği türünü ve konumu tanımlamak için ilan formunu kullanın. İlanlar, iyi eşleşip aranabilmesi için yeterince yapılandırılmış kalır.",
-          "screen": "İlan Ver",
+          "screen": "Proje ilanı oluştur",
           "routeLabel": "İlan oluştur",
           "checkpoints": ["Net bir başlık ve özet yazın", "Alan, aşama ve iş birliği türünü seçin", "Hasta verisi ve dosyaları ilanın dışında tutun"]
         },
@@ -254,7 +257,7 @@
       "needsEngineering": "Mühendislik desteği arıyor",
       "needsClinical": "Klinik destek arıyor"
     },
-    "browse": "İlanları Keşfet",
+    "browse": "Proje Bul",
     "myPosts": "İlanlarım",
     "newPost": "Yeni ilan",
     "heroBadgeAll": "05 Dizin",
@@ -421,6 +424,7 @@
     "nearMe": "Yakınımda · {{location}}",
     "searchLocationPlaceholder": "Şehir veya ülke ara...",
     "postedByOptions": {
+      "myself": "Ben",
       "anyone": "Herkes",
       "engineer": "Mühendis",
       "clinician": "Klinisyen"
@@ -440,7 +444,7 @@
       "postsTitle": "Henüz ilan yok",
       "postsDesc": "Yayınlanan ve taslak fırsatlarınız burada görünecek.",
       "opportunitiesTitle": "Henüz fırsat yok",
-      "opportunitiesDesc": "Bir iş birliği fırsatı paylaşan ilk kişi olun."
+      "opportunitiesDesc": "İlk proje ilanını siz oluşturun."
     },
     "aiMatch": "YZ eşleşmesi",
     "profileMatch": "Profil eşleşmesi",
@@ -657,7 +661,7 @@
     "subtitle": "HealthAI'da bugün neler oluyor.",
     "signedInAs": "Giriş yapıldı:",
     "tagline": "İşbirliği yapın, yenilik üretin ve sağlığın geleceğini birlikte inşa edin.",
-    "postOpportunity": "Fırsat paylaş",
+    "postOpportunity": "Proje ilanı oluştur",
     "weeklyOverview": "Haftalık özet",
     "myPosts": "İlanlarım",
     "totalCreated": "Toplam oluşturulan",
@@ -676,21 +680,21 @@
     "hoverProfiles": "Detaylar için üzerine gelin.",
     "slotPending": "Zaman bekleniyor",
     "savedPosts": "Kaydedilen ilanlar",
-    "browseAll": "Tümünü keşfet",
+    "browseAll": "Proje bul",
     "removeFromSaved": "Kaydedilenlerden kaldır",
     "quickActions": "Hızlı işlemler",
     "newPost": "Yeni ilan",
-    "browsePosts": "İlanları keşfet",
+    "browsePosts": "Proje bul",
     "viewMeetings": "Toplantıları görüntüle",
     "getStarted": "Başlayın",
     "onboarding": {
       "profileTitle": "Profilinizi tamamlayın",
       "profileBody": "Uzmanlık etiketleri, biyografi ve kurum bilgilerinizi ekleyin ki iş birliği arayan kişiler sizi bulsun.",
       "profileCta": "Profile git",
-      "browseTitle": "Dizini keşfedin",
+      "browseTitle": "Proje bul",
       "browseBody": "Klinisyenler ve mühendislerden aktif iş birliği fırsatlarını keşfedin.",
-      "browseCta": "Dizine git",
-      "postTitle": "Fırsat paylaşın",
+      "browseCta": "Proje bul",
+      "postTitle": "Proje ilanı oluştur",
       "postBody": "Bir proje fikriniz mi var? Paylaşın ve doğru ortağın sizi bulmasını sağlayın.",
       "postCta": "Şimdi paylaş"
     },
@@ -1069,7 +1073,7 @@
     "startOver": "Baştan başla",
     "restored": "Sayfa yenilenmeden önce yazdıklarınızı sakladık.",
     "backToDirectory": "Dizine dön",
-    "heading": "İşbirliği fırsatı paylaşın.",
+    "heading": "Proje ilanı oluşturun.",
     "desc": "Mühendislik ve sağlık arasında doğru ortakla bağlantı kurun. Dosya yükleme yok — detaylar NDA kapsamında toplantılarda paylaşılır.",
     "saveDraft": "Taslak olarak kaydet",
     "savingDraft": "Taslak kaydediliyor…",
@@ -1099,7 +1103,7 @@
       "desc": "Bağlantı bozuk olabilir, ilan kaldırılmış ya da sayfa başka bir yere taşınmış olabilir. URL'yi kontrol edin veya aşağıdaki kısayollardan birini kullanın.",
       "goBack": "Geri git",
       "backHome": "Ana sayfaya dön",
-      "browsePosts": "İlanları keşfet",
+      "browsePosts": "Proje bul",
       "quickLinks": "Hızlı bağlantılar",
       "dashboard": "Kontrol Paneli",
       "meetings": "Toplantılar",
@@ -1410,7 +1414,7 @@
   "postDetail": {
     "publishing": "Yayınlanıyor…",
     "noticeDraftSaved": "Taslak kaydedildi. Yayınlayana kadar yalnızca siz görebilirsiniz.",
-    "noticePublished": "İlanınız yayında. Diğer üyeler artık onu İlanları Keşfet bölümünde bulabilir.",
+    "noticePublished": "İlanınız yayında. Diğer üyeler artık onu Proje Bul bölümünde bulabilir.",
     "backToDirectory": "Dizine dön",
     "loadFailedTitle": "Bu ilan yüklenemedi",
     "loadFailedDesc": "İlan yüklenirken bir sorun oluştu. Bağlantınızı kontrol edip tekrar deneyin.",
@@ -1568,7 +1572,7 @@
     "domainInvalid": "Alanlardan biri boş ya da çok uzun.",
     "postExpiredReopen": "Bu ilanın süresi doldu. Yeniden açmak için yeni bir bitiş tarihi seçin.",
     "reopenNotAllowed": "Yalnızca \"Ortak bulundu\" olarak işaretlenmiş bir ilan yeniden açılabilir.",
-    "partnerFoundNotAllowed": "Yalnızca yayınlanmış bir ilan \"Ortak bulundu\" olarak işaretlenebilir.",
+    "partnerFoundNotAllowed": "Yalnızca yayınlanmış bir ilan \"Ortak Bulundu\" olarak işaretlenebilir.",
     "postClosed": "Bu ilan artık istek kabul etmiyor.",
     "ownPost": "Bu işlemi kendi ilanınızda yapamazsınız.",
     "openRequestExists": "Bu ilan için zaten açık bir toplantı isteğiniz var.",

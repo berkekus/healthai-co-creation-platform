@@ -1,7 +1,7 @@
 import { beforeEach, describe, it, expect, vi } from 'vitest'
-import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
-import '../i18n'
+import i18n from '../i18n'
 import api from '../lib/api'
 import PostListPage from '../pages/posts/PostListPage'
 import { useAuthStore } from '../store/authStore'
@@ -62,13 +62,61 @@ describe('PostListPage (server-side list)', () => {
     expect(lastListRequest()).toContain('page=3')
   })
 
-  it('opens on posts still looking for a partner, with every status one choice away', async () => {
+  it('opens on every status, with Open one choice away', async () => {
     renderAt('/posts')
     await screen.findByText('Prototype A')
-    expect(lastListRequest()).toContain('status=open')
+    expect(lastListRequest()).not.toContain('status=')
 
+    fireEvent.click(within(screen.getByRole('complementary')).getByRole('button', { name: 'Open' }))
+    await waitFor(() => expect(lastListRequest()).toContain('status=open'))
+  })
+
+  it('still honours old links that asked for every status', async () => {
     renderAt('/posts?status=all')
-    await waitFor(() => expect(lastListRequest()).not.toContain('status='))
+    await screen.findByText('Prototype A')
+    expect(lastListRequest()).not.toContain('status=')
+  })
+
+  it('lists my posts when Posted by is Myself, and keeps old ?mine=true links working', async () => {
+    renderAt('/posts?by=me')
+    await screen.findByText('Prototype A')
+    expect(lastListRequest()).toContain('mine=true')
+
+    renderAt('/posts?mine=true&status=draft')
+    await waitFor(() => expect(lastListRequest()).toMatch(/mine=true.*status=draft|status=draft.*mine=true/))
+  })
+
+  it('puts Posted by first, Myself first within it', async () => {
+    renderAt('/posts')
+    await screen.findByText('Prototype A')
+    const sidebar = within(screen.getByRole('complementary'))
+    const postedBy = sidebar.getByText(i18n.t('posts.postedBy'))
+    const domain = sidebar.getByText(i18n.t('posts.domain'))
+    expect(postedBy.compareDocumentPosition(domain) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const choices = ['Myself', 'Anyone', 'Engineer', 'Clinician'].map(name => sidebar.getByRole('button', { name }))
+    choices.slice(1).forEach((el, i) =>
+      expect(choices[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy())
+  })
+
+  it('writes by=me and drops the legacy mine flag when the Posted by choice changes', async () => {
+    renderAt('/posts?mine=true')
+    await screen.findByText('Prototype A')
+    fireEvent.click(screen.getByRole('button', { name: 'Anyone' }))
+    await waitFor(() => expect(screen.getByTestId('search').textContent).not.toContain('mine='))
+    fireEvent.click(screen.getByRole('button', { name: 'Myself' }))
+    await waitFor(() => expect(screen.getByTestId('search').textContent).toContain('by=me'))
+  })
+
+  it('does not offer to save a search of my own posts', async () => {
+    renderAt('/posts?by=me')
+    await screen.findByText('Prototype A')
+    expect(screen.queryByRole('button', { name: i18n.t('posts.saveSearch') })).not.toBeInTheDocument()
+  })
+
+  it('has no separate "View full directory" switch', async () => {
+    renderAt('/posts?mine=true')
+    await screen.findByText('Prototype A')
+    expect(screen.queryByText(/View full directory/)).not.toBeInTheDocument()
   })
 
   it('lists every status of your own posts, drafts included, unless one is chosen', async () => {

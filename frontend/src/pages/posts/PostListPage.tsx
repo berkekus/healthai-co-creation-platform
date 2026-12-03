@@ -48,12 +48,15 @@ import { computeMatchReasons, getCombinedMatchScore } from '../../utils/matchPos
 import PostStatusBadge from '../../components/posts/PostStatusBadge'
 import type { Post, PostAuthorRole, PostStatus, ProjectStage } from '../../types/post.types'
 
-type PostedBy = 'Anyone' | 'Engineer' | 'Healthcare Professional'
+/** "Myself" is how you find your own posts: the directory and "my posts" are one list with one filter. */
+type PostedBy = 'Myself' | 'Anyone' | 'Engineer' | 'Healthcare Professional'
+const POSTED_BY_OPTIONS: PostedBy[] = ['Myself', 'Anyone', 'Engineer', 'Healthcare Professional']
 
-const POSTED_BY_TO_PARAM: Record<PostedBy, string> = { Anyone: '', Engineer: 'engineer', 'Healthcare Professional': 'clinician' }
-const POSTED_BY_FROM_PARAM: Record<string, PostedBy> = { engineer: 'Engineer', clinician: 'Healthcare Professional' }
+const POSTED_BY_TO_PARAM: Record<PostedBy, string> = { Myself: 'me', Anyone: '', Engineer: 'engineer', 'Healthcare Professional': 'clinician' }
+const POSTED_BY_FROM_PARAM: Record<string, PostedBy> = { me: 'Myself', engineer: 'Engineer', clinician: 'Healthcare Professional' }
 
 function postedByShortLabel(t: TFunction, value: PostedBy): string {
+  if (value === 'Myself') return t('posts.postedByOptions.myself')
   if (value === 'Engineer') return t('posts.postedByOptions.engineer')
   if (value === 'Healthcare Professional') return t('posts.postedByOptions.clinician')
   return t('posts.postedByOptions.anyone')
@@ -95,8 +98,10 @@ interface DirectoryPost {
 
 const stageValues: ProjectStage[] = ['idea', 'concept_validation', 'prototype', 'pilot', 'pre_deployment']
 const statusValues: PostStatus[] = ['active', 'meeting_scheduled', 'partner_found', 'expired', 'draft']
-/** URL value for "every status"; an empty status means open posts only. */
-const STATUS_ALL = 'all'
+/** Old links used status=all for "every status"; every status is now the default (empty). */
+const LEGACY_STATUS_ALL = 'all'
+/** Posts still looking for a partner (active and meeting scheduled), resolved by the server. */
+const STATUS_OPEN = 'open'
 
 export default function PostListPage() {
   const { t } = useTranslation()
@@ -109,8 +114,10 @@ export default function PostListPage() {
   const urlSearch = searchParams.get('q') ?? ''
   const domain = searchParams.get('domain') ?? ''
   const stage = searchParams.get('stage') ?? ''
-  const status = searchParams.get('status') ?? ''
-  const postedBy = POSTED_BY_FROM_PARAM[searchParams.get('by') ?? ''] ?? 'Anyone'
+  const rawStatus = searchParams.get('status') ?? ''
+  const status = rawStatus === LEGACY_STATUS_ALL ? '' : rawStatus
+  // ?mine=true is the older spelling of by=me and still arrives from bookmarks and notifications.
+  const postedBy = searchParams.get('mine') === 'true' ? 'Myself' : POSTED_BY_FROM_PARAM[searchParams.get('by') ?? ''] ?? 'Anyone'
   const urlLocation = searchParams.get('loc') ?? ''
   const page = Math.max(1, Number(searchParams.get('page')) || 1)
   // React Router hands the updater the params of the last render, so two updates in one
@@ -133,7 +140,7 @@ export default function PostListPage() {
   const setDomain = (value: string) => updateParams({ domain: value })
   const setStage = (value: string) => updateParams({ stage: value })
   const setStatus = (value: string) => updateParams({ status: value })
-  const setPostedBy = (value: PostedBy) => updateParams({ by: POSTED_BY_TO_PARAM[value] })
+  const setPostedBy = (value: PostedBy) => updateParams({ by: POSTED_BY_TO_PARAM[value], mine: '' })
   const setPage = (value: number) => updateParams({ page: value > 1 ? String(value) : '' }, true)
   const [sort, setSort] = useState<SortMode>(() => (localStorage.getItem('postList_sort') as SortMode) ?? 'best')
   const [viewMode, setViewMode] = useState<ViewMode>(() => (localStorage.getItem('postList_view') as ViewMode) ?? 'list')
@@ -145,14 +152,14 @@ export default function PostListPage() {
   const [saveSearchError, setSaveSearchError] = useState<string | null>(null)
   const [savedSearchName, setSavedSearchName] = useState<string | null>(null)
   const [filterOpen, setFilterOpen] = useState(false)
-  const mineOnly = searchParams.get('mine') === 'true'
+  const mineOnly = postedBy === 'Myself'
 
   // The server filters, sorts and pages; typing is debounced so one request goes out when the user pauses.
   const debouncedSearch = useDebouncedValue(search.trim(), 300)
   const debouncedLocation = useDebouncedValue(location.trim(), 300)
-  // The directory opens on posts still looking for a partner; expired and closed ones
-  // stay one choice away ("all"). Your own list keeps every status, drafts included.
-  const requestStatus = status === STATUS_ALL ? undefined : status || (mineOnly ? undefined : 'open')
+  // Every status shows by default (posts in a meeting or already partnered are still worth
+  // seeing); "Open" narrows the list to posts still looking for a partner.
+  const requestStatus = status || undefined
   const listQuery = usePostList({
     page,
     limit: POSTS_PER_PAGE,
@@ -195,7 +202,7 @@ export default function PostListPage() {
   )
 
   const clearFilters = () => {
-    updateParams({ q: '', domain: '', stage: '', status: '', by: '', loc: '' })
+    updateParams({ q: '', domain: '', stage: '', status: '', by: '', mine: '', loc: '' })
   }
 
   const openSaveSearch = () => {
@@ -276,7 +283,7 @@ export default function PostListPage() {
       } as CSSProperties}
     >
       <div className="mx-auto w-full px-4 sm:px-8 pb-16 pt-[70px]" style={{ maxWidth: 1760 }}>
-        <PageHeader search={search} onSearch={setSearch} mineOnly={mineOnly} />
+        <PageHeader search={search} onSearch={setSearch} />
 
         {/* Mobile filter toggle — only visible below the CSS breakpoint where
             .directory-body-grid collapses to 1 column (≤1280px = Tailwind xl) */}
@@ -325,10 +332,10 @@ export default function PostListPage() {
             onLocation={setLocation}
             onClear={clearFilters}
             open={filterOpen}
-            mineOnly={mineOnly}
           />
           <div className="min-w-0">
-            {hasActiveFilters && user && (
+            {/* A saved search tells you about other people's new posts; one of your own posts makes no sense. */}
+            {hasActiveFilters && user && !mineOnly && (
               <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
                 {savedSearchName && (
                   <p role="status" className="text-xs font-semibold text-hai-plum">
@@ -413,29 +420,23 @@ function setPostededBySafe(setter: (value: PostedBy) => void) {
   return (value: PostedBy) => setter(value)
 }
 
-function PageHeader({ search, onSearch, mineOnly }: { search: string; onSearch: (value: string) => void; mineOnly: boolean }) {
+function PageHeader({ search, onSearch }: { search: string; onSearch: (value: string) => void }) {
   const { t } = useTranslation()
   return (
     <header className="mb-[52px]">
       <div className="mb-5 inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.16em] text-[var(--muted)]">
         <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-        {mineOnly ? t('posts.heroBadgeMine') : t('posts.heroBadgeAll')}
+        {t('posts.heroBadgeAll')}
       </div>
 
       <div className="directory-header-grid grid grid-cols-1 gap-10 xl:items-end">
         <div>
           <h1 className="font-headline text-4xl sm:text-6xl font-black leading-tight tracking-normal text-[var(--primary)] md:text-7xl">
-            {mineOnly ? t('posts.heroTitleMine') : t('posts.heroTitleAll')}
+            {t('posts.heroTitleAll')}
           </h1>
           <p className="mt-5 text-lg font-semibold leading-8 text-[var(--muted)]">
-            {mineOnly ? t('posts.heroDescMine') : t('posts.heroDescAll')}
+            {t('posts.heroDescAll')}
           </p>
-          {mineOnly && (
-            <Link to={ROUTES.POSTS} className="mt-5 inline-flex items-center gap-2 text-sm font-black text-hai-teal transition hover:text-hai-plum">
-              {t('posts.viewFullDirectory')}
-              <ChevronRight size={15} />
-            </Link>
-          )}
         </div>
 
         <SearchAndAction value={search} onChange={onSearch} />
@@ -489,7 +490,6 @@ function FilterSidebar({
   onLocation,
   onClear,
   open = true,
-  mineOnly = false,
 }: {
   domain: string
   stage: string
@@ -504,8 +504,6 @@ function FilterSidebar({
   onPostedBy: (value: PostedBy) => void
   onLocation: (value: string) => void
   onClear: () => void
-  /** Your own posts list every status by default instead of open ones only. */
-  mineOnly?: boolean
   /** Controlled by mobile toggle; always visible on xl+ via CSS */
   open?: boolean
 }) {
@@ -526,6 +524,7 @@ function FilterSidebar({
       </div>
 
       <div className="space-y-8">
+        <SegmentedControl active={postedBy} onChange={onPostedBy} />
         {/* Site-styled, searchable controls: the browser's own dropdowns looked different on every
             machine and could not be searched (survey N28). */}
         <div>
@@ -555,13 +554,11 @@ function FilterSidebar({
           value={status}
           onChange={onStatus}
           options={[
-            { value: '', label: mineOnly ? t('posts.allStatuses') : t('posts.status.open') },
-            ...(mineOnly ? [] : [{ value: STATUS_ALL, label: t('posts.allStatuses') }]),
+            { value: '', label: t('posts.allStatuses') },
+            { value: STATUS_OPEN, label: t('posts.status.open') },
             ...statusValues.map(value => ({ value, label: t(`posts.status.${value}`) })),
           ]}
         />
-        <SegmentedControl active={postedBy} onChange={onPostedBy} />
-
         <div>
           <FilterLabel>{t('posts.location')}</FilterLabel>
           <div className="overflow-hidden rounded-[14px] border border-[var(--border)] bg-white">
@@ -649,8 +646,8 @@ function SegmentedControl({ active, onChange }: { active: PostedBy; onChange: (v
   return (
     <div>
       <FilterLabel>{t('posts.postedBy')}</FilterLabel>
-      <div className="grid grid-cols-3 rounded-[14px] border border-[var(--border)] bg-white p-1" style={{ height: 46 }}>
-        {(['Anyone', 'Engineer', 'Healthcare Professional'] as PostedBy[]).map(item => (
+      <div className="grid grid-cols-4 rounded-[14px] border border-[var(--border)] bg-white p-1" style={{ height: 46 }}>
+        {POSTED_BY_OPTIONS.map(item => (
           <button
             key={item}
             onClick={() => onChange(item)}

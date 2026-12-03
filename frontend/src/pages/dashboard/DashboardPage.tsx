@@ -38,9 +38,11 @@ export default function DashboardPage() {
   const isNewUser = mine.isSuccess && myPostCount === 0 && myMeetings.length === 0
 
   // overflow-x-clip: the weekly summary's backdrop reaches past the right edge and scrolled the page sideways.
+  // No min-h-screen: the layout already stretches the page, and a full screen of main pushed the
+  // footer below the fold however little was on the dashboard.
   return (
-    <main className="min-h-screen overflow-x-clip bg-hai-offwhite text-hai-plum">
-      <div className="mx-auto w-full max-w-[1640px] px-4 pb-24 pt-[94px] sm:px-8">
+    <main className="overflow-x-clip bg-hai-offwhite text-hai-plum">
+      <div className="mx-auto w-full max-w-[1640px] px-4 pb-12 pt-8 sm:px-8">
         <section className="grid grid-cols-1 items-start gap-10 xl:grid-cols-[420px_minmax(0,1fr)] xl:gap-28">
           <WelcomePanel user={user} />
           <WeeklyBlob postCount={myPostCount} meetingCount={myMeetings.length} activeListings={activeListings} />
@@ -160,10 +162,10 @@ function WelcomePanel({ user }: { user: ReturnType<typeof useAuthStore.getState>
     <div className="pt-6">
       {/* Extrabold, not black: Plus Jakarta Sans stops at 800, and the browser's fake 900
           ran the letters together at this size (worst with names typed in capitals). */}
-      <h1 className="font-headline text-4xl font-extrabold leading-tight tracking-normal text-hai-plum sm:text-6xl">
+      <h1 className="font-headline text-3xl font-extrabold leading-tight tracking-normal text-hai-plum sm:text-5xl">
         {t('dashboard.welcomeBack')}
       </h1>
-      <h2 className="font-headline text-4xl font-extrabold leading-tight tracking-normal text-hai-teal-dark sm:text-6xl">
+      <h2 className="font-headline text-3xl font-extrabold leading-tight tracking-normal text-hai-teal-dark sm:text-5xl">
         {firstName}<span className="text-hai-plum">.</span>
       </h2>
 
@@ -182,11 +184,11 @@ function WelcomePanel({ user }: { user: ReturnType<typeof useAuthStore.getState>
         <p className="mt-1 break-words font-mono text-sm font-bold text-hai-plum">{user.email}</p>
       )}
 
-      <div className="mt-10 border-l-2 border-[#b7c1ca] py-1 pl-6 text-lg font-semibold leading-8 text-ink-muted">
+      <div className="mt-6 border-l-2 border-[#b7c1ca] py-1 pl-6 text-lg font-semibold leading-8 text-ink-muted">
         {t('dashboard.tagline')}
       </div>
 
-      <div className="mt-14">
+      <div className="mt-8">
         <ButtonLink
           to={ROUTES.POST_CREATE}
           variant="primary"
@@ -283,11 +285,11 @@ function RecentPosts({ posts, draftCount }: { posts: Post[]; draftCount: number 
         <div className="flex items-center gap-4">
           {/* Saved drafts had no visible way back to them. */}
           {draftCount > 0 && (
-            <Link to={`${ROUTES.POSTS}?mine=true&status=draft`} className="text-sm font-black text-hai-teal-dark transition hover:text-hai-plum">
+            <Link to={`${ROUTES.POSTS}?by=me&status=draft`} className="text-sm font-black text-hai-teal-dark transition hover:text-hai-plum">
               {t('dashboard.drafts', { count: draftCount })}
             </Link>
           )}
-          <Link to={`${ROUTES.POSTS}?mine=true`} className="flex items-center gap-3 text-sm font-black text-hai-teal-dark transition hover:text-hai-plum">
+          <Link to={`${ROUTES.POSTS}?by=me`} className="flex items-center gap-3 text-sm font-black text-hai-teal-dark transition hover:text-hai-plum">
             {t('common.viewAll')}
             <ArrowRight size={16} />
           </Link>

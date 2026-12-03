@@ -9,7 +9,7 @@
   },
   "nav": {
     "dashboard": "Dashboard",
-    "browse": "Berichten verkennen",
+    "browse": "Projecten zoeken",
     "meetings": "Vergaderingen",
     "admin": "Beheer",
     "home": "Home",
@@ -113,6 +113,9 @@
       "directoryMatching": "Directory & Matching",
       "institutionalVerification": "Geverifieerde accounts",
       "ndaMeetingFlow": "NDA & Vergaderproces",
+      "directoryMatchingDesc": "Clinici en ingenieurs plaatsen korte, gestructureerde berichten: het zorgdomein, de expertise die ze zoeken, de projectfase en de verwachte inzet. De directory rangschikt berichten op hoe goed ze bij je profiel passen, zodat partners bewust worden gevonden en niet door toeval of persoonlijke netwerken.",
+      "institutionalVerificationDesc": "Elk account begint met een bevestigd e-mailadres en vermeldt zijn rol en instelling, zodat je weet met wie je praat vóór de eerste vergadering.",
+      "ndaMeetingFlowDesc": "Interesse begint met een kort bericht. De eigenaar van het bericht stelt tijden voor, de andere partij kiest er een en jullie spreken af via je eigen Zoom of Teams. Ideeën blijven op hoofdlijnen tot beide partijen verder willen, en het bericht sluit als \"Partner gevonden\" zodra er een samenwerking ontstaat.",
       "questionsPrompt": "Heb je vragen over het platform?",
       "readPolicy": "Lees beleid →"
     },
@@ -144,7 +147,7 @@
         "profile": {
           "name": "Profiel",
           "tagline": "Leer het platform wie je bent.",
-          "desc": "Vul je rol, instelling, stad, land, expertise en samenwerkingsinteresses in. Deze velden bepalen de profielmatchscore die gebruikers zien bij Berichten verkennen.",
+          "desc": "Vul je rol, instelling, stad, land, expertise en samenwerkingsinteresses in. Deze velden bepalen de profielmatchscore die gebruikers zien bij Projecten zoeken.",
           "screen": "Profiel",
           "routeLabel": "Profiel openen",
           "checkpoints": ["Verifieer je e-mailadres", "Voeg stad en land toe", "Kies expertise en interesses"]
@@ -152,16 +155,16 @@
         "browse": {
           "name": "Verkennen",
           "tagline": "Eerst AI-gerangschikte berichten, dan filters.",
-          "desc": "Berichten verkennen sorteert kansen op profielgeschiktheid, toont een zichtbare matchbadge, houdt filters gekoppeld aan backend-data en pagineert lange resultatensets.",
-          "screen": "Berichten verkennen",
-          "routeLabel": "Kansen verkennen",
+          "desc": "Projecten zoeken sorteert kansen op profielgeschiktheid, toont een zichtbare matchbadge, houdt filters gekoppeld aan backend-data en pagineert lange resultatensets.",
+          "screen": "Projecten zoeken",
+          "routeLabel": "Projecten zoeken",
           "checkpoints": ["Bekijk de beste AI-matchscores", "Gebruik domein-, fase-, status- en locatiefilters", "Navigeer tussen resultaatpagina's zonder eindeloos scrollen"]
         },
         "post": {
           "name": "Plaatsen",
           "tagline": "Publiceer een duidelijk samenwerkingsverzoek.",
           "desc": "Gebruik het berichtformulier om het klinische probleem, de benodigde expertise, projectfase, type samenwerkingspartner en locatie te beschrijven. Berichten blijven gestructureerd genoeg om goed te matchen en te doorzoeken.",
-          "screen": "Kans plaatsen",
+          "screen": "Projectbericht maken",
           "routeLabel": "Bericht aanmaken",
           "checkpoints": ["Schrijf een specifieke titel en samenvatting", "Selecteer domein, fase en type samenwerkingspartner", "Houd patiëntgegevens en bestanden buiten het bericht"]
         },
@@ -254,7 +257,7 @@
       "needsEngineering": "Zoekt engineering",
       "needsClinical": "Zoekt klinische input"
     },
-    "browse": "Berichten verkennen",
+    "browse": "Projecten zoeken",
     "myPosts": "Mijn berichten",
     "newPost": "Nieuw bericht",
     "heroBadgeAll": "05 Directory",
@@ -421,6 +424,7 @@
     "nearMe": "Bij mij in de buurt · {{location}}",
     "searchLocationPlaceholder": "Zoek stad of land...",
     "postedByOptions": {
+      "myself": "Ikzelf",
       "anyone": "Iedereen",
       "engineer": "Ingenieur",
       "clinician": "Clinicus"
@@ -440,7 +444,7 @@
       "postsTitle": "Nog geen berichten",
       "postsDesc": "Je gepubliceerde en conceptmogelijkheden verschijnen hier.",
       "opportunitiesTitle": "Nog geen mogelijkheden",
-      "opportunitiesDesc": "Wees de eerste om een samenwerkingsmogelijkheid te plaatsen."
+      "opportunitiesDesc": "Maak als eerste een projectbericht."
     },
     "aiMatch": "AI-match",
     "profileMatch": "Profielmatch",
@@ -657,7 +661,7 @@
     "subtitle": "Dit is wat er speelt op HealthAI.",
     "signedInAs": "Ingelogd als",
     "tagline": "Werk samen, innoveer en bouw samen aan de toekomst van de zorg.",
-    "postOpportunity": "Mogelijkheid plaatsen",
+    "postOpportunity": "Projectbericht maken",
     "weeklyOverview": "Wekelijks overzicht",
     "myPosts": "Mijn berichten",
     "totalCreated": "Totaal aangemaakt",
@@ -676,21 +680,21 @@
     "hoverProfiles": "Beweeg over profielen voor details.",
     "slotPending": "Tijdstip in afwachting",
     "savedPosts": "Opgeslagen berichten",
-    "browseAll": "Alles bekijken",
+    "browseAll": "Projecten zoeken",
     "removeFromSaved": "Verwijderen uit opgeslagen",
     "quickActions": "Snelle acties",
     "newPost": "Nieuw bericht",
-    "browsePosts": "Berichten verkennen",
+    "browsePosts": "Projecten zoeken",
     "viewMeetings": "Vergaderingen bekijken",
     "getStarted": "Aan de slag",
     "onboarding": {
       "profileTitle": "Vervolledig je profiel",
       "profileBody": "Voeg je expertise-tags, bio en instelling toe zodat samenwerkingspartners je kunnen vinden.",
       "profileCta": "Naar profiel",
-      "browseTitle": "Verken de directory",
+      "browseTitle": "Projecten zoeken",
       "browseBody": "Ontdek actieve samenwerkingsmogelijkheden van clinici en ingenieurs.",
-      "browseCta": "Directory verkennen",
-      "postTitle": "Mogelijkheid plaatsen",
+      "browseCta": "Projecten zoeken",
+      "postTitle": "Projectbericht maken",
       "postBody": "Heb je een projectidee? Plaats het en laat de juiste partner je vinden.",
       "postCta": "Nu plaatsen"
     },
@@ -1069,7 +1073,7 @@
     "startOver": "Opnieuw beginnen",
     "restored": "We hebben bewaard wat je had getypt voordat de pagina opnieuw laadde.",
     "backToDirectory": "Terug naar directory",
-    "heading": "Plaats een samenwerkingsmogelijkheid.",
+    "heading": "Maak een projectbericht.",
     "desc": "Maak verbinding met de juiste partner binnen engineering en zorg. Geen bestandsuploads — details worden gedeeld tijdens vergaderingen onder NDA.",
     "saveDraft": "Opslaan als concept",
     "savingDraft": "Concept opslaan…",
@@ -1099,7 +1103,7 @@
       "desc": "De link is mogelijk verbroken, het bericht is mogelijk verwijderd, of de pagina is ergens anders naartoe verplaatst. Controleer de URL of kies een van de snelkoppelingen hieronder.",
       "goBack": "Terug",
       "backHome": "Terug naar home",
-      "browsePosts": "Berichten verkennen",
+      "browsePosts": "Projecten zoeken",
       "quickLinks": "Snelle links",
       "dashboard": "Dashboard",
       "meetings": "Vergaderingen",
@@ -1410,7 +1414,7 @@
   "postDetail": {
     "publishing": "Bezig met publiceren…",
     "noticeDraftSaved": "Concept opgeslagen. Alleen jij ziet het tot je het publiceert.",
-    "noticePublished": "Je bericht staat online. Andere leden kunnen het nu vinden bij Berichten verkennen.",
+    "noticePublished": "Je bericht staat online. Andere leden kunnen het nu vinden bij Projecten zoeken.",
     "backToDirectory": "Terug naar directory",
     "loadFailedTitle": "Kan dit bericht niet laden",
     "loadFailedDesc": "Er is een probleem opgetreden bij het laden van deze vermelding. Controleer je verbinding en probeer het opnieuw.",
