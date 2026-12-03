@@ -424,6 +424,7 @@
     "nearMe": "Yakınımda · {{location}}",
     "searchLocationPlaceholder": "Şehir veya ülke ara...",
     "postedByOptions": {
+      "myself": "Ben",
       "anyone": "Herkes",
       "engineer": "Mühendis",
       "clinician": "Klinisyen"

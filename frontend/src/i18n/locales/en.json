@@ -424,6 +424,7 @@
     "nearMe": "Near me · {{location}}",
     "searchLocationPlaceholder": "Search city or country...",
     "postedByOptions": {
+      "myself": "Myself",
       "anyone": "Anyone",
       "engineer": "Engineer",
       "clinician": "Clinician"

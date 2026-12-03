@@ -424,6 +424,7 @@
     "nearMe": "Bij mij in de buurt · {{location}}",
     "searchLocationPlaceholder": "Zoek stad of land...",
     "postedByOptions": {
+      "myself": "Ikzelf",
       "anyone": "Iedereen",
       "engineer": "Ingenieur",
       "clinician": "Clinicus"
