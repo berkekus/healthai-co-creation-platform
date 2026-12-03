@@ -132,6 +132,25 @@ describe('GET /api/posts — open posts and expiry', () => {
     expect(titles(res)).not.toContain('Past its date')
   })
 
+  // After the 10 November meeting the admin account saw nothing under "Open" and 36 posts under
+  // "All statuses". The filter is right; those posts had expired or closed.
+  it('shows an admin every open post by other members, and none that expired or closed', async () => {
+    const { token: author } = await createUser()
+    const { token: admin } = await createUser({ role: 'admin' })
+    await createPublishedPost(author, { title: 'Live, future date' })
+    const lapsed = await createPublishedPost(author, { title: 'Live, date passed' })
+    await Post.updateOne({ _id: lapsed.id ?? lapsed._id }, { expiryDate: new Date(Date.now() - 60_000) })
+    await expireDuePosts()
+    const partnered = await createPublishedPost(author, { title: 'Partner found' })
+    await Post.updateOne({ _id: partnered.id ?? partnered._id }, { status: 'partner_found' })
+
+    const open = await api.get('/api/posts?status=open&limit=50').set('Authorization', `Bearer ${admin}`)
+    expect(titles(open)).toEqual(['Live, future date'])
+
+    const all = await api.get('/api/posts?limit=50').set('Authorization', `Bearer ${admin}`)
+    expect(titles(all)).toEqual(expect.arrayContaining(['Live, future date', 'Live, date passed', 'Partner found']))
+  })
+
   it('applies the status filter to your own posts too', async () => {
     const { token } = await createUser()
     await createPublishedPost(token, { title: 'Mine, live' })
