@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Link, MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import ScrollToTop from '../router/ScrollToTop'
 
@@ -15,6 +15,8 @@ function renderAt(path: string) {
       <Routes>
         <Route path="/posts" element={<><Link to="/posts/1">open post</Link><Link to="/posts?sort=new">sort</Link></>} />
         <Route path="/posts/1" element={<Back />} />
+        <Route path="/dashboard" element={<Link to="/#how">how it works</Link>} />
+        <Route path="/" element={<><section id="how" /><section id="trust" /><Link to="/#trust">trust</Link></>} />
       </Routes>
     </MemoryRouter>,
   )
@@ -48,5 +50,27 @@ describe('ScrollToTop', () => {
 
     fireEvent.click(screen.getByText('back'))
     expect(window.scrollTo).not.toHaveBeenCalled()
+  })
+
+  describe('links to a section', () => {
+    beforeEach(() => {
+      Element.prototype.scrollIntoView = vi.fn()
+    })
+    const scrolledTo = () => vi.mocked(Element.prototype.scrollIntoView).mock.contexts.map(el => (el as Element).id)
+
+    it('scrolls to the section named in the hash when arriving from another page', async () => {
+      renderAt('/dashboard')
+      vi.mocked(window.scrollTo).mockClear()
+
+      fireEvent.click(screen.getByText('how it works'))
+      await waitFor(() => expect(scrolledTo()).toContain('how'))
+      expect(window.scrollTo).not.toHaveBeenCalledWith(0, 0)
+    })
+
+    it('scrolls to a section when only the hash changes on the same page', async () => {
+      renderAt('/')
+      fireEvent.click(screen.getByText('trust'))
+      await waitFor(() => expect(scrolledTo().at(-1)).toBe('trust'))
+    })
   })
 })
