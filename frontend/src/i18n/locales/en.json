@@ -113,6 +113,9 @@
       "directoryMatching": "Directory & Matching",
       "institutionalVerification": "Verified Accounts",
       "ndaMeetingFlow": "NDA & Meeting Flow",
+      "directoryMatchingDesc": "Clinicians and engineers publish short, structured posts: the health domain, the expertise they need, the project stage and the commitment expected. The directory ranks posts by how well they fit your profile, so partners are found by design, not by coincidence or personal networks.",
+      "institutionalVerificationDesc": "Every account starts with a confirmed email address and states its role and institution, so you know who you are talking to before the first meeting.",
+      "ndaMeetingFlowDesc": "Interest starts with a short message. The post owner proposes times, the other side picks one, and you meet on your own Zoom or Teams. Ideas stay high-level until both sides choose to go further, and the post closes as \"Partner Found\" once a collaboration forms.",
       "questionsPrompt": "Have any questions about the platform?",
       "readPolicy": "Read policy →"
     },

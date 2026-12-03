@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, fireEvent } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import LandingPage from '../pages/LandingPage'
 import GuestRoute from '../router/GuestRoute'
@@ -46,6 +46,16 @@ describe('landing authentication navigation', () => {
     expect(document.getElementById('trust')).toHaveTextContent(i18n.t('landing.structured.titleLine1'))
     expect(document.getElementById('how')).not.toBeNull()
   })
+})
+
+it('opens a Structured collaboration card to explain it', () => {
+  render(<MemoryRouter><LandingPage /></MemoryRouter>)
+  const card = screen.getByRole('button', { name: 'Directory & Matching' })
+  expect(card).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.queryByText(/found by design/)).not.toBeInTheDocument()
+  fireEvent.click(card)
+  expect(card).toHaveAttribute('aria-expanded', 'true')
+  expect(screen.getByText(/found by design/)).toBeVisible()
 })
 
 function registrationRoute() {

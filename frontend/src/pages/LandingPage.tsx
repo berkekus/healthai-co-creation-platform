@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ROUTES } from '../constants/routes'
@@ -37,6 +37,37 @@ function Icon({ name, className = '', filled = false }: { name: string; classNam
     >
       {name}
     </span>
+  )
+}
+
+// ── Structured collaboration: a card that opens to explain itself ──
+function StructuredCard({ title, body, tone }: { title: string; body: string; tone: 'white' | 'teal' }) {
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+  const surface = tone === 'white'
+    ? 'bg-white border border-neutral-100'
+    : 'bg-hai-teal'
+  return (
+    <div className={`${surface} rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-md transition-shadow`}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(o => !o)}
+        className="w-full p-7 flex items-center justify-between gap-4 text-left group"
+      >
+        <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{title}</span>
+        {/* The icon font draws from the words "add"/"remove"; keep them out of the button's name. */}
+        <span aria-hidden="true" className="flex">
+          <Icon name={open ? 'remove' : 'add'} className={tone === 'white' ? 'text-neutral-500 group-hover:text-neutral-900 transition-colors' : 'text-neutral-900'} />
+        </span>
+      </button>
+      {open && (
+        <p id={panelId} className="px-7 pb-7 -mt-2 font-body text-base leading-relaxed text-neutral-800">
+          {body}
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -771,21 +802,12 @@ export default function LandingPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-5">
-                <div className="bg-white rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-neutral-100 flex items-center justify-between group cursor-pointer hover:shadow-md transition-shadow">
-                  <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{t('landing.structured.directoryMatching')}</span>
-                  <Icon name="add" className="text-neutral-500 group-hover:text-neutral-900 transition-colors" />
-                </div>
-                <div className="bg-white rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-neutral-100 flex items-center justify-between group cursor-pointer hover:shadow-md transition-shadow">
-                  <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{t('landing.structured.institutionalVerification')}</span>
-                  <Icon name="add" className="text-neutral-500 group-hover:text-neutral-900 transition-colors" />
-                </div>
+                <StructuredCard tone="white" title={t('landing.structured.directoryMatching')} body={t('landing.structured.directoryMatchingDesc')} />
+                <StructuredCard tone="white" title={t('landing.structured.institutionalVerification')} body={t('landing.structured.institutionalVerificationDesc')} />
               </div>
 
               <div className="space-y-5">
-                <div className="bg-hai-teal rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] flex items-center justify-between group cursor-pointer hover:shadow-md transition-shadow h-[88px]">
-                  <span className="font-body text-lg md:text-xl font-semibold text-neutral-900">{t('landing.structured.ndaMeetingFlow')}</span>
-                  <Icon name="add" className="text-neutral-900" />
-                </div>
+                <StructuredCard tone="teal" title={t('landing.structured.ndaMeetingFlow')} body={t('landing.structured.ndaMeetingFlowDesc')} />
                 <div className="bg-hai-teal rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] flex items-center justify-between">
                   <span className="font-body text-base md:text-lg font-semibold text-neutral-900 max-w-[170px] leading-tight">{t('landing.structured.questionsPrompt')}</span>
                   <Link to={ROUTES.PRIVACY} className="bg-hai-plum text-hai-mint px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all shadow-sm whitespace-nowrap">

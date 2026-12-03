@@ -113,6 +113,9 @@
       "directoryMatching": "Directory & Matching",
       "institutionalVerification": "Geverifieerde accounts",
       "ndaMeetingFlow": "NDA & Vergaderproces",
+      "directoryMatchingDesc": "Clinici en ingenieurs plaatsen korte, gestructureerde berichten: het zorgdomein, de expertise die ze zoeken, de projectfase en de verwachte inzet. De directory rangschikt berichten op hoe goed ze bij je profiel passen, zodat partners bewust worden gevonden en niet door toeval of persoonlijke netwerken.",
+      "institutionalVerificationDesc": "Elk account begint met een bevestigd e-mailadres en vermeldt zijn rol en instelling, zodat je weet met wie je praat vóór de eerste vergadering.",
+      "ndaMeetingFlowDesc": "Interesse begint met een kort bericht. De eigenaar van het bericht stelt tijden voor, de andere partij kiest er een en jullie spreken af via je eigen Zoom of Teams. Ideeën blijven op hoofdlijnen tot beide partijen verder willen, en het bericht sluit als \"Partner gevonden\" zodra er een samenwerking ontstaat.",
       "questionsPrompt": "Heb je vragen over het platform?",
       "readPolicy": "Lees beleid →"
     },

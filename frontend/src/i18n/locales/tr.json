@@ -113,6 +113,9 @@
       "directoryMatching": "Dizin ve Eşleştirme",
       "institutionalVerification": "Doğrulanmış Hesaplar",
       "ndaMeetingFlow": "NDA ve Toplantı Süreci",
+      "directoryMatchingDesc": "Klinisyenler ve mühendisler kısa, yapılandırılmış ilanlar yayınlar: sağlık alanı, aranan uzmanlık, projenin aşaması ve beklenen katkı düzeyi. Dizin ilanları profilinize ne kadar uyduğuna göre sıralar; böylece ortaklar tesadüfle ya da kişisel çevreyle değil, bilinçli olarak bulunur.",
+      "institutionalVerificationDesc": "Her hesap doğrulanmış bir e-posta adresiyle başlar ve rolünü ve kurumunu belirtir; böylece ilk toplantıdan önce kiminle konuştuğunuzu bilirsiniz.",
+      "ndaMeetingFlowDesc": "İlgi kısa bir mesajla başlar. İlan sahibi zaman önerir, karşı taraf birini seçer ve kendi Zoom ya da Teams hesabınızda görüşürsünüz. İki taraf da ilerlemeye karar verene kadar fikirler genel düzeyde kalır; bir işbirliği kurulduğunda ilan \"Ortak Bulundu\" olarak kapanır.",
       "questionsPrompt": "Platform hakkında sorularınız mı var?",
       "readPolicy": "Politikayı oku →"
     },
@@ -1566,7 +1569,7 @@
     "domainInvalid": "Alanlardan biri boş ya da çok uzun.",
     "postExpiredReopen": "Bu ilanın süresi doldu. Yeniden açmak için yeni bir bitiş tarihi seçin.",
     "reopenNotAllowed": "Yalnızca \"Ortak bulundu\" olarak işaretlenmiş bir ilan yeniden açılabilir.",
-    "partnerFoundNotAllowed": "Yalnızca yayınlanmış bir ilan \"Ortak bulundu\" olarak işaretlenebilir.",
+    "partnerFoundNotAllowed": "Yalnızca yayınlanmış bir ilan \"Ortak Bulundu\" olarak işaretlenebilir.",
     "postClosed": "Bu ilan artık istek kabul etmiyor.",
     "ownPost": "Bu işlemi kendi ilanınızda yapamazsınız.",
     "openRequestExists": "Bu ilan için zaten açık bir toplantı isteğiniz var.",

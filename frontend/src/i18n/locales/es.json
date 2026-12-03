@@ -113,6 +113,9 @@
       "directoryMatching": "Directorio y Emparejamiento",
       "institutionalVerification": "Cuentas verificadas",
       "ndaMeetingFlow": "NDA y Flujo de Reuniones",
+      "directoryMatchingDesc": "Clínicos e ingenieros publican anuncios breves y estructurados: el ámbito sanitario, la experiencia que necesitan, la fase del proyecto y el compromiso esperado. El directorio ordena los anuncios según lo bien que encajan con tu perfil, para que los socios se encuentren por diseño y no por casualidad o por contactos personales.",
+      "institutionalVerificationDesc": "Cada cuenta empieza con una dirección de correo confirmada e indica su función e institución, para que sepas con quién hablas antes de la primera reunión.",
+      "ndaMeetingFlowDesc": "El interés empieza con un mensaje breve. Quien publica propone horarios, la otra parte elige uno y os reunís en vuestro propio Zoom o Teams. Las ideas se mantienen a alto nivel hasta que ambas partes deciden avanzar, y el anuncio se cierra como \"Socio encontrado\" cuando se forma una colaboración.",
       "questionsPrompt": "¿Tienes alguna pregunta sobre la plataforma?",
       "readPolicy": "Leer política →"
     },
