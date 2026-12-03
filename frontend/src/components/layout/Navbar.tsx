@@ -120,8 +120,14 @@ function NotifDropdown({
   )
 }
 
-export default function Navbar() {
+/**
+ * The one header of the site. `variant="landing"` floats it over the landing hero
+ * (see-through until the page scrolls); everywhere else it is the solid sticky bar.
+ */
+export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing' }) {
   const { t } = useTranslation()
+  const isLanding = variant === 'landing'
+  const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY >= 8)
   const { user, logout } = useAuthStore()
   const { unreadCount, fetchByUser: fetchNotifs, getByUser, markAllRead } = useNotificationStore()
   const navigate = useNavigate()
@@ -152,6 +158,13 @@ export default function Navbar() {
     if (notifTimer.current) clearTimeout(notifTimer.current)
     setNotifOpen(false)
   }
+
+  // What the platform is, for guests and members alike; the landing sections are reached by hash.
+  const infoLinks: { to: string; label: string }[] = [
+    { to: '/#how',       label: t('landing.nav.how') },
+    { to: '/#trust',     label: t('landing.nav.trust') },
+    { to: ROUTES.ABOUT,  label: t('nav.about') },
+  ]
 
   const navLinks: { to: string; label: string }[] = [
     { to: ROUTES.DASHBOARD, label: t('nav.dashboard') },
@@ -197,13 +210,41 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', onDoc)
   }, [notifOpen])
 
+  useEffect(() => {
+    if (!isLanding) return
+    const onScroll = () => setScrolled(window.scrollY >= 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [isLanding])
+
+  // Hash links point at landing sections, which are never "the page you are on".
   const isActive = (to: string) =>
-    to === ROUTES.DASHBOARD
-      ? location.pathname === to
-      : location.pathname === to || location.pathname.startsWith(to + '/')
+    to.startsWith('/#')
+      ? false
+      : to === ROUTES.DASHBOARD
+        ? location.pathname === to
+        : location.pathname === to || location.pathname.startsWith(to + '/')
+
+  const linkClass = (to: string) =>
+    `px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-colors duration-200 ease-in-out ${
+      isActive(to)
+        ? 'bg-hai-mint/55 text-hai-plum'
+        : 'text-neutral-600 hover:text-neutral-900 hover:bg-black/5'
+    }`
+
+  const drawerLinks = user
+    ? [...infoLinks, ...navLinks, { to: ROUTES.MESSAGES, label: unreadMessages > 0 ? t('nav.messagesUnread', { n: unreadMessages }) : t('nav.messages') }]
+    : infoLinks
+
+  const headerClass = isLanding
+    ? `fixed inset-x-0 top-0 z-50 h-[76px] backdrop-blur-md border-b font-body transition-colors duration-300 ${
+        scrolled ? 'bg-white/90 border-line' : 'bg-white/25 border-transparent'
+      }`
+    : 'sticky top-0 z-50 h-[76px] bg-white/90 backdrop-blur-md border-b border-line font-body'
 
   return (
-    <header className="sticky top-0 z-50 h-[76px] bg-white/90 backdrop-blur-md border-b border-line font-body">
+    <header className={headerClass} data-scrolled={isLanding ? String(scrolled) : undefined}>
       <div className="max-w-[1640px] mx-auto h-full px-4 sm:px-6 md:px-10 2xl:px-0 flex items-center justify-between gap-2 sm:gap-8">
 
         {/* Brand — Erasmus+ funding mark sits left of the HealthAI lockup.
@@ -216,44 +257,20 @@ export default function Navbar() {
           <img src="/images/healthailogo.svg" alt="HealthAI" className="h-5 sm:h-6 md:h-7 w-auto" />
         </Link>
 
-        {/* Signed in, three Turkish labels ("Kontrol Paneli", "İlanları Keşfet"...) plus the right-hand
-            cluster do not fit between 768 and 1023px, which pushed the avatar and language menu off
-            screen; the drawer covers that range. The two signed-out links still fit from md. */}
-        <nav className={`hidden ${user ? 'lg:flex' : 'md:flex'} flex-1 items-center justify-center gap-3`}>
-          {user ? navLinks.map(({ to, label }) => {
-            const active = isActive(to)
-            return (
-              <Link
-                key={to}
-                to={to}
-                className={`px-5 py-2.5 rounded-full text-sm font-bold transition-colors duration-200 ease-in-out ${
-                  active
-                    ? 'bg-hai-mint/55 text-hai-plum'
-                    : 'text-neutral-600 hover:text-neutral-900 hover:bg-black/5'
-                }`}
-              >
-                {label}
-              </Link>
-            )
-          }) : (
-            <div className="flex items-center gap-1">
-              <Link
-                to="/"
-                className="px-5 py-2.5 rounded-full text-sm font-bold text-neutral-600 hover:text-neutral-900 hover:bg-black/5 transition-colors duration-200 ease-in-out"
-              >
-                {t('nav.home')}
-              </Link>
-              <Link
-                to={ROUTES.ABOUT}
-                className={`px-5 py-2.5 rounded-full text-sm font-bold transition-colors duration-200 ease-in-out ${
-                  isActive(ROUTES.ABOUT)
-                    ? 'bg-hai-mint/55 text-hai-plum'
-                    : 'text-neutral-600 hover:text-neutral-900 hover:bg-black/5'
-                }`}
-              >
-                {t('nav.about')}
-              </Link>
-            </div>
+        {/* Links sit beside the logo: what the platform is (How it works, Trust, About), then,
+            signed in, where you work. Signed in that is six or seven labels plus the right-hand
+            cluster, which in Turkish only fits from xl; below that the drawer carries them. */}
+        <nav className={`hidden ${user ? 'xl:flex' : 'md:flex'} flex-1 items-center gap-1`}>
+          {infoLinks.map(({ to, label }) => (
+            <Link key={to} to={to} className={linkClass(to)}>{label}</Link>
+          ))}
+          {user && (
+            <>
+              <span aria-hidden className="mx-2 h-5 w-px bg-neutral-200" />
+              {navLinks.map(({ to, label }) => (
+                <Link key={to} to={to} aria-current={isActive(to) ? 'page' : undefined} className={linkClass(to)}>{label}</Link>
+              ))}
+            </>
           )}
         </nav>
 
@@ -376,15 +393,14 @@ export default function Navbar() {
             </>
           )}
 
-          {/* Mobile hamburger */}
-          {user && (
-            <IconButton
-              onClick={() => setMenuOpen(o => !o)}
-              label={t('nav.toggleMenu')}
-              icon={menuOpen ? <X size={17} /> : <Menu size={17} />}
-              className="lg:hidden"
-            />
-          )}
+          {/* Menu button wherever the link row is hidden — for guests too, so About stays reachable on a phone */}
+          <IconButton
+            onClick={() => setMenuOpen(o => !o)}
+            label={t('nav.toggleMenu')}
+            aria-expanded={menuOpen}
+            icon={menuOpen ? <X size={17} /> : <Menu size={17} />}
+            className={user ? 'xl:hidden' : 'md:hidden'}
+          />
 
           {/* Language toggle — always far right */}
           <LanguageToggle />
@@ -392,9 +408,9 @@ export default function Navbar() {
       </div>
 
       {/* Mobile drawer */}
-      {menuOpen && user && (
-        <div className="lg:hidden absolute top-[76px] inset-x-0 z-40 bg-white border-b border-neutral-200 shadow-lg py-2 font-body">
-          {[...navLinks, { to: ROUTES.MESSAGES, label: unreadMessages > 0 ? t('nav.messagesUnread', { n: unreadMessages }) : t('nav.messages') }].map(({ to, label }) => {
+      {menuOpen && (
+        <div className={`${user ? 'xl:hidden' : 'md:hidden'} absolute top-[76px] inset-x-0 z-40 bg-white border-b border-neutral-200 shadow-lg py-2 font-body`}>
+          {drawerLinks.map(({ to, label }) => {
             const active = isActive(to)
             return (
               <Link
@@ -411,6 +427,16 @@ export default function Navbar() {
               </Link>
             )
           })}
+          {!user && (
+            <div className="mx-6 mt-2 flex gap-2 border-t border-neutral-200 pt-3 pb-1">
+              <Link to={ROUTES.LOGIN} onClick={() => setMenuOpen(false)} className="flex-1 rounded-full border border-neutral-300 py-2.5 text-center text-sm font-bold text-neutral-800 hover:bg-neutral-50 transition-colors">
+                {t('nav.signIn')}
+              </Link>
+              <Link to={ROUTES.REGISTER} onClick={() => setMenuOpen(false)} className="flex-1 rounded-full bg-hai-plum py-2.5 text-center text-sm font-bold text-white hover:bg-black transition-colors">
+                {t('nav.signUp')}
+              </Link>
+            </div>
+          )}
         </div>
       )}
     </header>

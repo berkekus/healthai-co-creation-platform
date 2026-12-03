@@ -70,7 +70,7 @@ describe('ScrollToTop', () => {
     it('scrolls to a section when only the hash changes on the same page', async () => {
       renderAt('/')
       fireEvent.click(screen.getByText('trust'))
-      await waitFor(() => expect(scrolledTo().at(-1)).toBe('trust'))
+      await waitFor(() => expect(scrolledTo().slice(-1)[0]).toBe('trust'))
     })
   })
 })
