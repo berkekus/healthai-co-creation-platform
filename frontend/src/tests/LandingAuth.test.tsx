@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, within, fireEvent } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import LandingPage from '../pages/LandingPage'
 import GuestRoute from '../router/GuestRoute'
@@ -21,23 +21,30 @@ function signIn() {
 }
 
 describe('landing authentication navigation', () => {
-  it('shows member destinations and removes registration links on desktop and mobile', () => {
+  it('gives members the app navbar on the landing page, with no registration offers', () => {
     signIn()
     render(<MemoryRouter><LandingPage /></MemoryRouter>)
     const nav = within(screen.getByRole('navigation'))
-    expect(nav.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', ROUTES.DASHBOARD)
-    expect(nav.getByRole('link', { name: 'Find Projects' })).toHaveAttribute('href', ROUTES.POSTS)
-    expect(nav.getByRole('link', { name: 'My Meeting Requests' })).toHaveAttribute('href', ROUTES.MEETINGS)
-    expect(screen.queryByText('Request Access')).not.toBeInTheDocument()
-    expect(screen.queryByText('Go to Dashboard')).not.toBeInTheDocument()
+    expect(nav.getByRole('link', { name: i18n.t('nav.dashboard') })).toHaveAttribute('href', ROUTES.DASHBOARD)
+    expect(nav.getByRole('link', { name: i18n.t('nav.browse') })).toHaveAttribute('href', ROUTES.POSTS)
+    expect(screen.getByRole('button', { name: i18n.t('nav.accountMenu') })).toBeInTheDocument()
     expect(document.querySelector(`a[href="${ROUTES.REGISTER}"]`)).toBeNull()
-    fireEvent.click(nav.getByRole('button', { name: 'Toggle navigation menu' }))
-    expect(screen.getAllByRole('link', { name: 'My Meeting Requests' })).toHaveLength(2)
   })
 
-  it('keeps registration available to guests', () => {
+  it('offers guests Sign up, never Request Access', () => {
     render(<MemoryRouter><LandingPage /></MemoryRouter>)
-    expect(within(screen.getByRole('navigation')).getByRole('link', { name: 'Request Access' })).toHaveAttribute('href', ROUTES.REGISTER)
+    expect(screen.queryByText('Request Access')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: i18n.t('nav.signUp') })[0]).toHaveAttribute('href', ROUTES.REGISTER)
+  })
+
+  it('drops the repeated GDPR headline and hides unverified numbers and upcoming features', () => {
+    render(<MemoryRouter><LandingPage /></MemoryRouter>)
+    expect(screen.queryByText(i18n.t('landing.trust.gdprNative'))).not.toBeInTheDocument()
+    expect(screen.queryByText('1000+')).not.toBeInTheDocument()
+    expect(screen.queryByText('30+')).not.toBeInTheDocument()
+    expect(screen.queryByText(i18n.t('landing.upcoming.subtitle'))).not.toBeInTheDocument()
+    expect(document.getElementById('trust')).toHaveTextContent(i18n.t('landing.structured.titleLine1'))
+    expect(document.getElementById('how')).not.toBeNull()
   })
 })
 

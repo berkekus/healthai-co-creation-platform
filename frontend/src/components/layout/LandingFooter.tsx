@@ -57,7 +57,7 @@ export default function LandingFooter() {
           <ul className="space-y-2 text-sm font-semibold">
             <li><Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} state={{ role: 'healthcare_professional' }} className="hover:text-white transition-colors">{t('footer.forClinicians')}</Link></li>
             <li><Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} state={{ role: 'engineer' }} className="hover:text-white transition-colors">{t('footer.forEngineers')}</Link></li>
-            <li><Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} className="hover:text-white transition-colors">{t(user ? 'landing.nav.findProjects' : 'landing.actions.requestAccess')}</Link></li>
+            <li><Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} className="hover:text-white transition-colors">{t(user ? 'landing.nav.findProjects' : 'landing.actions.signUp')}</Link></li>
             <li><a href="mailto:team@healthai.edu" className="hover:text-white transition-colors">{t('footer.contactTeam')}</a></li>
           </ul>
         </div>
