@@ -94,4 +94,13 @@ describe('Navbar', () => {
     expect(header).toHaveAttribute('data-scrolled', 'true')
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
   })
+
+  it('keeps Admin out of the desktop link row so the header fits at 1280px, and offers it in the drawer', () => {
+    useAuthStore.setState({ user: { ...ana, role: 'admin' as never }, isAuthenticated: true })
+    renderNavbar()
+    const rowHrefs = within(screen.getByRole('navigation')).getAllByRole('link').map(a => a.getAttribute('href'))
+    expect(rowHrefs).not.toContain(ROUTES.ADMIN)
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('nav.toggleMenu') }))
+    expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toContain(ROUTES.ADMIN)
+  })
 })

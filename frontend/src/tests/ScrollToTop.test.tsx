@@ -16,7 +16,7 @@ function renderAt(path: string) {
         <Route path="/posts" element={<><Link to="/posts/1">open post</Link><Link to="/posts?sort=new">sort</Link></>} />
         <Route path="/posts/1" element={<Back />} />
         <Route path="/dashboard" element={<Link to="/#how">how it works</Link>} />
-        <Route path="/" element={<><section id="how" /><section id="trust" /><Link to="/#trust">trust</Link></>} />
+        <Route path="/" element={<><section id="how" /><section id="trust" /><Link to="/#trust">trust</Link><Link to="/">home</Link></>} />
       </Routes>
     </MemoryRouter>,
   )
@@ -71,6 +71,23 @@ describe('ScrollToTop', () => {
       renderAt('/')
       fireEvent.click(screen.getByText('trust'))
       await waitFor(() => expect(scrolledTo().slice(-1)[0]).toBe('trust'))
+    })
+
+    it('scrolls to the section again when the same link is clicked twice', async () => {
+      renderAt('/')
+      fireEvent.click(screen.getByText('trust'))
+      await waitFor(() => expect(scrolledTo()).toHaveLength(1))
+      fireEvent.click(screen.getByText('trust'))
+      await waitFor(() => expect(scrolledTo()).toEqual(['trust', 'trust']))
+    })
+
+    it('goes back to the top when a section link is followed by the plain page link', async () => {
+      renderAt('/')
+      fireEvent.click(screen.getByText('trust'))
+      await waitFor(() => expect(scrolledTo()).toEqual(['trust']))
+      vi.mocked(window.scrollTo).mockClear()
+      fireEvent.click(screen.getByText('home'))
+      expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
     })
   })
 })

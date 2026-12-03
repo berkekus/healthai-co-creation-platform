@@ -171,7 +171,9 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
     { to: ROUTES.POSTS,     label: t('nav.browse') },
     { to: ROUTES.MEETINGS,  label: t('nav.meetings') },
   ]
-  if (user?.role === 'admin') navLinks.push({ to: ROUTES.ADMIN, label: t('nav.admin') })
+  // Admin stays out of the desktop row: with it, Turkish and Spanish labels overflow the header at
+  // 1280px. Admins reach it from the avatar menu, and below xl from the drawer.
+  const adminLinks: { to: string; label: string }[] = user?.role === 'admin' ? [{ to: ROUTES.ADMIN, label: t('nav.admin') }] : []
 
   const handleLogout = () => {
     logout()
@@ -234,7 +236,7 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
     }`
 
   const drawerLinks = user
-    ? [...infoLinks, ...navLinks, { to: ROUTES.MESSAGES, label: unreadMessages > 0 ? t('nav.messagesUnread', { n: unreadMessages }) : t('nav.messages') }]
+    ? [...infoLinks, ...navLinks, ...adminLinks, { to: ROUTES.MESSAGES, label: unreadMessages > 0 ? t('nav.messagesUnread', { n: unreadMessages }) : t('nav.messages') }]
     : infoLinks
 
   const headerClass = isLanding
@@ -260,7 +262,7 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
         {/* Links sit beside the logo: what the platform is (How it works, Trust, About), then,
             signed in, where you work. Signed in that is six or seven labels plus the right-hand
             cluster, which in Turkish only fits from xl; below that the drawer carries them. */}
-        <nav className={`hidden ${user ? 'xl:flex' : 'md:flex'} flex-1 items-center gap-1`}>
+        <nav className={`hidden ${user ? 'xl:flex' : 'md:flex'} min-w-0 flex-1 items-center gap-1`}>
           {infoLinks.map(({ to, label }) => (
             <Link key={to} to={to} className={linkClass(to)}>{label}</Link>
           ))}
