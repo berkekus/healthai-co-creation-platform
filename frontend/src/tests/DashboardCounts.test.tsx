@@ -35,4 +35,13 @@ describe('Dashboard counts', () => {
     renderWithQuery(<MemoryRouter><DashboardPage /></MemoryRouter>)
     expect(await screen.findByText('42')).toBeInTheDocument()
   })
+
+  it('sends View all and Drafts to the post list filtered to my posts', async () => {
+    renderWithQuery(<MemoryRouter><DashboardPage /></MemoryRouter>)
+    const drafts = await screen.findByRole('link', { name: /draft/i })
+    expect(drafts).toHaveAttribute('href', '/posts?by=me&status=draft')
+    const viewAll = screen.getAllByRole('link', { name: /View all/ }).map(a => a.getAttribute('href'))
+    expect(viewAll).toContain('/posts?by=me')
+    expect(viewAll.some(href => href?.includes('mine='))).toBe(false)
+  })
 })
