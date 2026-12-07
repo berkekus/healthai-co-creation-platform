@@ -6,6 +6,7 @@ import User, { IUser } from '../models/User'
 import Post from '../models/Post'
 import Meeting from '../models/Meeting'
 import Notification from '../models/Notification'
+import CollaborationFeedback from '../models/CollaborationFeedback'
 import { sendVerificationEmail, sendAccountDeletedEmail, sendPasswordResetEmail } from './emailService'
 import { pushNotification } from './notificationService'
 import { deleteAvatarFile } from '../middleware/uploadMiddleware'
@@ -210,7 +211,7 @@ export async function updateNotifPrefs(
   prefs: Partial<IUser['notifPrefs']>
 ) {
   const update: Record<string, unknown> = {}
-  const allowed: (keyof IUser['notifPrefs'])[] = ['meetingRequests', 'meetingUpdates', 'interestReceived', 'adminMessages', 'messages', 'weeklyDigest']
+  const allowed: (keyof IUser['notifPrefs'])[] = ['meetingRequests', 'meetingUpdates', 'interestReceived', 'adminMessages', 'messages', 'weeklyDigest', 'checkIns']
   for (const key of allowed) {
     if (typeof prefs[key] === 'boolean') update[`notifPrefs.${key}`] = prefs[key]
   }
@@ -370,6 +371,18 @@ async function cascadeDeleteUser(
     { ownerId: userId },
     { $set: { ownerName: 'Deleted user', ownerEmail: '' } },
     { session }
+  )
+  // Check-ins are personal data: the person's own answers go, and so do the answers
+  // others gave on the posts that are deleted with this account.
+  const ownPostIds = await Post.find({ authorId: userId }, { _id: 1 }, { session }).distinct('_id')
+  await CollaborationFeedback.deleteMany(
+    { $or: [{ respondentId: userId }, { postId: { $in: ownPostIds } }] },
+    { session },
+  )
+  await Post.updateMany(
+    { partnerId: userId },
+    { $set: { partnerName: 'Deleted user' }, $unset: { partnerId: 1 } },
+    { session },
   )
   await Post.deleteMany({ authorId: userId }, { session })
   await Notification.deleteMany({ userId }, { session })

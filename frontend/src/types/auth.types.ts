@@ -7,6 +7,8 @@ export interface NotifPrefs {
   adminMessages: boolean
   messages: boolean
   weeklyDigest: boolean
+  /** The four-week reminder to give feedback on a collaboration marked Partner Found. */
+  checkIns: boolean
 }
 
 export interface User {

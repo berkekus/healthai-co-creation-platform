@@ -22,7 +22,8 @@ import type { PostStatus } from '../../types/post.types'
 import api from '../../lib/api'
 import { exportSummaryToPdf } from '../../utils/pdfExport'
 import { postDetail } from '../../constants/routes'
-import ConfirmDialog from '../../components/ui/ConfirmDialog'
+import PartnerFoundDialog from '../../components/posts/PartnerFoundDialog'
+import type { PartnerChoice } from '../../types/feedback.types'
 import ProposeTimesModal from '../../components/meetings/ProposeTimesModal'
 import { CHAT_OPEN_STATUSES, MEETING_STATUS_STYLE, meetingRole } from '../../utils/meetingStatus'
 import { browserTimeZone, describeSlot, formatSlotDate, zonedTimeToUtc } from '../../utils/timeSlots'
@@ -141,12 +142,12 @@ export default function MeetingsPage() {
     navigate(`/messages/${data.data.id ?? data.data._id}`)
   })
 
-  const confirmPartnerFound = async () => {
+  const confirmPartnerFound = async (choice: PartnerChoice) => {
     if (!partnerFoundFor) return
     setPartnerFoundBusy(true)
     setPartnerFoundError(null)
     try {
-      await usePostStore.getState().markPartnerFound(partnerFoundFor.postId)
+      await usePostStore.getState().markPartnerFound(partnerFoundFor.postId, choice)
       // The server also closed the post's unanswered requests; reload to show both changes.
       await fetchByUser()
       setPartnerFoundFor(null)
@@ -284,18 +285,16 @@ export default function MeetingsPage() {
       )}
 
       {partnerFoundFor && (
-        <ConfirmDialog
-          title={t('partnerFound.confirmTitle')}
-          confirmLabel={partnerFoundBusy ? t('common.loading') : t('partnerFound.confirm')}
-          cancelLabel={t('common.cancel')}
-          onConfirm={confirmPartnerFound}
+        <PartnerFoundDialog
+          postId={partnerFoundFor.postId}
+          postTitle={partnerFoundFor.postTitle}
+          // Closing from a meeting most likely means this is the partner; the author can still change it.
+          preselectedId={partnerFoundFor.requesterId}
+          onConfirm={choice => void confirmPartnerFound(choice)}
           onCancel={() => setPartnerFoundFor(null)}
           busy={partnerFoundBusy}
           error={partnerFoundError}
-        >
-          <p>{t('partnerFound.confirmBody', { title: partnerFoundFor.postTitle })}</p>
-          <p>{t('partnerFound.confirmUndo')}</p>
-        </ConfirmDialog>
+        />
       )}
     </main>
   )

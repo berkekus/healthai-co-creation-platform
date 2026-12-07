@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import {
   createPost, getPost, listPosts, updatePost,
-  publishPost, markPartnerFound, reopenPost, deletePost, expressInterest,
+  publishPost, markPartnerFound, reopenPost, deletePost, expressInterest, getPartnerCandidates,
 } from '../controllers/postController'
 import { protect } from '../middleware/authMiddleware'
 import { postCreateLimiter } from '../middleware/rateLimiter'
@@ -13,6 +13,7 @@ router.post('/', protect, postCreateLimiter, createPost)
 router.get('/:id', protect, getPost)
 router.put('/:id', protect, updatePost)
 router.post('/:id/publish', protect, publishPost)
+router.get('/:id/partner-candidates', protect, getPartnerCandidates)
 router.post('/:id/partner-found', protect, markPartnerFound)
 router.post('/:id/reopen', protect, reopenPost)
 router.post('/:id/interest', protect, expressInterest)

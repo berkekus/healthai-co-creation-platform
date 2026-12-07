@@ -2,6 +2,7 @@ import Post, { IPost } from '../models/Post'
 import { FilterQuery, Types } from 'mongoose'
 import Meeting from '../models/Meeting'
 import SavedSearch from '../models/SavedSearch'
+import CollaborationFeedback from '../models/CollaborationFeedback'
 import { pushNotification } from './notificationService'
 import { makeError } from '../utils/AppError'
 import { MAX_POST_DOMAINS, domainFilterVariants, escapeRegex } from '../constants/domains'
@@ -267,16 +268,80 @@ export async function publishPost(id: string, requesterId: string) {
   return post
 }
 
-export async function markPartnerFound(id: string, requesterId: string) {
+/** Meetings that actually took place or have a time agreed: the people the author may have partnered with. */
+const PARTNER_MEETING_STATUSES = ['confirmed', 'completed'] as const
+
+/**
+ * The people the author met through this post, one entry each, for the "who did you
+ * partner with?" choice when marking it Partner Found.
+ */
+export async function partnerCandidates(id: string, requesterId: string) {
+  const post = await Post.findById(id).select('authorId')
+  if (!post) throw makeError('Post not found', 404)
+  if (post.authorId.toString() !== requesterId) throw makeError('Forbidden', 403)
+
+  const meetings = await Meeting.find({ postId: id, status: { $in: PARTNER_MEETING_STATUSES } })
+    .select('requesterId requesterName updatedAt')
+    .sort({ updatedAt: -1 })
+    .lean()
+  const seen = new Set<string>()
+  const candidates: { id: string; name: string }[] = []
+  for (const meeting of meetings) {
+    const userId = meeting.requesterId.toString()
+    if (seen.has(userId) || userId === requesterId) continue
+    seen.add(userId)
+    candidates.push({ id: userId, name: meeting.requesterName })
+  }
+  return candidates
+}
+
+export interface PartnerChoice {
+  /** A person the author met through this post. */
+  partnerId?: unknown
+  /** The partner is not on the platform, or did not meet through this post. */
+  external?: unknown
+  /** Optional name for an external partner. */
+  partnerName?: unknown
+}
+
+const PARTNER_NAME_MAX = 100
+
+async function resolvePartner(postId: string, authorId: string, choice: PartnerChoice | undefined) {
+  if (!choice || (choice.partnerId === undefined && choice.external === undefined)) return null
+  if (choice.external === true) {
+    const name = typeof choice.partnerName === 'string' ? choice.partnerName.trim() : ''
+    if (name.length > PARTNER_NAME_MAX) throw makeError('Partner name is too long', 400)
+    return { partnerIsExternal: true, partnerName: name || undefined }
+  }
+  if (typeof choice.partnerId !== 'string' || !Types.ObjectId.isValid(choice.partnerId)) {
+    throw makeError('Choose who you partnered with', 400)
+  }
+  const candidate = (await partnerCandidates(postId, authorId)).find(c => c.id === choice.partnerId)
+  if (!candidate) throw makeError('Choose someone you met through this post', 400)
+  return { partnerId: new Types.ObjectId(candidate.id), partnerName: candidate.name, partnerIsExternal: false }
+}
+
+export async function markPartnerFound(id: string, requesterId: string, choice?: PartnerChoice) {
   const post = await Post.findById(id)
   if (!post) throw makeError('Post not found', 404)
   if (post.authorId.toString() !== requesterId) throw makeError('Forbidden', 403)
   if (!['active', 'meeting_scheduled', 'expired'].includes(post.status)) {
     throw makeError('Only a published post can be marked as Partner Found', 400)
   }
+  // Older clients send no choice; the post is then closed without a recorded partner.
+  const partner = await resolvePartner(id, requesterId, choice)
 
   post.status = 'partner_found'
   await post.save()
+  const unset: Record<string, 1> = { checkInReminderSentAt: 1 }
+  if (!partner?.partnerId) unset.partnerId = 1
+  if (!partner?.partnerName) unset.partnerName = 1
+  if (!partner) unset.partnerIsExternal = 1
+  const set: Record<string, unknown> = { partnerFoundAt: new Date() }
+  if (partner) {
+    for (const [key, value] of Object.entries(partner)) if (value !== undefined) set[key] = value
+  }
+  await Post.updateOne({ _id: id }, { $set: set, $unset: unset })
 
   // Close requests still waiting on the owner and tell each requester. A meeting
   // that already has a confirmed time is left alone — it is often the very
@@ -326,6 +391,10 @@ export async function reopenPost(id: string, requesterId: string, newExpiryDate?
   const scheduled = await Meeting.exists({ postId: id, status: 'confirmed' })
   post.status = scheduled ? 'meeting_scheduled' : 'active'
   await post.save()
+  // The partner choice belongs to the closing that was undone. Feedback already given stays.
+  await Post.updateOne({ _id: id }, {
+    $unset: { partnerId: 1, partnerName: 1, partnerIsExternal: 1, partnerFoundAt: 1, checkInReminderSentAt: 1 },
+  })
   return post
 }
 
@@ -364,6 +433,7 @@ export async function deletePost(id: string, requesterId: string, isAdmin: boole
   if (!isAdmin && post.authorId.toString() !== requesterId) throw makeError('Forbidden', 403)
 
   await post.deleteOne()
+  await CollaborationFeedback.deleteMany({ postId: id })
 }
 
 // Yalnızca sayacı artır — durum değişikliği meetingService tarafından yönetilir

@@ -24,7 +24,8 @@
     "notificationsUnread": "Meldingen ({{n}} ongelezen)",
     "messagesUnread": "Berichten ({{n}} ongelezen)",
     "accountMenu": "Accountmenu",
-    "toggleMenu": "Menu openen/sluiten"
+    "toggleMenu": "Menu openen/sluiten",
+    "stories": "Verhalen"
   },
   "landing": {
     "nav": {
@@ -579,7 +580,9 @@
       "messages": "Chatberichten",
       "messagesDesc": "Nieuwe berichten in actieve vergadergesprekken",
       "weeklyDigest": "Wekelijkse e-mailsamenvatting",
-      "weeklyDigestDesc": "Ontvang een wekelijks overzicht van nieuwe berichten die aansluiten bij jouw expertise, aankomende vergaderingen en ongelezen berichten"
+      "weeklyDigestDesc": "Ontvang een wekelijks overzicht van nieuwe berichten die aansluiten bij jouw expertise, aankomende vergaderingen en ongelezen berichten",
+      "checkIns": "Check-ins samenwerking",
+      "checkInsDesc": "Een herinnering vier weken na Partner Found om te delen hoe de samenwerking gaat"
     },
     "password": {
       "title": "Wachtwoord wijzigen",
@@ -1046,6 +1049,10 @@
     "comment_reply": {
       "title": "Nieuwe reactie op jouw reactie",
       "body": "{{actorName}} heeft gereageerd op jouw reactie op \"{{postTitle}}\"."
+    },
+    "feedback_reminder": {
+      "title": "Hoe gaat je samenwerking?",
+      "body": "Er staat een kort feedbackformulier over “{{postTitle}}” voor je klaar."
     }
   },
   "messagesPage": {
@@ -1138,14 +1145,16 @@
       "verification": "Verificatiewachtrij",
       "posts": "Berichten & vermeldingen",
       "logs": "Activiteitenlogs",
-      "meetings": "Vergaderingen"
+      "meetings": "Vergaderingen",
+      "feedback": "Feedback"
     },
     "tabsShort": {
       "overview": "Overzicht",
       "users": "Gebruikers",
       "verification": "Verifiëren",
       "posts": "Berichten",
-      "logs": "Logs"
+      "logs": "Logs",
+      "feedback": "Feedback"
     },
     "sidebar": {
       "security": "Beveiliging",
@@ -1270,6 +1279,37 @@
         "ip": "IP"
       },
       "footerNotice": "Logs zijn onvervalsbaar · Verwijderen niet toegestaan · Bewaartermijn 24 maanden"
+    },
+    "feedback": {
+      "title": "Feedback op samenwerkingen",
+      "subtitle": "Check-ins van mensen van wie het bericht als Partner Found is gemarkeerd. Keur de opmerkingen goed die op de pagina Verhalen komen.",
+      "count_one": "{{count}} antwoord",
+      "count_other": "{{count}} antwoorden",
+      "empty": "Nog geen feedback.",
+      "deletedPost": "Verwijderd bericht",
+      "deletedUser": "Verwijderde gebruiker",
+      "unknownPartner": "partner niet genoemd",
+      "byLine": "{{name}} ({{role}}) over {{counterpart}}",
+      "respondent": {
+        "owner": "auteur van het bericht",
+        "partner": "partner"
+      },
+      "rating": "Beoordeling",
+      "story": {
+        "pending": "Niet gepubliceerd",
+        "approved": "Op Verhalen",
+        "rejected": "Afgewezen"
+      },
+      "noComment": "Geen opmerking om te publiceren.",
+      "noConsent": "Ging niet akkoord met een verhaal.",
+      "waitingCounterpart": "De andere persoon is nog niet akkoord.",
+      "bothAgreed": "Beide personen gingen akkoord met een verhaal.",
+      "approve": "Publiceren",
+      "reject": "Afwijzen",
+      "unpublish": "Offline halen",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "decideFailed": "Het verhaal kon niet worden bijgewerkt."
     }
   },
   "common": {
@@ -1408,7 +1448,13 @@
     "confirmTitle": "Dit bericht markeren als Partner gevonden?",
     "confirmBody": "“{{title}}” accepteert geen vergaderverzoeken meer, en verzoeken die nog wachten op een antwoord worden gesloten. Vergaderingen met een reeds bevestigd tijdstip blijven in de agenda staan.",
     "confirmUndo": "Van gedachten veranderd? Je kunt het bericht later opnieuw openen vanaf de berichtpagina.",
-    "confirm": "Ja, markeren als partner gevonden"
+    "confirm": "Ja, markeren als partner gevonden",
+    "choose": "Met wie werk je samen?",
+    "chooseHint": "Mensen die je via dit bericht hebt gesproken. Ook zij worden om feedback gevraagd.",
+    "other": "Iemand anders",
+    "otherHint": "Niet op het platform, of jullie hebben elkaar niet via dit bericht gesproken.",
+    "otherName": "Naam (optioneel)",
+    "noCandidates": "Nog niemand heeft een bevestigd gesprek over dit bericht. Kies “Iemand anders”."
   },
   "postDetail": {
     "publishing": "Bezig met publiceren…",
@@ -1751,5 +1797,49 @@
     "generatedBy": "Gemaakt met het HEALTH AI co-creatieplatform",
     "aiFooter": "Door AI gemaakte samenvatting — HEALTH AI co-creatieplatform",
     "summaryTitle": "Samenvatting van de vergadering: {{title}}"
+  },
+  "feedback": {
+    "give": "Feedback geven",
+    "edit": "Feedback bewerken",
+    "eyebrow": "Check-in samenwerking",
+    "matchedWith": "Je bent gekoppeld aan {{name}}.",
+    "private": "Alleen jij en het platformteam zien je antwoorden.",
+    "q1": "1. Heeft jullie eerste gesprek plaatsgevonden?",
+    "q2": "2. Is er een samenwerking ontstaan?",
+    "q3": "3. Hoe nuttig was de match?",
+    "optional": "(optioneel)",
+    "meeting": {
+      "yes": "Ja",
+      "no": "Nee",
+      "scheduled": "Gepland"
+    },
+    "collaboration": {
+      "yes": "Ja",
+      "no": "Nee",
+      "discussing": "Nog in overleg"
+    },
+    "stars_one": "{{count}} ster van 5",
+    "stars_other": "{{count}} sterren van 5",
+    "comment": "Opmerking",
+    "commentHint": "(optioneel, {{max}} tekens)",
+    "commentPlaceholder": "Wat werkte, wat niet?",
+    "consent": "Toon mijn opmerking als anoniem samenwerkingsverhaal. Het wordt alleen gepubliceerd als de andere deelnemer ook akkoord gaat.",
+    "consentUnavailable": "Verhalen vragen akkoord van beide personen, dus een samenwerking met iemand buiten het platform blijft privé.",
+    "turnOff": "Je kunt check-in-herinneringen uitzetten in je profielinstellingen.",
+    "skip": "Overslaan",
+    "submit": "Versturen",
+    "saving": "Opslaan…",
+    "required": "Beantwoord de eerste twee vragen om te versturen.",
+    "saveFailed": "Je feedback kon niet worden opgeslagen. Probeer het opnieuw.",
+    "thanksTitle": "Bedankt voor je feedback.",
+    "thanksBody": "Je antwoorden zijn opgeslagen. Je kunt ze altijd wijzigen via het bericht."
+  },
+  "stories": {
+    "title": "Samenwerkingsverhalen",
+    "intro": "Wat leden vertellen over de samenwerkingen die ze hier begonnen.",
+    "consentNote": "Anoniem · alleen gepubliceerd met toestemming van beide partijen",
+    "loadFailed": "De verhalen konden niet worden geladen. Probeer het later opnieuw.",
+    "emptyTitle": "Nog geen verhalen",
+    "emptyBody": "Verhalen verschijnen hier zodra beide mensen in een samenwerking akkoord gaan met delen."
   }
 }

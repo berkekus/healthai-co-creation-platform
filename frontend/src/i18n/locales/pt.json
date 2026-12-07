@@ -24,7 +24,8 @@
     "notificationsUnread": "Notificações ({{n}} não lidas)",
     "messagesUnread": "Mensagens ({{n}} não lidas)",
     "accountMenu": "Menu da conta",
-    "toggleMenu": "Alternar menu"
+    "toggleMenu": "Alternar menu",
+    "stories": "Histórias"
   },
   "landing": {
     "nav": {
@@ -579,7 +580,9 @@
       "messages": "Mensagens de chat",
       "messagesDesc": "Novas mensagens em conversas de reuniões ativas",
       "weeklyDigest": "Resumo semanal por email",
-      "weeklyDigestDesc": "Receba um resumo semanal de novas publicações que correspondem à sua especialidade, próximas reuniões e mensagens não lidas"
+      "weeklyDigestDesc": "Receba um resumo semanal de novas publicações que correspondem à sua especialidade, próximas reuniões e mensagens não lidas",
+      "checkIns": "Acompanhamento de colaborações",
+      "checkInsDesc": "Um lembrete quatro semanas após Partner Found para partilhar como está a correr a colaboração"
     },
     "password": {
       "title": "Alterar palavra-passe",
@@ -1046,6 +1049,10 @@
     "comment_reply": {
       "title": "Nova resposta ao seu comentário",
       "body": "{{actorName}} respondeu ao seu comentário em \"{{postTitle}}\"."
+    },
+    "feedback_reminder": {
+      "title": "Como está a correr a sua colaboração?",
+      "body": "Tem à sua espera um breve formulário de feedback sobre “{{postTitle}}”."
     }
   },
   "messagesPage": {
@@ -1138,14 +1145,16 @@
       "verification": "Fila de verificação",
       "posts": "Publicações e anúncios",
       "logs": "Registos de atividade",
-      "meetings": "Reuniões"
+      "meetings": "Reuniões",
+      "feedback": "Feedback"
     },
     "tabsShort": {
       "overview": "Resumo",
       "users": "Utilizadores",
       "verification": "Verificar",
       "posts": "Publicações",
-      "logs": "Registos"
+      "logs": "Registos",
+      "feedback": "Feedback"
     },
     "sidebar": {
       "security": "Segurança",
@@ -1270,6 +1279,37 @@
         "ip": "IP"
       },
       "footerNotice": "Os registos são invioláveis · Não é permitida a eliminação · Retenção de 24 meses"
+    },
+    "feedback": {
+      "title": "Feedback de colaborações",
+      "subtitle": "Acompanhamentos de pessoas cuja publicação foi marcada como Partner Found. Aprove os comentários a mostrar na página Histórias.",
+      "count_one": "{{count}} resposta",
+      "count_other": "{{count}} respostas",
+      "empty": "Ainda não há feedback.",
+      "deletedPost": "Publicação eliminada",
+      "deletedUser": "Utilizador eliminado",
+      "unknownPartner": "parceiro não indicado",
+      "byLine": "{{name}} ({{role}}) sobre {{counterpart}}",
+      "respondent": {
+        "owner": "autor da publicação",
+        "partner": "parceiro"
+      },
+      "rating": "Avaliação",
+      "story": {
+        "pending": "Não publicada",
+        "approved": "Em Histórias",
+        "rejected": "Rejeitada"
+      },
+      "noComment": "Sem comentário para publicar.",
+      "noConsent": "Não aceitou partilhar como história.",
+      "waitingCounterpart": "A outra pessoa ainda não aceitou.",
+      "bothAgreed": "Ambas as pessoas aceitaram a história.",
+      "approve": "Publicar",
+      "reject": "Rejeitar",
+      "unpublish": "Despublicar",
+      "previous": "Anterior",
+      "next": "Seguinte",
+      "decideFailed": "Não foi possível atualizar a história."
     }
   },
   "common": {
@@ -1408,7 +1448,13 @@
     "confirmTitle": "Marcar esta publicação como Parceiro encontrado?",
     "confirmBody": "\"{{title}}\" deixará de aceitar pedidos de reunião, e os pedidos que ainda aguardam resposta serão encerrados. As reuniões que já têm um horário confirmado mantêm-se no calendário.",
     "confirmUndo": "Mudou de ideias? Pode reabrir a publicação mais tarde a partir da respetiva página.",
-    "confirm": "Sim, marcar parceiro encontrado"
+    "confirm": "Sim, marcar parceiro encontrado",
+    "choose": "Com quem fez parceria?",
+    "chooseHint": "Pessoas com quem se reuniu através desta publicação. Também lhes será pedido feedback.",
+    "other": "Outra pessoa",
+    "otherHint": "Não está na plataforma, ou não se reuniram através desta publicação.",
+    "otherName": "Nome (opcional)",
+    "noCandidates": "Ainda ninguém tem uma reunião confirmada nesta publicação. Escolha “Outra pessoa”."
   },
   "postDetail": {
     "publishing": "A publicar…",
@@ -1751,5 +1797,49 @@
     "generatedBy": "Gerado pela plataforma de cocriação HEALTH AI",
     "aiFooter": "Resumo gerado por IA — plataforma de cocriação HEALTH AI",
     "summaryTitle": "Resumo da reunião: {{title}}"
+  },
+  "feedback": {
+    "give": "Dar feedback",
+    "edit": "Editar feedback",
+    "eyebrow": "Acompanhamento da colaboração",
+    "matchedWith": "Fez correspondência com {{name}}.",
+    "private": "Só você e a equipa da plataforma veem as suas respostas.",
+    "q1": "1. A vossa primeira reunião aconteceu?",
+    "q2": "2. Formou-se uma colaboração?",
+    "q3": "3. Quão útil foi a correspondência?",
+    "optional": "(opcional)",
+    "meeting": {
+      "yes": "Sim",
+      "no": "Não",
+      "scheduled": "Agendada"
+    },
+    "collaboration": {
+      "yes": "Sim",
+      "no": "Não",
+      "discussing": "Ainda a conversar"
+    },
+    "stars_one": "{{count}} estrela em 5",
+    "stars_other": "{{count}} estrelas em 5",
+    "comment": "Comentário",
+    "commentHint": "(opcional, {{max}} caracteres)",
+    "commentPlaceholder": "O que funcionou e o que não funcionou?",
+    "consent": "Mostrar o meu comentário como uma história de colaboração anónima. Só é publicado se a outra pessoa também concordar.",
+    "consentUnavailable": "As histórias precisam do acordo de ambas as pessoas, por isso uma colaboração com alguém de fora da plataforma fica privada.",
+    "turnOff": "Pode desativar os lembretes de acompanhamento nas definições do perfil.",
+    "skip": "Saltar",
+    "submit": "Enviar",
+    "saving": "A guardar…",
+    "required": "Responda às duas primeiras perguntas para enviar.",
+    "saveFailed": "Não foi possível guardar o seu feedback. Tente novamente.",
+    "thanksTitle": "Obrigado pelo seu feedback.",
+    "thanksBody": "As suas respostas foram guardadas. Pode alterá-las a qualquer momento a partir da publicação."
+  },
+  "stories": {
+    "title": "Histórias de colaboração",
+    "intro": "O que os membros contam sobre as colaborações que começaram aqui.",
+    "consentNote": "Anónimas · publicadas apenas com o consentimento de ambas as partes",
+    "loadFailed": "Não foi possível carregar as histórias. Tente mais tarde.",
+    "emptyTitle": "Ainda não há histórias",
+    "emptyBody": "As histórias aparecem aqui quando as duas pessoas de uma colaboração aceitam partilhá-la."
   }
 }

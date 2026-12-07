@@ -18,6 +18,7 @@ export const ROUTES = {
   MESSAGES:         '/messages',
   CONVERSATION:     '/messages/:id',
   ABOUT:            '/about',
+  STORIES:          '/stories',
   PRIVACY:          '/privacy',
   NOT_FOUND:        '/404',
   UNAUTHORIZED:     '/unauthorized',

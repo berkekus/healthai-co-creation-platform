@@ -327,6 +327,7 @@ const NOTIF_KEYS: { key: keyof import('../../types/auth.types').NotifPrefs; labe
   { key: 'adminMessages',    labelKey: 'profile.notifOptions.adminMessages',    descKey: 'profile.notifOptions.adminMessagesDesc' },
   { key: 'messages',         labelKey: 'profile.notifOptions.messages',         descKey: 'profile.notifOptions.messagesDesc' },
   { key: 'weeklyDigest',     labelKey: 'profile.notifOptions.weeklyDigest',     descKey: 'profile.notifOptions.weeklyDigestDesc' },
+  { key: 'checkIns',         labelKey: 'profile.notifOptions.checkIns',         descKey: 'profile.notifOptions.checkInsDesc' },
 ]
 
 function NotifPrefsSection() {
@@ -334,7 +335,7 @@ function NotifPrefsSection() {
   const { user, updateNotifPrefs } = useAuthStore()
   const [saving, setSaving] = useState<string | null>(null)
 
-  const defaults = { meetingRequests: true, meetingUpdates: true, interestReceived: true, adminMessages: true, messages: true, weeklyDigest: false }
+  const defaults = { meetingRequests: true, meetingUpdates: true, interestReceived: true, adminMessages: true, messages: true, weeklyDigest: false, checkIns: true }
   const prefs = { ...defaults, ...(user?.notifPrefs ?? {}) }
 
   const toggle = async (key: keyof typeof defaults) => {

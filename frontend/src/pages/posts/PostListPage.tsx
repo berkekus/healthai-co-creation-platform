@@ -46,6 +46,7 @@ import type { PostSort } from '../../lib/postsApi'
 import { CITIES, COUNTRIES } from '../../data/locations'
 import { computeMatchReasons, getCombinedMatchScore } from '../../utils/matchPosts'
 import PostStatusBadge from '../../components/posts/PostStatusBadge'
+import GiveFeedbackButton from '../../components/posts/GiveFeedbackButton'
 import type { Post, PostAuthorRole, PostStatus, ProjectStage } from '../../types/post.types'
 
 /** "Myself" is how you find your own posts: the directory and "my posts" are one list with one filter. */
@@ -903,6 +904,11 @@ function PostRow({
           {post.matchScore > 0 && post.aiReason && (
             <div className="rounded-full bg-hai-teal-soft px-4 py-2 text-xs font-black text-hai-plum">
               {post.aiReason}
+            </div>
+          )}
+          {post.status === 'partner_found' && (
+            <div className="ml-auto">
+              <GiveFeedbackButton postId={post.id} />
             </div>
           )}
         </div>

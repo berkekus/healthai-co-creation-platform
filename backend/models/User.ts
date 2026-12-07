@@ -9,6 +9,8 @@ export interface INotifPrefs {
   adminMessages: boolean
   messages: boolean
   weeklyDigest: boolean
+  /** The four-week reminder to give feedback on a collaboration marked Partner Found. */
+  checkIns: boolean
 }
 
 export type BadgeId =
@@ -66,6 +68,7 @@ const NotifPrefsSchema = new Schema<INotifPrefs>(
     adminMessages:    { type: Boolean, default: true },
     messages:         { type: Boolean, default: true },
     weeklyDigest:     { type: Boolean, default: false },
+    checkIns:         { type: Boolean, default: true },
   },
   { _id: false }
 )

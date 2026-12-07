@@ -32,6 +32,7 @@ const ConversationsPage  = lazy(() => import('../pages/messages/ConversationsPag
 const ConversationPage   = lazy(() => import('../pages/messages/ConversationPage'))
 const AdminPage          = lazy(() => import('../pages/admin/AdminPage'))
 const AboutPage          = lazy(() => import('../pages/AboutPage'))
+const StoriesPage        = lazy(() => import('../pages/StoriesPage'))
 const PrivacyPage        = lazy(() => import('../pages/errors/PrivacyPage'))
 const NotFoundPage       = lazy(() => import('../pages/errors/NotFoundPage'))
 const UnauthorizedPage   = lazy(() => import('../pages/errors/UnauthorizedPage'))
@@ -65,6 +66,7 @@ export default function AppRouter() {
               <Route path={ROUTES.FORGOT_PASSWORD}  element={<ForgotPasswordPage />} />
               <Route path={ROUTES.RESET_PASSWORD}   element={<ResetPasswordPage />} />
               <Route path={ROUTES.ABOUT}        element={<AboutPage />} />
+              <Route path={ROUTES.STORIES}      element={<StoriesPage />} />
               <Route path={ROUTES.PRIVACY}      element={<PrivacyPage />} />
               <Route path={ROUTES.UNAUTHORIZED} element={<UnauthorizedPage />} />
               <Route path={ROUTES.NOT_FOUND}    element={<NotFoundPage />} />

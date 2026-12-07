@@ -106,8 +106,14 @@ export const publishPost = asyncHandler<AuthenticatedRequest>(async (req, res) =
   res.json({ success: true, data: post })
 })
 
+export const getPartnerCandidates = asyncHandler<AuthenticatedRequest>(async (req, res) => {
+  const candidates = await postService.partnerCandidates(req.params.id, req.userId)
+  res.json({ success: true, data: candidates })
+})
+
 export const markPartnerFound = asyncHandler<AuthenticatedRequest>(async (req, res) => {
-  const post = await postService.markPartnerFound(req.params.id, req.userId)
+  const { partnerId, external, partnerName } = (req.body ?? {}) as postService.PartnerChoice
+  const post = await postService.markPartnerFound(req.params.id, req.userId, { partnerId, external, partnerName })
   log(req, LOG.POST_PARTNER_FOUND, req.params.id)
   res.json({ success: true, data: post })
 })

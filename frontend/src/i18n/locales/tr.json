@@ -24,7 +24,8 @@
     "notificationsUnread": "Bildirimler ({{n}} okunmamış)",
     "messagesUnread": "Mesajlar ({{n}} okunmamış)",
     "accountMenu": "Hesap menüsü",
-    "toggleMenu": "Menüyü aç/kapat"
+    "toggleMenu": "Menüyü aç/kapat",
+    "stories": "Hikâyeler"
   },
   "landing": {
     "nav": {
@@ -579,7 +580,9 @@
       "messages": "Sohbet mesajları",
       "messagesDesc": "Aktif toplantı görüşmelerindeki yeni mesajlar",
       "weeklyDigest": "Haftalık e-posta özeti",
-      "weeklyDigestDesc": "Uzmanlığınıza uygun yeni gönderiler, yaklaşan toplantılar ve okunmamış mesajların haftalık özetini alın"
+      "weeklyDigestDesc": "Uzmanlığınıza uygun yeni gönderiler, yaklaşan toplantılar ve okunmamış mesajların haftalık özetini alın",
+      "checkIns": "İşbirliği değerlendirmeleri",
+      "checkInsDesc": "Partner Found’dan dört hafta sonra işbirliğinin nasıl gittiğini sormak için bir hatırlatma"
     },
     "password": {
       "title": "Şifreyi değiştir",
@@ -1046,6 +1049,10 @@
     "comment_reply": {
       "title": "Yorumunuza yanıt geldi",
       "body": "{{actorName}}, \"{{postTitle}}\" ilanındaki yorumunuza yanıt verdi."
+    },
+    "feedback_reminder": {
+      "title": "İşbirliğiniz nasıl gidiyor?",
+      "body": "“{{postTitle}}” için kısa bir geri bildirim formu sizi bekliyor."
     }
   },
   "messagesPage": {
@@ -1138,14 +1145,16 @@
       "verification": "Doğrulama Kuyruğu",
       "posts": "İlanlar",
       "logs": "Aktivite Kayıtları",
-      "meetings": "Toplantılar"
+      "meetings": "Toplantılar",
+      "feedback": "Geri bildirim"
     },
     "tabsShort": {
       "overview": "Genel Bakış",
       "users": "Kullanıcılar",
       "verification": "Doğrula",
       "posts": "İlanlar",
-      "logs": "Kayıtlar"
+      "logs": "Kayıtlar",
+      "feedback": "Geri bildirim"
     },
     "sidebar": {
       "security": "Güvenlik",
@@ -1270,6 +1279,37 @@
         "ip": "IP"
       },
       "footerNotice": "Kayıtlar değiştirilemez · Silme yapılamaz · 24 ay saklanır"
+    },
+    "feedback": {
+      "title": "İşbirliği geri bildirimleri",
+      "subtitle": "İlanı Partner Found olarak işaretlenen kişilerin değerlendirmeleri. Hikâyeler sayfasında gösterilecek yorumları onaylayın.",
+      "count_one": "{{count}} cevap",
+      "count_other": "{{count}} cevap",
+      "empty": "Henüz geri bildirim yok.",
+      "deletedPost": "Silinmiş ilan",
+      "deletedUser": "Silinmiş kullanıcı",
+      "unknownPartner": "partner belirtilmemiş",
+      "byLine": "{{name}} ({{role}}) → {{counterpart}}",
+      "respondent": {
+        "owner": "ilan sahibi",
+        "partner": "partner"
+      },
+      "rating": "Puan",
+      "story": {
+        "pending": "Yayında değil",
+        "approved": "Hikâyelerde",
+        "rejected": "Reddedildi"
+      },
+      "noComment": "Yayınlanacak yorum yok.",
+      "noConsent": "Hikâye olarak paylaşmayı kabul etmedi.",
+      "waitingCounterpart": "Diğer kişi henüz onaylamadı.",
+      "bothAgreed": "İki taraf da hikâyeyi onayladı.",
+      "approve": "Yayınla",
+      "reject": "Reddet",
+      "unpublish": "Yayından kaldır",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "decideFailed": "Hikâye güncellenemedi."
     }
   },
   "common": {
@@ -1408,7 +1448,13 @@
     "confirmTitle": "Bu ilan “Ortak bulundu” olarak işaretlensin mi?",
     "confirmBody": "“{{title}}” artık toplantı talebi almayacak ve yanıt bekleyen talepler kapatılacak. Zamanı kesinleşmiş görüşmeler takvimde kalır.",
     "confirmUndo": "Fikriniz değişirse ilanı daha sonra kendi sayfasından yeniden açabilirsiniz.",
-    "confirm": "Evet, ortak bulundu"
+    "confirm": "Evet, ortak bulundu",
+    "choose": "Kiminle ortak oldunuz?",
+    "chooseHint": "Bu ilan üzerinden görüştüğünüz kişiler. Onlardan da geri bildirim istenecek.",
+    "other": "Başka biri",
+    "otherHint": "Platformda değil ya da bu ilan üzerinden görüşmediniz.",
+    "otherName": "Adı (isteğe bağlı)",
+    "noCandidates": "Bu ilanda henüz onaylanmış bir görüşme yok. “Başka biri”ni seçin."
   },
   "postDetail": {
     "publishing": "Yayınlanıyor…",
@@ -1751,5 +1797,49 @@
     "generatedBy": "HEALTH AI Ortak Üretim Platformu tarafından oluşturuldu",
     "aiFooter": "Yapay zekâ ile oluşturulmuş özet — HEALTH AI Ortak Üretim Platformu",
     "summaryTitle": "Toplantı özeti: {{title}}"
+  },
+  "feedback": {
+    "give": "Geri bildirim ver",
+    "edit": "Geri bildirimi düzenle",
+    "eyebrow": "İşbirliği değerlendirmesi",
+    "matchedWith": "{{name}} ile eşleştiniz.",
+    "private": "Cevaplarınızı yalnızca siz ve platform ekibi görebilir.",
+    "q1": "1. İlk görüşmeniz gerçekleşti mi?",
+    "q2": "2. Bir işbirliği oluştu mu?",
+    "q3": "3. Eşleşme ne kadar faydalıydı?",
+    "optional": "(isteğe bağlı)",
+    "meeting": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "scheduled": "Planlandı"
+    },
+    "collaboration": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "discussing": "Hâlâ görüşüyoruz"
+    },
+    "stars_one": "5 üzerinden {{count}} yıldız",
+    "stars_other": "5 üzerinden {{count}} yıldız",
+    "comment": "Yorum",
+    "commentHint": "(isteğe bağlı, {{max}} karakter)",
+    "commentPlaceholder": "Ne işe yaradı, ne yaramadı?",
+    "consent": "Yorumum anonim bir işbirliği hikâyesi olarak gösterilebilir. Yalnızca diğer katılımcı da onaylarsa yayınlanır.",
+    "consentUnavailable": "Hikâyeler iki tarafın da onayını gerektirdiğinden, platform dışından biriyle kurulan işbirliği gizli kalır.",
+    "turnOff": "Değerlendirme hatırlatmalarını profil ayarlarınızdan kapatabilirsiniz.",
+    "skip": "Atla",
+    "submit": "Gönder",
+    "saving": "Kaydediliyor…",
+    "required": "Göndermek için ilk iki soruyu cevaplayın.",
+    "saveFailed": "Geri bildiriminiz kaydedilemedi. Lütfen tekrar deneyin.",
+    "thanksTitle": "Geri bildiriminiz için teşekkürler.",
+    "thanksBody": "Cevaplarınız kaydedildi. İstediğiniz zaman ilan sayfasından değiştirebilirsiniz."
+  },
+  "stories": {
+    "title": "İşbirliği hikâyeleri",
+    "intro": "Üyelerin burada başlattıkları işbirlikleri hakkında söyledikleri.",
+    "consentNote": "Anonim · yalnızca iki tarafın da onayıyla yayınlanır",
+    "loadFailed": "Hikâyeler yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+    "emptyTitle": "Henüz hikâye yok",
+    "emptyBody": "Bir işbirliğindeki iki kişi de paylaşmayı kabul ettiğinde hikâyeler burada görünür."
   }
 }
