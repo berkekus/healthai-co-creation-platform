@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ROUTES } from '../../constants/routes'
+import { CONTACT_URL } from '../../constants/site'
 import { useAuthStore } from '../../store/authStore'
 import FundingNotice from './FundingNotice'
 
@@ -20,7 +21,7 @@ export default function LandingFooter() {
             {t('footer.contactSub')}
           </p>
           <a
-            href="https://healthai.cankaya.edu.tr/contact"
+            href={CONTACT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-block font-semibold text-sm text-hai-mint/90 hover:text-white transition-colors underline"
@@ -47,8 +48,10 @@ export default function LandingFooter() {
             <li><Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link></li>
             <li><Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">{t('footer.gdprYourRights')}</Link></li>
             <li><Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">{t('footer.dataExport')}</Link></li>
-            <li><Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">{t('footer.terms')}</Link></li>
+            <li><Link to={ROUTES.TERMS} className="hover:text-white transition-colors">{t('footer.terms')}</Link></li>
             <li><Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">{t('footer.accountDeletion')}</Link></li>
+            {/* The privacy policy is also the KVKK Art. 10 information notice. */}
+            <li><Link to={ROUTES.PRIVACY} lang="tr" className="hover:text-white transition-colors">{t('footer.kvkkNotice')}</Link></li>
           </ul>
         </div>
 
@@ -73,7 +76,7 @@ export default function LandingFooter() {
           className="font-headline font-bold text-white tracking-normal leading-none w-full text-center block whitespace-nowrap"
           style={{ fontSize: 'clamp(56px, 16vw, 240px)' }}
         >
-          healthai
+          HealthAI
         </span>
       </div>
 
@@ -85,7 +88,7 @@ export default function LandingFooter() {
       {/* Bottom strip */}
       <div className="px-6 md:px-16 lg:px-24 py-8 mt-2 flex justify-between items-end relative z-10 w-full text-hai-teal gap-8 flex-wrap">
         <div className="text-xs font-semibold text-hai-teal font-mono tracking-[0.12em]">
-          2026<br />{t('footer.copyright')}<br />HealthAI
+          {t('footer.copyright')}
         </div>
         <div className="flex items-end justify-between flex-grow ml-4 md:ml-12 gap-6 flex-wrap">
           <div className="text-xs font-semibold text-hai-teal/80 leading-snug font-mono tracking-[0.12em] max-w-sm">

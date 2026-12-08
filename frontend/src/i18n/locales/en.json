@@ -48,11 +48,11 @@
     "hero": {
       "titleLine1": "European HealthTech",
       "titleLine2": "Co-Creation & Innovation Platform",
-      "subtitle": "A structured, GDPR-native directory where European clinicians and engineers publish, match, and meet — all with email verification and an immutable audit trail."
+      "subtitle": "A structured platform where clinicians and engineers at European universities find each other, post ideas and arrange a first meeting. Every account is verified with an institutional email address."
     },
     "directory": {
       "verifiedNetwork": "Verified Professional Network",
-      "join": "Join the Directory",
+      "join": "Join the Network",
       "engineerLabel": "FOR ENGINEERS",
       "engineerTitle": "Build with clinical insight.",
       "engineerBody": "Share your idea or look for the right healthcare partner to co-create solutions.",
@@ -61,30 +61,28 @@
       "clinicianBody": "Collaborate with engineers on real clinical needs and innovations."
     },
     "trust": {
-      "euHosted": "EU hosted & GDPR-native",
-      "auditTrail": "Immutable audit trail",
+      "euHosted": "Privacy by design",
+      "auditTrail": "Tamper-resistant activity logs",
       "zeroPatientData": "Zero patient data",
-      "europeanInstitutions": "Built for European institutions",
+      "europeanInstitutions": "Built with European universities",
       "gdprNative": "GDPR-native",
-      "body": "Planning a medical–engineering collaboration? Every interaction is governed by email verification, a 24-month tamper-resistant audit log, and a zero-patient-data policy. No file uploads. No ambiguity. Every Article 6 & 15–22 right is exercisable from your profile, one click away."
+      "body": "Planning a medical–engineering collaboration? Every interaction is governed by email verification, a 12-month tamper-resistant audit log, and a zero-patient-data policy. No file uploads. No ambiguity. Every Article 6 & 15–22 right is exercisable from your profile, one click away."
     },
     "platform": {
       "eyebrow": "Built for Europe.",
-      "titleLine1": "Designed for European institutions.",
-      "titleLine2": "Trusted across borders.",
-      "body": "HealthAI is built with a European-first approach to privacy, compliance, and collaboration. One platform. Many countries. Shared standards.",
+      "titleLine1": "Designed with European universities.",
+      "titleLine2": "Open across borders.",
+      "body": "HealthAI is developed by the Erasmus+ HEALTH-AI consortium. Personal data is handled under the GDPR and, for users in Türkiye, KVKK.",
       "mapAlt": "European collaboration network map",
-      "standardsLine1": "European standards.",
-      "standardsLine2": "Global impact.",
       "standardsDesc": "Supporting innovation in healthcare through secure, ethical and compliant collaboration.",
       "features": {
         "gdpr": {
-          "title": "GDPR-native by design",
-          "desc": "Privacy, security and data sovereignty at the core."
+          "title": "Privacy by design",
+          "desc": "We collect only what matching needs. No patient data, no file uploads, no meeting recordings."
         },
         "institutions": {
-          "title": "Built for European institutions",
-          "desc": "Aligned with EU regulations, ethics and research standards."
+          "title": "Run by universities",
+          "desc": "Operated by the partner universities of the HEALTH-AI consortium."
         },
         "crossBorder": {
           "title": "Cross-border collaboration",
@@ -109,16 +107,16 @@
     "structured": {
       "titleLine1": "Structured",
       "titleLine2": "collaboration.",
-      "paragraph1": "We know medical–engineering partnerships can stall in legal uncertainty, vague scope, and the wrong introduction. Our protocol is designed to make the first conversation easy — and the handshake legitimate.",
-      "paragraph2": "Think of the platform as the common ground: a shared grammar, a shared NDA, a shared log — so every meeting starts on record.",
+      "paragraph1": "Partnerships between clinicians and engineers often stall on unclear scope, confidentiality worries or the wrong introduction. HealthAI makes the first contact simple and agreed in advance.",
+      "paragraph2": "Both sides use the same post format and accept the same mutual non-disclosure undertaking before contact details are shared. Meetings take place outside the platform.",
       "directoryMatching": "Directory & Matching",
-      "institutionalVerification": "Verified Accounts",
+      "institutionalVerification": "Email-verified accounts",
       "ndaMeetingFlow": "NDA & Meeting Flow",
       "directoryMatchingDesc": "Clinicians and engineers publish short, structured posts: the health domain, the expertise they need, the project stage and the commitment expected. The directory ranks posts by how well they fit your profile, so partners are found by design, not by coincidence or personal networks.",
       "institutionalVerificationDesc": "Every account starts with a confirmed email address and states its role and institution, so you know who you are talking to before the first meeting.",
       "ndaMeetingFlowDesc": "Interest starts with a short message. The post owner proposes times, the other side picks one, and you meet on your own Zoom or Teams. Ideas stay high-level until both sides choose to go further, and the post closes as \"Partner Found\" once a collaboration forms.",
       "questionsPrompt": "Have any questions about the platform?",
-      "readPolicy": "Read policy →"
+      "contactUs": "Contact us →"
     },
     "upcoming": {
       "titleLine1": "Upcoming",
@@ -132,12 +130,12 @@
       "multiSiteDesc": "Coordinate recruitment and protocol reviews across multiple institutions within the directory."
     },
     "tour": {
-      "eyebrow": "03 · How it works",
+      "eyebrow": "How it works",
       "headingLine1": "A working",
       "headingLine2": "user guide.",
       "subtitle": "Each step maps to a real screen in HealthAI, from profile setup and AI-ranked browsing to meeting decisions and notifications.",
       "stepCounter": "Step {{num}} / 0{{total}}",
-      "visual": {"clinicianProfile":"Clinician profile","institutionVerified":"Institution verified","matchBasis":"Match basis","matchBasisDesc":"Expertise, location, role, and collaboration goals.","draftPost":"Draft · new post","bestMatch":"AI best match","page":"Page 1 of 3","matchScore":"{{score}}% match","inSync":"Filters, sorting, and pagination stay in sync.","ndaStep":"Step 01 · NDA","ndaInline":"One-page NDA, accepted inline.","pendingReview":"Pending review","accept":"Accept","complete":"Complete","followThread":"Follow the thread.","requestAccepted":"Meeting request accepted","newMatch":"New AI match is available","exportReady":"Profile export is ready"},
+      "visual": {"clinicianProfile":"Clinician profile","institutionVerified":"Email verified","matchBasis":"Match basis","matchBasisDesc":"Expertise, location, role, and collaboration goals.","draftPost":"Draft · new post","bestMatch":"AI best match","page":"Page 1 of 3","matchScore":"{{score}}% match","inSync":"Filters, sorting, and pagination stay in sync.","ndaStep":"Step 01 · NDA","ndaInline":"One-page NDA, accepted inline.","pendingReview":"Pending review","accept":"Accept","complete":"Complete","followThread":"Follow the thread.","requestAccepted":"Meeting request accepted","newMatch":"New AI match is available","exportReady":"Profile export is ready"},
       "jumpToStep": "Jump to step {{num}}: {{name}}",
       "previousStep": "Previous step",
       "nextStep": "Next step",
@@ -151,7 +149,7 @@
           "desc": "Complete your role, institution, city, country, expertise, and collaboration interests. These fields power the profile match score users see on Find Projects.",
           "screen": "Profile",
           "routeLabel": "Open profile",
-          "checkpoints": ["Verify your email", "Add city and country", "Choose expertise and interests"]
+          "checkpoints": ["Choose your role: Engineer or Healthcare Professional", "Verify your email", "Add city and country", "Choose expertise and interests"]
         },
         "browse": {
           "name": "Browse",
@@ -221,7 +219,7 @@
       "title": "Create an account",
       "subtitle": "Join the HealthAI co-creation platform",
       "name": "Full name",
-      "email": "Email (an institutional address is recommended)",
+      "email": "Institutional email address",
       "password": "Password",
       "confirm": "Confirm password",
       "role": "I am a",
@@ -606,7 +604,7 @@
       "deleteDesc": "Permanently delete your account and all associated data.",
       "deleteBtn": "Delete account",
       "gdpr17": "GDPR Art. 17 - Right to erasure",
-      "retentionNote": "All data is stored encrypted at rest. Audit logs related to your account are kept for 24 months under our privacy policy, even after the account is deleted."
+      "retentionNote": "All data is stored encrypted at rest. Audit logs related to your account are kept for 12 months under our privacy policy, even after the account is deleted."
     },
     "help": {
       "title": "Need help?",
@@ -632,7 +630,7 @@
     "deleteModal": {
       "badge": "Danger zone",
       "title": "Delete your account?",
-      "body": "This cannot be undone. Your profile, posts and notifications will be permanently deleted. Audit logs are kept for 24 months under our privacy policy.",
+      "body": "This cannot be undone. Your profile, posts and notifications will be permanently deleted. Audit logs are kept for 12 months under our privacy policy.",
       "passwordPlaceholder": "Confirm with your current password",
       "deleting": "Deleting…",
       "failed": "The account could not be deleted."
@@ -1261,7 +1259,7 @@
     },
     "logs": {
       "title": "Activity Logs",
-      "subtitle": "Tamper-resistant · Retention 24 months",
+      "subtitle": "Tamper-resistant · Retention 12 months",
       "allActions": "All actions",
       "allResults": "All results",
       "success": "Success",
@@ -1278,7 +1276,7 @@
         "result": "Result",
         "ip": "IP"
       },
-      "footerNotice": "Logs are tamper-resistant · No deletion permitted · Retention 24 months"
+      "footerNotice": "Logs are tamper-resistant · No deletion permitted · Retention 12 months"
     },
     "feedback": {
       "title": "Collaboration feedback",
@@ -1372,7 +1370,7 @@
       "nameMin": "Full name must be at least 2 characters",
       "firstNameMin": "First name must be at least 2 characters",
       "lastNameMin": "Last name must be at least 2 characters",
-      "institutionalOnly": "Only institutional .edu or .gov email addresses are accepted. Personal email providers are not permitted.",
+      "institutionalOnly": "Personal email addresses (Gmail, Outlook, Yahoo and similar) are not accepted. Please use your university or institution address.",
       "passwordMin8": "Password must be at least 8 characters",
       "confirmRequired": "Please confirm your password",
       "roleRequired": "Please select a role",
@@ -1560,10 +1558,11 @@
     "forClinicians": "For Clinicians",
     "forEngineers": "For Engineers",
     "contactTeam": "Contact team",
-    "copyright": "Copyright",
-    "institutionalOnly": "Every account verifies its email address. An institutional address is recommended.",
+    "copyright": "© 2026 Çankaya University",
+    "institutionalOnly": "Every account is verified with an institutional email address.",
     "noUploads": "No file uploads. No patient data. No exceptions.",
-    "builtByTeam": "Built in Europe · by Team HealthAI"
+    "builtByTeam": "Built in Europe · by Team HealthAI",
+    "kvkkNotice": "KVKK Aydınlatma Metni"
   },
   "cookieBanner": {
     "label": "Cookie consent",
@@ -1597,7 +1596,7 @@
     "incorrectPassword": "Incorrect password.",
     "sessionExpired": "Your session has expired. Please sign in again.",
     "emailDomainInvalid": "We couldn't find this email domain. Please check the address for typos.",
-    "institutionalOnly": "Only institutional .edu or .gov email addresses can register.",
+    "institutionalOnly": "Personal email addresses (Gmail, Outlook, Yahoo and similar) are not accepted. Please use your university or institution address.",
     "nameMin": "Name must be at least 2 characters.",
     "forbidden": "You don't have permission to do this.",
     "userNotFound": "This user could not be found.",
@@ -1723,72 +1722,109 @@
     "badge": "Privacy policy",
     "titleLine1": "Privacy",
     "titleLine2": "policy",
-    "gdprBadge": "GDPR rights information",
-    "lastUpdated": "Last updated · 7 Nov 2026",
     "bindingNote": "",
-    "who": {
-      "title": "Who we are",
-      "body": "HEALTH AI Co-Creation Platform connects engineers and healthcare professionals across Europe for structured research collaboration.",
-      "contact": "Contact:"
-    },
-    "collect": {
-      "title": "Data we collect",
-      "accountLabel": "Account data:",
-      "account": "Full name, email address (an institutional address is recommended), role, institution, city, country, bio, expertise tags.",
-      "activityLabel": "Activity data:",
-      "activity": "Posts created / edited, meeting requests sent / received, login events.",
-      "securityLabel": "Security logs:",
-      "security": "IP address (login events), failed login attempts, rate-limit hits. Retained for 24 months.",
-      "sessionLabel": "Session data:",
-      "session": "A session token is stored in browser session storage, or persistent browser storage when “Remember me” is selected. The application signs users out after 30 minutes of inactivity.",
-      "notCollected": "We do <b>not</b> collect patient data, clinical records or proprietary IP. File uploads are prohibited on this platform."
-    },
-    "legal": {
-      "title": "Legal basis (GDPR Art. 6)",
-      "contractLabel": "Contract performance —",
-      "contract": "account and collaboration data processed to provide the service.",
-      "interestLabel": "Legitimate interest —",
-      "interest": "security logs and rate limiting to protect platform integrity.",
-      "consentLabel": "Consent —",
-      "consent": "non-essential cookies (accepted via banner)."
-    },
-    "retention": {
-      "title": "Data retention",
-      "accountPosts": "Account & posts",
-      "whileActive": "While active",
-      "securityLogs": "Security logs",
-      "months24": "24 months",
-      "session": "Session",
-      "inMemory": "In-memory",
-      "tamper": "Security logs are tamper-resistant — no manual deletion permitted."
-    },
-    "rights": {
-      "title": "Your rights (GDPR Art. 15–22)",
-      "accessLabel": "Access (Art. 15):",
-      "access": "View your profile and posts in the platform.",
-      "portabilityLabel": "Portability (Art. 20):",
-      "portability": "Export your data as JSON via Profile → Export my data.",
-      "erasureLabel": "Erasure (Art. 17):",
-      "erasure": "Delete your account via Profile → Delete account. Security logs cannot be deleted per retention policy.",
-      "rectificationLabel": "Rectification (Art. 16):",
-      "rectification": "Edit your profile at any time.",
-      "objectionLabel": "Objection (Art. 21):",
-      "objection": "Contact <mono>{{email}}</mono> to object to processing."
-    },
-    "cookies": {
-      "title": "Cookies",
-      "essential": "We use only <b>essential cookies</b> required for session security. No analytics, advertising, or third-party tracking cookies are used.",
-      "choose": "You may choose <pill>Essential only</pill> in the cookie consent banner to explicitly limit cookies."
-    },
-    "transfers": {
-      "title": "Data transfers",
-      "processing": "To provide the service, account, profile, post, meeting, message, notification, and security-log data are processed through the platform's server infrastructure. This data is not limited to the user's browser session.",
-      "hosting": "Hosting location and service providers can vary by deployment. For questions about the current hosting arrangement or data processing, contact <mono>{{email}}</mono>."
-    },
-    "contact": {
-      "kicker": "Contact & complaints",
-      "title": "Reach out anytime.",
-      "body": "Email <mail>{{email}}</mail>. You have the right to lodge a complaint with your national data protection authority."
+    "gdprBadge": "GDPR · KVKK information notice",
+    "lastUpdated": "Last updated · 8 Dec 2026",
+    "intro": "This policy is our information notice under GDPR Articles 13 and 14 and KVKK Article 10.",
+    "sections": {
+      "controller": {
+        "title": "Who is responsible",
+        "paragraphs": [
+          "The data controller (veri sorumlusu) is Çankaya University, Eskişehir Yolu 29. Km, Yukarıyurtçu Mahallesi, Mimar Sinan Caddesi No:4, 06815 Etimesgut/Ankara, Türkiye."
+        ]
+      },
+      "collect": {
+        "title": "What we collect",
+        "items": [
+          "institutional email address, name, role and institution",
+          "area of expertise, city and country",
+          "your posts, meeting requests and proposed meeting times",
+          "your answers to short check-ins after a match",
+          "technical logs: time, action and IP address, kept for security"
+        ]
+      },
+      "notCollected": {
+        "title": "What we do not collect",
+        "paragraphs": [
+          "Patient data, health data, files, meeting content and payment data."
+        ]
+      },
+      "purposes": {
+        "title": "Why we use it, and on what legal basis",
+        "table": {
+          "purpose": "Purpose",
+          "gdpr": "GDPR basis",
+          "kvkk": "KVKK basis"
+        },
+        "rows": {
+          "account": {
+            "purpose": "Running your account and showing your posts to other users",
+            "gdpr": "Art. 6(1)(b), contract",
+            "kvkk": "Art. 5(2)(c), contract"
+          },
+          "security": {
+            "purpose": "Security, preventing misuse, audit logs",
+            "gdpr": "Art. 6(1)(f), legitimate interest",
+            "kvkk": "Art. 5(2)(f), legitimate interest"
+          },
+          "legal": {
+            "purpose": "Meeting legal duties",
+            "gdpr": "Art. 6(1)(c), legal obligation",
+            "kvkk": "Art. 5(2)(ç), legal obligation"
+          },
+          "statistics": {
+            "purpose": "Anonymous platform statistics from check-ins",
+            "gdpr": "Art. 6(1)(f), legitimate interest",
+            "kvkk": "Art. 5(2)(f), legitimate interest"
+          }
+        },
+        "after": [
+          "We collect this data electronically, through the forms you fill in and the actions you take on the platform. We do not use it for advertising or sell it."
+        ]
+      },
+      "sharing": {
+        "title": "Who can see it",
+        "paragraphs": [
+          "Other signed-in users see your name, role, institution, expertise, city, country and posts. Your email address is shared only after both sides accept a meeting request. Administrators at the partner universities of the HEALTH-AI project can see account data for support and security. Our hosting provider processes data for us under a written agreement. We share data with authorities only when the law requires it."
+        ]
+      },
+      "storage": {
+        "title": "Where it is stored",
+        "paragraphs": [
+          "On servers run by Çankaya University in Türkiye. If you live in the EU or EEA, your data is sent to us in Türkiye when you register. Türkiye has no EU adequacy decision, and we protect your data as this policy describes. Administrators at partner universities outside Türkiye can see account data for support and security. These transfers follow KVKK Article 9 and use standard contracts between the universities."
+        ]
+      },
+      "retention": {
+        "title": "How long we keep it",
+        "paragraphs": [
+          "Account data: while your account is open, and deleted within 30 days after you close it or after 12 months without a login. Logs: 12 months. Anonymous statistics may be kept longer because they do not identify anyone."
+        ]
+      },
+      "rights": {
+        "title": "Your rights",
+        "paragraphs": [
+          "You can ask to see, correct, delete or export your data, to restrict its use, or to object to it. Under KVKK Article 11 you can also ask which third parties received your data and claim compensation for unlawful processing. Write to <mail>{{email}}</mail>. We answer within 30 days.",
+          "You can also complain to the data protection authority: in the EU or EEA, the authority of your country; in Türkiye, the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu), after first applying to us."
+        ]
+      },
+      "security": {
+        "title": "Security",
+        "paragraphs": [
+          "Encrypted connections, hashed passwords, automatic sign-out, administrator access by role, and access logs."
+        ]
+      },
+      "cookies": {
+        "title": "Cookies",
+        "paragraphs": [
+          "Only cookies needed to keep you signed in. No advertising or tracking cookies."
+        ]
+      },
+      "changes": {
+        "title": "Changes",
+        "paragraphs": [
+          "We will tell registered users about important changes at least 15 days before they apply."
+        ]
+      }
     }
   },
   "pdf": {
@@ -1841,5 +1877,82 @@
     "loadFailed": "Stories could not be loaded. Please try again later.",
     "emptyTitle": "No stories yet",
     "emptyBody": "Stories appear here once both people on a collaboration agree to share theirs."
+  },
+  "termsPage": {
+    "badge": "Terms of use",
+    "titleLine1": "Terms",
+    "titleLine2": "of use",
+    "bindingNote": "",
+    "sections": {
+      "platform": {
+        "title": "The platform",
+        "paragraphs": [
+          "HealthAI is a platform where healthcare professionals and engineers find partners for health technology projects. It is developed and run by Çankaya University, Ankara, Türkiye (“we”), as part of the Erasmus+ HEALTH-AI project. HealthAI supports first contact only. Any work after the first meeting happens outside the platform."
+        ]
+      },
+      "joining": {
+        "title": "Who can join",
+        "paragraphs": [
+          "You must be at least 18 and register with an institutional email address of a university or similar institution. You choose one role: Engineer or Healthcare Professional. You must give true information about yourself."
+        ]
+      },
+      "account": {
+        "title": "Your account",
+        "paragraphs": [
+          "Keep your password private. You are responsible for activity under your account. You can close your account at any time in your settings."
+        ]
+      },
+      "posting": {
+        "title": "What you post",
+        "paragraphs": [
+          "You are responsible for what you post and for protecting your own ideas and intellectual property. Do not post:"
+        ],
+        "items": [
+          "patient data or any health data about a person",
+          "confidential technical details, trade secrets or unprotected inventions",
+          "false, offensive or unlawful content, or advertising"
+        ],
+        "after": [
+          "The platform does not accept file uploads. We may remove posts that break these rules."
+        ]
+      },
+      "meetings": {
+        "title": "Meetings",
+        "paragraphs": [
+          "Before contact details are shared, both users accept a mutual non-disclosure undertaking (Part C). Meetings take place outside the platform. We are not a party to them and keep no record of their content."
+        ]
+      },
+      "notDo": {
+        "title": "What we do not do",
+        "paragraphs": [
+          "We do not give medical, legal, financial or investment advice. A post on HealthAI does not mean that we approve, check or recommend the person, project or product. We do not verify regulatory approvals such as CE marking. We do not manage contracts or payments between users."
+        ]
+      },
+      "responsibility": {
+        "title": "Responsibility",
+        "paragraphs": [
+          "Users decide and act on their own responsibility. As far as the law allows, we are not liable for content posted by users, for the results of a collaboration, or for losses between users. Nothing here limits liability that cannot be limited by law."
+        ]
+      },
+      "suspension": {
+        "title": "Suspension",
+        "paragraphs": [
+          "We may suspend an account that breaks these terms. You can object by writing to <mail>{{email}}</mail>."
+        ]
+      },
+      "changes": {
+        "title": "Changes",
+        "paragraphs": [
+          "We will tell registered users about important changes at least 15 days before they apply."
+        ]
+      },
+      "law": {
+        "title": "Law",
+        "paragraphs": [
+          "These terms are governed by the law of Türkiye. This does not remove consumer rights you have in your own country."
+        ]
+      }
+    },
+    "lastUpdated": "Last updated · 8 Dec 2026"
   }
 }

@@ -134,7 +134,7 @@ export async function sendAccountDeletedEmail(to: string, name: string): Promise
       <h1 style="color: #36213E;">Account deleted</h1>
       <p>Hi ${name},</p>
       <p>Your HEALTH AI account and personal data have been permanently deleted, as requested under GDPR Article 17 (Right to erasure).</p>
-      <p>Audit logs related to your account are retained for 24 months as required by our security policy.</p>
+      <p>Audit logs related to your account are retained for 12 months as required by our security policy.</p>
       <p style="color: #999; font-size: 12px; margin-top: 32px;">— The HEALTH AI team</p>
     </div>
   `

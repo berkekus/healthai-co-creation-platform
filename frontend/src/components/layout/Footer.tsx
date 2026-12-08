@@ -25,7 +25,8 @@ export default function Footer() {
           <Link to={ROUTES.ABOUT} className="hover:text-white transition-colors">{t('nav.about')}</Link>
           <Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link>
           <Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">{t('footer.gdprRights')}</Link>
-          <span>© 2026</span>
+          <Link to={ROUTES.TERMS} className="hover:text-white transition-colors">{t('footer.terms')}</Link>
+          <span>{t('footer.copyright')}</span>
         </div>
       </div>
 

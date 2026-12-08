@@ -14,6 +14,7 @@ import { makeError } from '../utils/AppError'
 import { normalizeProfessionalFields } from '../utils/profileFields'
 import { escapeRegex } from '../constants/domains'
 import { emailDomainAcceptsMail } from '../utils/emailDomain'
+import { withSharedEmailsOnly } from '../utils/meetingEmails'
 import logger from '../src/logger'
 
 const SALT_ROUNDS = 12
@@ -326,7 +327,8 @@ export async function exportUserData(userId: string) {
     gdprNote: 'Exported per GDPR Article 20 — Right to Data Portability.',
     profile: safeUser,
     posts,
-    meetings,
+    // The other side's address belongs in the export only once it was shared with this user.
+    meetings: meetings.map(withSharedEmailsOnly),
     auditLogs: logs.logs,
   }
 }

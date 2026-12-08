@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ROUTES } from '../constants/routes'
+import { CONTACT_URL } from '../constants/site'
 import LandingFooter from '../components/layout/LandingFooter'
 import { useAuthStore } from '../store/authStore'
 import Navbar from '../components/layout/Navbar'
@@ -561,12 +562,9 @@ export default function LandingPage() {
                       <div className="landing-accent-bg flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white">
                         <Icon name="stars" className="text-xl" filled />
                       </div>
-                      <div>
-                        <h3 className="font-headline text-base font-black leading-snug landing-text">{t('landing.platform.standardsLine1')}<br />{t('landing.platform.standardsLine2')}</h3>
-                        <p className="landing-body-text mt-5 font-body text-sm font-semibold leading-relaxed">
-                          {t('landing.platform.standardsDesc')}
-                        </p>
-                      </div>
+                      <p className="landing-body-text font-body text-sm font-semibold leading-relaxed">
+                        {t('landing.platform.standardsDesc')}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -810,9 +808,14 @@ export default function LandingPage() {
                 <StructuredCard tone="teal" title={t('landing.structured.ndaMeetingFlow')} body={t('landing.structured.ndaMeetingFlowDesc')} />
                 <div className="bg-hai-teal rounded-2xl p-7 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] flex items-center justify-between">
                   <span className="font-body text-base md:text-lg font-semibold text-neutral-900 max-w-[170px] leading-tight">{t('landing.structured.questionsPrompt')}</span>
-                  <Link to={ROUTES.PRIVACY} className="bg-hai-plum text-hai-mint px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all shadow-sm whitespace-nowrap">
-                    {t('landing.structured.readPolicy')}
-                  </Link>
+                  <a
+                    href={CONTACT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-hai-plum text-hai-mint px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all shadow-sm whitespace-nowrap"
+                  >
+                    {t('landing.structured.contactUs')}
+                  </a>
                 </div>
               </div>
             </div>

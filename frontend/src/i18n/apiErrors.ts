@@ -31,7 +31,7 @@ const EXACT: Record<string, string> = {
   'Invalid or expired token': 'sessionExpired',
   'Not authenticated': 'sessionExpired',
   'This email domain does not appear to exist. Please check the address for typos.': 'emailDomainInvalid',
-  'Only institutional .edu or .gov email addresses are accepted. Personal email providers are not permitted.': 'institutionalOnly',
+  'Personal email addresses (Gmail, Outlook, Yahoo and similar) are not accepted. Please use your university or institution address.': 'institutionalOnly',
   'Name must be at least 2 characters': 'nameMin',
   'name is required': 'nameMin',
   'Forbidden': 'forbidden',
