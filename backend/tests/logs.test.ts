@@ -65,3 +65,14 @@ describe('GET /api/logs — query parameters', () => {
     expect(res.body.data.logs).toHaveLength(3)
   })
 })
+
+// The Privacy Policy promises that logs are kept for 12 months.
+describe('log retention', () => {
+  it('has the database delete entries 12 months after they were written', async () => {
+    await Log.init()
+
+    expect(await Log.collection.indexes()).toContainEqual(
+      expect.objectContaining({ key: { createdAt: 1 }, expireAfterSeconds: 365 * 24 * 60 * 60 }),
+    )
+  })
+})
