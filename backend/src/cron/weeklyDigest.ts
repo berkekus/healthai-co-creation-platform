@@ -1,46 +1,56 @@
+import type { Types } from 'mongoose'
 import User from '../../models/User'
 import Post from '../../models/Post'
 import Meeting from '../../models/Meeting'
 import Message from '../../models/Message'
 import Conversation from '../../models/Conversation'
+import { escapeRegex } from '../../constants/domains'
+import { APP_URL, sendWeeklyDigestEmail } from '../../services/emailService'
+import { escapeHtml } from '../../utils/escapeHtml'
 import logger from '../logger'
 
-const APP_URL = process.env.APP_BASE_URL ?? process.env.CLIENT_ORIGIN ?? 'http://localhost:5173'
-
 async function buildDigestHtml(user: {
+  _id: Types.ObjectId
   name: string
-  email: string
   expertiseTags: string[]
-  role: string
 }) {
   const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+  const today = new Date().toISOString().slice(0, 10) // slot dates are stored as YYYY-MM-DD
 
   const [newPosts, upcomingMeetings, unreadCount] = await Promise.all([
     Post.find({
       status: 'active',
       createdAt: { $gte: oneWeekAgo },
+      authorId: { $ne: user._id },
       expertiseRequired: user.expertiseTags.length > 0
-        ? { $in: user.expertiseTags.map(t => new RegExp(t, 'i')) }
+        ? { $in: user.expertiseTags.map(t => new RegExp(escapeRegex(t), 'i')) }
         : undefined,
     }).sort({ createdAt: -1 }).limit(5).lean(),
 
     Meeting.find({
-      $or: [{ requesterId: user.email }, { ownerEmail: user.email }],
-      status: { $in: ['confirmed', 'pending', 'time_proposed'] },
+      $and: [
+        { $or: [{ requesterId: user._id }, { ownerId: user._id }] },
+        // A held meeting stays "confirmed" until someone marks it completed, so check its date too.
+        { $or: [
+          { status: { $in: ['pending', 'time_proposed'] } },
+          { status: 'confirmed', 'confirmedSlot.date': { $gte: today } },
+        ] },
+      ],
     }).limit(5).lean(),
 
     (async () => {
-      const userDoc = await User.findOne({ email: user.email }).select('_id').lean()
-      if (!userDoc) return 0
-      const convIds = (await Conversation.find({ participants: userDoc._id }).select('_id').lean()).map(c => c._id)
+      const convIds = (await Conversation.find({ participants: user._id }).select('_id').lean()).map(c => c._id)
       if (convIds.length === 0) return 0
       return Message.countDocuments({
         conversationId: { $in: convIds },
-        senderId: { $ne: userDoc._id },
-        readBy: { $ne: userDoc._id },
+        senderId: { $ne: user._id },
+        readBy: { $ne: user._id },
       })
     })(),
   ])
+
+  // A mail with nothing in it would still count against the daily sending limit.
+  if (newPosts.length === 0 && upcomingMeetings.length === 0 && unreadCount === 0) return null
 
   return `
 <!DOCTYPE html>
@@ -53,7 +63,7 @@ async function buildDigestHtml(user: {
       <h1 style="color:#6FB8C4;font-size:22px;font-weight:900;margin:0">Your Weekly Digest</h1>
     </div>
     <div style="padding:32px">
-      <p style="color:#374151;font-size:15px">Hi ${user.name},</p>
+      <p style="color:#374151;font-size:15px">Hi ${escapeHtml(user.name)},</p>
       <p style="color:#6F6878;font-size:14px">Here's what happened on the platform this week.</p>
 
       ${unreadCount > 0 ? `
@@ -68,7 +78,7 @@ async function buildDigestHtml(user: {
       <h2 style="color:#36213E;font-size:15px;font-weight:900;margin:24px 0 12px">Upcoming Meetings (${upcomingMeetings.length})</h2>
       ${upcomingMeetings.map(m => `
         <div style="border:1px solid #E5E7EB;border-radius:10px;padding:12px 16px;margin-bottom:8px">
-          <p style="margin:0;font-size:13px;font-weight:700;color:#36213E">${m.postTitle}</p>
+          <p style="margin:0;font-size:13px;font-weight:700;color:#36213E">${escapeHtml(m.postTitle)}</p>
           <p style="margin:4px 0 0;font-size:12px;color:#6F6878">Status: ${m.status}</p>
         </div>`).join('')}
       <a href="${APP_URL}/meetings" style="display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#6FB8C4">View all meetings →</a>` : ''}
@@ -77,8 +87,8 @@ async function buildDigestHtml(user: {
       <h2 style="color:#36213E;font-size:15px;font-weight:900;margin:24px 0 12px">New Posts Matching Your Expertise (${newPosts.length})</h2>
       ${newPosts.map(p => `
         <div style="border:1px solid #E5E7EB;border-radius:10px;padding:12px 16px;margin-bottom:8px">
-          <p style="margin:0;font-size:13px;font-weight:700;color:#36213E">${p.title}</p>
-          <p style="margin:4px 0 0;font-size:12px;color:#6F6878">${p.domain} · ${p.city}, ${p.country}</p>
+          <p style="margin:0;font-size:13px;font-weight:700;color:#36213E">${escapeHtml(p.title)}</p>
+          <p style="margin:4px 0 0;font-size:12px;color:#6F6878">${escapeHtml(p.domain)} · ${escapeHtml(p.city)}, ${escapeHtml(p.country)}</p>
           <a href="${APP_URL}/posts/${p._id}" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#6FB8C4">View post →</a>
         </div>`).join('')}` : ''}
 
@@ -95,42 +105,20 @@ async function buildDigestHtml(user: {
 }
 
 export async function sendWeeklyDigests(): Promise<void> {
-  const { default: nodemailer } = await import('nodemailer')
-  const host = process.env.SMTP_HOST
-  if (!host) {
-    logger.warn('Weekly digest: SMTP not configured, skipping')
-    return
-  }
-
   const users = await User.find({ 'notifPrefs.weeklyDigest': true, isSuspended: false })
-    .select('name email expertiseTags role notifPrefs')
+    .select('name email expertiseTags')
     .lean()
 
   logger.info({ count: users.length }, 'Sending weekly digests')
 
-  const transporter = nodemailer.createTransport({
-    host,
-    port: parseInt(process.env.SMTP_PORT ?? '587', 10),
-    secure: process.env.SMTP_SECURE === 'true',
-    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
-  })
-
-  const FROM = process.env.SMTP_FROM ?? '"HEALTH AI" <noreply@healthai.local>'
-
   for (const user of users) {
     try {
       const html = await buildDigestHtml({
+        _id: user._id,
         name: user.name,
-        email: user.email,
         expertiseTags: user.expertiseTags ?? [],
-        role: user.role,
       })
-      await transporter.sendMail({
-        from: FROM,
-        to: user.email,
-        subject: 'Your HEALTH AI Weekly Digest',
-        html,
-      })
+      if (html) await sendWeeklyDigestEmail(user.email, html)
     } catch (err) {
       logger.warn({ email: user.email, err }, 'Weekly digest send failed')
     }

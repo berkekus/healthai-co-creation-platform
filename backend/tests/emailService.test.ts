@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { sendVerificationEmail } from '../services/emailService'
+import { sendVerificationEmail, sendPasswordResetEmail, sendAccountDeletedEmail } from '../services/emailService'
 
 const accepted = () => new Response('{"id":"mail_1"}', { status: 200 })
 
@@ -35,5 +35,25 @@ describe('verification mail delivery through Resend', () => {
     await Promise.all([1, 2, 3].map(i => sendVerificationEmail(`s${i}@example.edu`, 'token', 'Student')))
 
     expect(peak).toBe(1)
+  })
+
+  // Anyone can sign up with somebody else's address, so the name must not be able to add a link to our mail.
+  it('shows the name in account mails as text, not as markup', async () => {
+    const bodies: string[] = []
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: { body: string }) => {
+      bodies.push((JSON.parse(init.body) as { html: string }).html)
+      return accepted()
+    }))
+    const name = '<a href="https://evil.test">Claim your prize</a>'
+
+    await sendVerificationEmail('victim@example.edu', 'token', name)
+    await sendPasswordResetEmail('victim@example.edu', 'token', name)
+    await sendAccountDeletedEmail('victim@example.edu', name)
+
+    expect(bodies).toHaveLength(3)
+    for (const html of bodies) {
+      expect(html).not.toContain('href="https://evil.test"')
+      expect(html).toContain('&lt;a href=&quot;https://evil.test&quot;&gt;Claim your prize&lt;/a&gt;')
+    }
   })
 })
