@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ROUTES } from '../../constants/routes'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { useTermsPending } from '../../hooks/useTermsPending'
 
 const KEY = 'healthai_cookie_consent'
 
@@ -27,9 +28,12 @@ export default function CookieConsentBanner() {
     setTimeout(() => setVisible(false), 220)
   }
 
-  useFocusTrap(dialogRef, visible)
+  // One question at a time: the banner would sit on top of the terms pop-up and take its focus.
+  const termsPending = useTermsPending()
+  const shown = visible && !termsPending
+  useFocusTrap(dialogRef, shown)
 
-  if (!visible) return null
+  if (!shown) return null
 
   return (
     <div

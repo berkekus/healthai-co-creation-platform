@@ -16,6 +16,7 @@ import { normalizeProfessionalFields } from '../utils/profileFields'
 import { escapeRegex } from '../constants/domains'
 import { emailDomainAcceptsMail } from '../utils/emailDomain'
 import { withSharedEmailsOnly } from '../utils/meetingEmails'
+import { TERMS_VERSION } from '../constants/terms'
 import logger from '../src/logger'
 const VERIFY_TOKEN_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
 
@@ -79,6 +80,7 @@ function sanitize(user: IUser) {
     githubUsername: user.githubUsername,
     linkedinId: user.linkedinId,
     notifPrefs: user.notifPrefs,
+    termsAccepted: user.termsAcceptedVersion === TERMS_VERSION,
     isVerified: user.isVerified,
     isSuspended: user.isSuspended,
     lastActive: user.lastActive,
@@ -204,6 +206,22 @@ export async function loginUser(email: string, password: string) {
 
   const token = signToken(user)
   return { user: sanitize(user), token }
+}
+
+/**
+ * Records that the user accepted the current Terms of Use. The client names the version it showed, so a
+ * page left open across a new version cannot accept text the user never saw. Accepting again (a second
+ * tab) keeps the first date; `recorded` tells the caller whether anything changed.
+ */
+export async function acceptTerms(userId: string, version: unknown) {
+  if (version !== TERMS_VERSION) throw makeError('These terms are out of date. Please reload the page.', 409)
+  const updated = await User.findOneAndUpdate(
+    { _id: userId, termsAcceptedVersion: { $ne: TERMS_VERSION } },
+    { $set: { termsAcceptedVersion: TERMS_VERSION, termsAcceptedAt: new Date() } },
+    { new: true },
+  )
+  if (updated) return { user: sanitize(updated), recorded: true }
+  return { user: await getUserById(userId), recorded: false }
 }
 
 export async function updateNotifPrefs(

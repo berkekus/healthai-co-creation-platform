@@ -18,7 +18,8 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token') ?? sessionStorage.getItem('token')
-  if (token) config.headers.Authorization = `Bearer ${token}`
+  // A header the caller set wins: some requests are sent for a token that was never stored.
+  if (token && !config.headers.Authorization) config.headers.Authorization = `Bearer ${token}`
   // AI calls are slow by design; counting them would blame a server that is awake.
   if (!config.url?.startsWith('/ai/')) {
     config.countsTowardSlowNotice = true

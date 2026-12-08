@@ -8,6 +8,7 @@ import { deleteAvatarFile } from '../middleware/uploadMiddleware'
 import { storeAvatar, deleteAvatarsExcept } from '../services/avatarService'
 import { verifyTurnstile } from '../utils/verifyTurnstile'
 import { isPersonalEmail } from '../utils/personalEmail'
+import { log } from '../utils/controllerLog'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // Administration is granted only through a controlled operator action, never
@@ -121,6 +122,12 @@ export const login = asyncHandler(async (req, res) => {
 
 export const getMe = asyncHandler<AuthenticatedRequest>(async (req, res) => {
   const user = await authService.getUserById(req.userId)
+  res.json({ success: true, data: user })
+})
+
+export const acceptTerms = asyncHandler<AuthenticatedRequest>(async (req, res) => {
+  const { user, recorded } = await authService.acceptTerms(req.userId, req.body.version)
+  if (recorded) log(req, LOG.TERMS_ACCEPT)
   res.json({ success: true, data: user })
 })
 

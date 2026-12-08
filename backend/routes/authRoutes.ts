@@ -3,7 +3,7 @@ import {
   register, login, logout, getMe, updateProfile, updateNotifPrefs, changePassword,
   getUserById, getAllUsers, setSuspended, deleteUser, uploadAvatar,
   verifyEmail, resendVerification, deleteAccount, exportMyData,
-  forgotPassword, resetPassword,
+  forgotPassword, resetPassword, acceptTerms,
 } from '../controllers/authController'
 import { getPlatformStats } from '../controllers/adminController'
 import { protect, adminOnly, AuthenticatedRequest } from '../middleware/authMiddleware'
@@ -30,6 +30,7 @@ router.post('/reset-password',      authIpLimiter, resetPassword)
 router.post('/verify-email', verifyEmail)
 router.post('/logout', protect, logout)
 router.get('/me', protect, getMe)
+router.post('/me/terms', protect, acceptTerms)
 router.put('/me/profile', protect, updateProfile)
 router.put('/me/notif-prefs', protect, updateNotifPrefs)
 router.post('/me/avatar', protect, avatarUpload.single('avatar'), uploadAvatar)

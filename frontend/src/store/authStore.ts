@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import type { User, LoginCredentials, RegisterData, NotifPrefs } from '../types/auth.types'
 import api from '../lib/api'
+import { TERMS_VERSION } from '../constants/config'
 import { connectSocket, disconnectSocket } from '../lib/socket'
 
 export type ProfileUpdate = Partial<Pick<User,
@@ -41,6 +42,9 @@ interface AuthState {
   uploadAvatar: (photo: Blob) => Promise<void>
   changePassword: (oldPassword: string, newPassword: string) => Promise<void>
   deleteAccount: (password: string) => Promise<void>
+  /** For the sign-in page: deletes an account without signing in to the app. Resolves false and sets `error` on failure. */
+  closeAccount: (credentials: LoginCredentials) => Promise<boolean>
+  acceptTerms: () => Promise<void>
   hydrate: () => Promise<void>
   clearError: () => void
 }
@@ -177,6 +181,28 @@ export const useAuthStore = create<AuthState>()((set) => ({
       set({ isLoading: false, error: (err as Error).message })
       throw err
     }
+  },
+
+  closeAccount: async ({ email, password, captchaToken }) => {
+    set({ isLoading: true, error: null })
+    try {
+      // The login only proves who is asking: its token is used once and never stored.
+      const { data } = await api.post<{ success: boolean; data: { token: string } }>(
+        '/auth/login',
+        { email, password, captchaToken }
+      )
+      await api.delete('/auth/me', { data: { password }, headers: { Authorization: `Bearer ${data.data.token}` } })
+      set({ isLoading: false })
+      return true
+    } catch (err) {
+      set({ isLoading: false, error: (err as Error).message })
+      return false
+    }
+  },
+
+  acceptTerms: async () => {
+    const { data: res } = await api.post<{ success: boolean; data: User }>('/auth/me/terms', { version: TERMS_VERSION })
+    set((s) => (s.user ? { user: res.data } : {}))
   },
 
   updateProfile: async (data) => {

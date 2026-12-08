@@ -25,7 +25,7 @@ const COOLDOWN_SEC = 60
 
 export default function LoginPage() {
   const { t } = useTranslation()
-  const { login, isAuthenticated, isLoading, error, clearError } = useAuthStore()
+  const { login, closeAccount, isAuthenticated, isLoading, error, clearError } = useAuthStore()
   const emailId = useId()
   const passwordId = useId()
   const navigate = useNavigate()
@@ -38,11 +38,14 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(true)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaError, setCaptchaError] = useState(false)
+  // The same form deletes an account: someone who declines the terms cannot get to their settings.
+  const [closing, setClosing] = useState(false)
+  const [closed, setClosed] = useState(false)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const quickLoginRef = useRef(false)
   const captchaRef = useRef<TurnstileInstance>(null)
 
-  const { register, handleSubmit, formState: { errors }, setFocus } = useForm<LoginFormData>({
+  const { register, handleSubmit, formState: { errors }, setFocus, reset } = useForm<LoginFormData>({
     resolver: zodResolver(createLoginSchema(t)),
   })
 
@@ -68,9 +71,25 @@ export default function LoginPage() {
     }, 1000)
   }
 
+  const switchClosing = (value: boolean) => {
+    setClosing(value)
+    setClosed(false)
+    clearError()
+    setFocus('email')
+  }
+
   const onSubmit = async (data: LoginFormData) => {
     if (cooldown > 0) return
-    await login({ ...data, captchaToken: captchaToken ?? undefined, rememberMe })
+    const credentials = { ...data, captchaToken: captchaToken ?? undefined }
+    if (!closing) await login({ ...credentials, rememberMe })
+    else if (await closeAccount(credentials)) {
+      reset({ email: '', password: '' })
+      setClosing(false)
+      setClosed(true)
+      // The captcha token is spent.
+      captchaRef.current?.reset()
+      setCaptchaToken(null)
+    }
     const newFails = failedAttempts + 1
     if (useAuthStore.getState().error) {
       captchaRef.current?.reset()
@@ -168,11 +187,23 @@ export default function LoginPage() {
 
             {/* Heading */}
             <h1 className="font-headline font-black text-4xl sm:text-5xl leading-tight tracking-normal text-hai-plum dark:text-hai-plum mb-2">
-              {t('authPage.login.heading')}<span className="text-hai-teal">.</span>
+              {closing ? t('authPage.closeAccount.heading') : t('authPage.login.heading')}<span className="text-hai-teal">.</span>
             </h1>
             <p className="text-sm text-ink-muted dark:text-[rgb(var(--text-secondary))] mb-8 font-body">
-              {t('authPage.login.sub')}
+              {closing ? t('authPage.closeAccount.sub') : t('authPage.login.sub')}
             </p>
+
+            {closing && (
+              <p className="mb-5 p-4 bg-red-50 border border-red-100 rounded-2xl text-sm font-semibold leading-6 text-red-700">
+                {t('profile.deleteModal.body')}
+              </p>
+            )}
+
+            {closed && (
+              <p role="status" className="mb-5 p-4 bg-hai-mint/40 border border-hai-teal/30 rounded-2xl text-sm font-semibold text-hai-plum">
+                {t('authPage.closeAccount.done')}
+              </p>
+            )}
 
             {/* Rate-limit banner */}
             {cooldown > 0 && (
@@ -279,7 +310,7 @@ export default function LoginPage() {
               <div className="flex items-center justify-between mt-0.5">
                 <label
                   htmlFor="rememberMe"
-                  className="flex items-center gap-2.5 cursor-pointer select-none"
+                  className={`flex items-center gap-2.5 cursor-pointer select-none ${closing ? 'invisible' : ''}`}
                 >
                   <div className={`relative w-[18px] h-[18px] rounded-[5px] border-2 flex items-center justify-center transition-all ${
                     rememberMe ? 'bg-hai-teal border-hai-teal' : 'bg-white border-[#c8cedd] hover:border-hai-teal'
@@ -335,15 +366,17 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading || cooldown > 0 || captchaBlocks(captchaToken)}
-                className="mt-2 w-full flex items-center justify-center gap-2 py-[15px] rounded-full bg-[#1c1230] text-white text-base font-black tracking-normal font-headline hover:bg-[#110b1e] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_12px_30px_-10px_rgba(28,18,48,0.65)]"
+                className={`mt-2 w-full flex items-center justify-center gap-2 py-[15px] rounded-full text-white text-base font-black tracking-normal font-headline disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_12px_30px_-10px_rgba(28,18,48,0.65)] ${
+                  closing ? 'bg-red-600 hover:bg-red-700' : 'bg-[#1c1230] hover:bg-[#110b1e]'
+                }`}
               >
                 {isLoading ? (
                   <>
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    {t('authPage.login.submitting')}
+                    {closing ? t('profile.deleteModal.deleting') : t('authPage.login.submitting')}
                   </>
                 ) : (
-                  t('authPage.login.submit')
+                  closing ? t('profile.data.deleteBtn') : t('authPage.login.submit')
                 )}
               </button>
 
@@ -355,15 +388,27 @@ export default function LoginPage() {
             </form>
 
             {/* Footer */}
-            <p className="mt-7 text-center text-sm text-ink-muted dark:text-[rgb(var(--text-secondary))] font-body">
-              {t('authPage.login.noAccount')}{' '}
-              <Link to={ROUTES.REGISTER} className="font-black text-hai-plum dark:text-hai-plum hover:text-hai-teal transition-colors">
-                {t('authPage.login.createAccount')}
-              </Link>
+            {!closing && (
+              <p className="mt-7 text-center text-sm text-ink-muted dark:text-[rgb(var(--text-secondary))] font-body">
+                {t('authPage.login.noAccount')}{' '}
+                <Link to={ROUTES.REGISTER} className="font-black text-hai-plum dark:text-hai-plum hover:text-hai-teal transition-colors">
+                  {t('authPage.login.createAccount')}
+                </Link>
+              </p>
+            )}
+            <p className="mt-3 text-center">
+              <button
+                type="button"
+                onClick={() => switchClosing(!closing)}
+                disabled={isLoading}
+                className="text-xs font-semibold text-ink-muted dark:text-[rgb(var(--text-secondary))] underline underline-offset-2 hover:text-hai-plum transition-colors"
+              >
+                {closing ? t('authPage.closeAccount.back') : t('authPage.closeAccount.link')}
+              </button>
             </p>
 
             {/* Dev quick-login — dev builds only, stripped from production */}
-            {import.meta.env.DEV && (
+            {import.meta.env.DEV && !closing && (
               <div className="mt-8">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="flex-1 h-px bg-surface-muted dark:bg-[rgb(var(--border-default))]" />

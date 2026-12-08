@@ -716,6 +716,13 @@
     "europe": "Gebouwd in Europa",
     "noPatient": "Geen patiëntgegevens",
     "wakingServer": "Server wordt gestart — de eerste aanvraag na een rustige periode kan tot een minuut duren.",
+    "closeAccount": {
+      "link": "Mijn account sluiten",
+      "heading": "Sluit je account",
+      "sub": "Vul je e-mailadres en wachtwoord in om je account definitief te verwijderen.",
+      "back": "Terug naar inloggen",
+      "done": "Je account is verwijderd."
+    },
     "login": {
       "heading": "Welkom terug",
       "sub": "Log in met het e-mailadres waarmee je je hebt geregistreerd.",
@@ -1565,6 +1572,25 @@
     "builtByTeam": "Gebouwd in Europa · door Team HealthAI",
     "kvkkNotice": "KVKK Aydınlatma Metni"
   },
+  "termsConsent": {
+    "kicker": "Voordat je verdergaat",
+    "title": "Bekijk onze Gebruiksvoorwaarden en ons Privacybeleid",
+    "body": "We hebben de Gebruiksvoorwaarden en het Privacybeleid van HealthAI gepubliceerd, versie 1.0, van kracht sinds 7 december 2026. Je moet de voorwaarden accepteren om het platform te blijven gebruiken.",
+    "inShort": "In het kort",
+    "points": {
+      "firstContact": "HealthAI ondersteunt alleen het eerste contact. Het werk na de eerste ontmoeting vindt buiten het platform plaats.",
+      "noPatientData": "Zet geen patiëntgegevens of vertrouwelijke technische details in je berichten.",
+      "university": "Çankaya University beheert het platform en slaat je gegevens op in Türkiye, onder de AVG en de KVKK.",
+      "yourData": "Je kunt je gegevens op elk moment inzien, corrigeren, exporteren of verwijderen."
+    },
+    "readTerms": "Lees de Gebruiksvoorwaarden",
+    "readPrivacy": "Lees het Privacybeleid",
+    "acceptTerms": "Ik accepteer de Gebruiksvoorwaarden van HealthAI.",
+    "confirmPrivacy": "Ik heb het Privacybeleid van HealthAI gelezen.",
+    "decline": "Weigeren en uitloggen",
+    "accept": "Accepteren en verdergaan",
+    "note": "We leggen je akkoord vast met de datum en de versie van het document. Als je weigert, kun je je account nog steeds sluiten via de inlogpagina."
+  },
   "cookieBanner": {
     "label": "Cookietoestemming",
     "badge": "AVG · Alleen essentiële cookies",
@@ -1578,6 +1604,7 @@
     "options": "Taalopties"
   },
   "apiErrors": {
+    "termsOutdated": "Deze voorwaarden zijn verouderd. Laad de pagina opnieuw.",
     "network": "We kunnen de server niet bereiken. Controleer je verbinding en probeer het opnieuw.",
     "timeout": "De server reageerde te traag. Probeer het opnieuw.",
     "tooManyRequests": "Te veel verzoeken. Wacht even en probeer het opnieuw.",

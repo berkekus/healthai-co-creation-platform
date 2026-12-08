@@ -716,6 +716,13 @@
     "europe": "Criado na Europa",
     "noPatient": "Zero dados de doentes",
     "wakingServer": "A acordar o servidor — o primeiro pedido após um período de inatividade pode demorar até um minuto.",
+    "closeAccount": {
+      "link": "Encerrar a minha conta",
+      "heading": "Encerre a sua conta",
+      "sub": "Introduza o seu email e a palavra-passe para eliminar a conta definitivamente.",
+      "back": "Voltar a iniciar sessão",
+      "done": "A sua conta foi eliminada."
+    },
     "login": {
       "heading": "Bem-vindo de volta",
       "sub": "Inicie sessão com o email com que se registou.",
@@ -1565,6 +1572,25 @@
     "builtByTeam": "Criado na Europa · pela equipa HealthAI",
     "kvkkNotice": "KVKK Aydınlatma Metni"
   },
+  "termsConsent": {
+    "kicker": "Antes de continuar",
+    "title": "Reveja os nossos Termos de utilização e a Política de privacidade",
+    "body": "Publicámos os Termos de utilização e a Política de privacidade da HealthAI, versão 1.0, em vigor desde 7 de dezembro de 2026. Tem de aceitar os termos para continuar a utilizar a plataforma.",
+    "inShort": "Em resumo",
+    "points": {
+      "firstContact": "A HealthAI apoia apenas o primeiro contacto. O trabalho depois da primeira reunião decorre fora da plataforma.",
+      "noPatientData": "Não escreva informações de pacientes nem detalhes técnicos confidenciais nas suas publicações ou mensagens.",
+      "university": "A Universidade Çankaya gere a plataforma e guarda os seus dados na Türkiye, ao abrigo do RGPD e da KVKK.",
+      "yourData": "Pode consultar, corrigir, exportar ou eliminar os seus dados em qualquer momento."
+    },
+    "readTerms": "Ler os Termos de utilização",
+    "readPrivacy": "Ler a Política de privacidade",
+    "acceptTerms": "Aceito os Termos de utilização da HealthAI.",
+    "confirmPrivacy": "Li a Política de privacidade da HealthAI.",
+    "decline": "Recusar e sair",
+    "accept": "Aceitar e continuar",
+    "note": "Registamos a sua aceitação com a data e a versão do documento. Se recusar, pode ainda encerrar a sua conta na página de início de sessão."
+  },
   "cookieBanner": {
     "label": "Consentimento de cookies",
     "badge": "RGPD · Apenas cookies essenciais",
@@ -1578,6 +1604,7 @@
     "options": "Opções de idioma"
   },
   "apiErrors": {
+    "termsOutdated": "Estes termos estão desatualizados. Recarregue a página.",
     "network": "Não conseguimos contactar o servidor. Verifique a sua ligação e tente novamente.",
     "timeout": "O servidor demorou demasiado a responder. Tente novamente.",
     "tooManyRequests": "Demasiados pedidos. Aguarde um momento e tente novamente.",

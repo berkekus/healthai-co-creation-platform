@@ -4,6 +4,7 @@ import Footer from './Footer'
 import FloatingChat from './FloatingChat'
 import SessionTimeoutModal from '../ui/SessionTimeoutModal'
 import CookieConsentBanner from '../ui/CookieConsentBanner'
+import TermsConsentModal from '../legal/TermsConsentModal'
 import ErrorBoundary from '../ui/ErrorBoundary'
 import SlowServerNotice from '../ui/SlowServerNotice'
 /**
@@ -23,6 +24,7 @@ export default function AppLayout() {
       </div>
       <FloatingChat />
       <Footer />
+      <TermsConsentModal />
       <SessionTimeoutModal />
       <CookieConsentBanner />
     </div>

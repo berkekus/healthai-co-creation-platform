@@ -716,6 +716,13 @@
     "europe": "Avrupa'da Üretildi",
     "noPatient": "Sıfır Hasta Verisi",
     "wakingServer": "Sunucu uyanıyor — uzun bir aradan sonraki ilk istek bir dakikayı bulabilir.",
+    "closeAccount": {
+      "link": "Hesabımı kapat",
+      "heading": "Hesabınızı kapatın",
+      "sub": "Hesabınızı kalıcı olarak silmek için e-posta adresinizi ve şifrenizi girin.",
+      "back": "Girişe dön",
+      "done": "Hesabınız silindi."
+    },
     "login": {
       "heading": "Tekrar hoş geldiniz",
       "sub": "Kayıt olduğunuz e-posta adresiyle giriş yapın.",
@@ -1565,6 +1572,25 @@
     "builtByTeam": "Avrupa'da geliştirildi · HealthAI Ekibi",
     "kvkkNotice": "KVKK Aydınlatma Metni"
   },
+  "termsConsent": {
+    "kicker": "Devam etmeden önce",
+    "title": "Lütfen Kullanım Koşullarımızı ve Gizlilik Politikamızı inceleyin",
+    "body": "HealthAI Kullanım Koşulları ve Gizlilik Politikası’nın 1.0 sürümünü yayımladık; 7 Aralık 2026’dan itibaren geçerlidir. Platformu kullanmaya devam etmek için koşulları kabul etmeniz gerekir.",
+    "inShort": "Kısaca",
+    "points": {
+      "firstContact": "HealthAI yalnızca ilk teması destekler. İlk görüşmeden sonraki çalışmalar platformun dışında yürütülür.",
+      "noPatientData": "İlanlarınıza ve mesajlarınıza hasta bilgisi veya gizli teknik ayrıntı yazmayın.",
+      "university": "Platformu Çankaya Üniversitesi işletir ve verilerinizi GDPR ve KVKK kapsamında Türkiye’de saklar.",
+      "yourData": "Verilerinizi istediğiniz zaman görebilir, düzeltebilir, dışa aktarabilir veya silebilirsiniz."
+    },
+    "readTerms": "Kullanım Koşullarını okuyun",
+    "readPrivacy": "Gizlilik Politikasını okuyun",
+    "acceptTerms": "HealthAI Kullanım Koşullarını kabul ediyorum.",
+    "confirmPrivacy": "HealthAI Gizlilik Politikasını okudum.",
+    "decline": "Reddet ve çıkış yap",
+    "accept": "Kabul et ve devam et",
+    "note": "Kabulünüzü tarih ve belge sürümüyle birlikte kaydederiz. Reddederseniz hesabınızı giriş sayfasından yine de kapatabilirsiniz."
+  },
   "cookieBanner": {
     "label": "Çerez onayı",
     "badge": "KVKK / GDPR · Yalnızca zorunlu çerezler",
@@ -1578,6 +1604,7 @@
     "options": "Dil seçenekleri"
   },
   "apiErrors": {
+    "termsOutdated": "Bu koşullar güncel değil. Lütfen sayfayı yenileyin.",
     "network": "Sunucuya ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
     "timeout": "Sunucu çok geç yanıt verdi. Lütfen tekrar deneyin.",
     "tooManyRequests": "Çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.",

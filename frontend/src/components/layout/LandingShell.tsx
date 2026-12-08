@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import SessionTimeoutModal from '../ui/SessionTimeoutModal'
 import CookieConsentBanner from '../ui/CookieConsentBanner'
+import TermsConsentModal from '../legal/TermsConsentModal'
 import ErrorBoundary from '../ui/ErrorBoundary'
 
 /**
@@ -15,6 +16,7 @@ export default function LandingShell() {
       <ErrorBoundary resetKey={location.pathname}>
         <Outlet />
       </ErrorBoundary>
+      <TermsConsentModal />
       <SessionTimeoutModal />
       <CookieConsentBanner />
     </>

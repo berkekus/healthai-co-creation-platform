@@ -11,6 +11,7 @@ export const LOG = {
   PASSWORD_RESET:   'password_reset',
   ACCOUNT_DELETE:   'account_delete',
   LOGOUT:           'logout',
+  TERMS_ACCEPT:     'terms_accept',
   // Admin — user management
   USER_SUSPEND:     'user_suspend',
   USER_UNSUSPEND:   'user_unsuspend',

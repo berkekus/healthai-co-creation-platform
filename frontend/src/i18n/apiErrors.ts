@@ -12,6 +12,7 @@ const EXACT: Record<string, string> = {
   'The server is busy. Please try again in a moment.': 'serverBusy',
   'Invalid credentials': 'invalidCredentials',
   'Account suspended': 'accountSuspended',
+  'These terms are out of date. Please reload the page.': 'termsOutdated',
   'Email not verified. Please check your inbox or request a new verification link.': 'emailNotVerified',
   'Email already registered': 'emailAlreadyRegistered',
   'Account is already verified': 'alreadyVerified',

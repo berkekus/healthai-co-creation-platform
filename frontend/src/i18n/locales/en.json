@@ -716,6 +716,13 @@
     "europe": "Built in Europe",
     "noPatient": "Zero Patient Data",
     "wakingServer": "Waking the server — the first request after a quiet spell can take up to a minute.",
+    "closeAccount": {
+      "link": "Close my account",
+      "heading": "Close your account",
+      "sub": "Enter your email and password to delete your account for good.",
+      "back": "Back to sign in",
+      "done": "Your account has been deleted."
+    },
     "login": {
       "heading": "Welcome back",
       "sub": "Sign in with the email address you registered with.",
@@ -1565,6 +1572,25 @@
     "builtByTeam": "Built in Europe · by Team HealthAI",
     "kvkkNotice": "KVKK Aydınlatma Metni"
   },
+  "termsConsent": {
+    "kicker": "Before you continue",
+    "title": "Please review our Terms of Use and Privacy Policy",
+    "body": "We have published the HealthAI Terms of Use and Privacy Policy, version 1.0, effective 7 December 2026. You need to accept the terms to keep using the platform.",
+    "inShort": "In short",
+    "points": {
+      "firstContact": "HealthAI supports first contact only. Work after the first meeting happens outside the platform.",
+      "noPatientData": "Do not write patient information or confidential technical details in your posts or messages.",
+      "university": "Çankaya University runs the platform and stores your data in Türkiye, under the GDPR and KVKK.",
+      "yourData": "You can see, correct, export or delete your data at any time."
+    },
+    "readTerms": "Read the Terms of Use",
+    "readPrivacy": "Read the Privacy Policy",
+    "acceptTerms": "I accept the HealthAI Terms of Use.",
+    "confirmPrivacy": "I have read the HealthAI Privacy Policy.",
+    "decline": "Decline and sign out",
+    "accept": "Accept and continue",
+    "note": "We record your acceptance with the date and the document version. If you decline, you can still close your account from the sign-in page."
+  },
   "cookieBanner": {
     "label": "Cookie consent",
     "badge": "GDPR · Essential cookies only",
@@ -1578,6 +1604,7 @@
     "options": "Language options"
   },
   "apiErrors": {
+    "termsOutdated": "These terms are out of date. Please reload the page.",
     "network": "We can't reach the server. Check your connection and try again.",
     "timeout": "The server took too long to answer. Please try again.",
     "tooManyRequests": "Too many requests. Please wait a moment and try again.",

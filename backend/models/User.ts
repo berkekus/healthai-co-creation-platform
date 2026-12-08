@@ -56,6 +56,9 @@ export interface IUser extends Document {
   institutionWebsite?: string
   contactEmail?: string
   linkedinUrl?: string
+  /** The Terms of Use version accepted in the sign-in pop-up, and when. */
+  termsAcceptedVersion?: string
+  termsAcceptedAt?: Date
   createdAt: Date
   updatedAt: Date
 }
@@ -116,6 +119,8 @@ const UserSchema = new Schema<IUser>(
     institutionWebsite: { type: String, trim: true },
     contactEmail: { type: String, trim: true, lowercase: true },
     linkedinUrl: { type: String, trim: true },
+    termsAcceptedVersion: { type: String },
+    termsAcceptedAt: { type: Date },
   },
   { timestamps: true }
 )
