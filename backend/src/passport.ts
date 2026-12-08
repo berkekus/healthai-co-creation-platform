@@ -8,7 +8,7 @@ import User from '../models/User'
 /**
  * OAuth here is *account linking only* — never sign-up and never sign-in.
  *
- * Registration is gated on institutional .edu / .gov addresses. If a provider
+ * Registration is gated on institutional addresses (no personal mail providers). If a provider
  * callback were allowed to create accounts, anyone with a GitHub account on a
  * personal address could mint a verified user and walk straight past that gate.
  * So the callbacks below can only attach a provider identity to an account that

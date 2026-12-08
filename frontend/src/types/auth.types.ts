@@ -7,6 +7,8 @@ export interface NotifPrefs {
   adminMessages: boolean
   messages: boolean
   weeklyDigest: boolean
+  /** The four-week reminder to give feedback on a collaboration marked Partner Found. */
+  checkIns: boolean
 }
 
 export interface User {
@@ -38,6 +40,8 @@ export interface User {
   institutionWebsite?: string
   contactEmail?: string
   linkedinUrl?: string
+  /** False until the user accepts the current Terms of Use. Absent when the server does not track it. */
+  termsAccepted?: boolean
 }
 
 export interface LoginCredentials {

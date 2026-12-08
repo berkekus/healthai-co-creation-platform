@@ -157,6 +157,7 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
   const infoLinks: { to: string; label: string }[] = [
     { to: '/#how',       label: t('landing.nav.how') },
     { to: '/#trust',     label: t('landing.nav.trust') },
+    { to: ROUTES.STORIES, label: t('nav.stories') },
     { to: ROUTES.ABOUT,  label: t('nav.about') },
   ]
 

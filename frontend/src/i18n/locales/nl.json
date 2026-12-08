@@ -24,7 +24,8 @@
     "notificationsUnread": "Meldingen ({{n}} ongelezen)",
     "messagesUnread": "Berichten ({{n}} ongelezen)",
     "accountMenu": "Accountmenu",
-    "toggleMenu": "Menu openen/sluiten"
+    "toggleMenu": "Menu openen/sluiten",
+    "stories": "Verhalen"
   },
   "landing": {
     "nav": {
@@ -47,11 +48,11 @@
     "hero": {
       "titleLine1": "European HealthTech",
       "titleLine2": "Co-Creation & Innovation Platform",
-      "subtitle": "Een gestructureerde, GDPR-native directory waar Europese clinici en ingenieurs publiceren, matchen en afspreken — allemaal met e-mailverificatie en een onveranderlijk auditspoor."
+      "subtitle": "Een gestructureerd platform waar clinici en ingenieurs van Europese universiteiten elkaar vinden, ideeën plaatsen en een eerste gesprek regelen. Elk account wordt geverifieerd met een institutioneel e-mailadres."
     },
     "directory": {
       "verifiedNetwork": "Geverifieerd professioneel netwerk",
-      "join": "Word lid van de directory",
+      "join": "Word lid van het netwerk",
       "engineerLabel": "VOOR INGENIEURS",
       "engineerTitle": "Bouw met klinisch inzicht.",
       "engineerBody": "Deel je idee of vind de juiste zorgpartner om samen oplossingen te creëren.",
@@ -60,30 +61,28 @@
       "clinicianBody": "Werk samen met ingenieurs aan echte klinische behoeften en innovaties."
     },
     "trust": {
-      "euHosted": "Gehost in de EU & GDPR-native",
-      "auditTrail": "Onveranderlijk auditspoor",
+      "euHosted": "Privacy by design",
+      "auditTrail": "Fraudebestendige activiteitenlogs",
       "zeroPatientData": "Geen patiëntgegevens",
-      "europeanInstitutions": "Gebouwd voor Europese instellingen",
+      "europeanInstitutions": "Gebouwd met Europese universiteiten",
       "gdprNative": "AVG-native",
-      "body": "Plan je een medisch-technische samenwerking? Elke interactie wordt beheerst door e-mailverificatie, een onveranderlijk auditlogboek van 24 maanden en een beleid van geen patiëntgegevens. Geen bestandsuploads. Geen onduidelijkheid. Elk recht uit Artikel 6 en 15-22 is met één klik vanuit je profiel uit te oefenen."
+      "body": "Plan je een medisch-technische samenwerking? Elke interactie wordt beheerst door e-mailverificatie, een onveranderlijk auditlogboek van 12 maanden en een beleid van geen patiëntgegevens. Geen bestandsuploads. Geen onduidelijkheid. Elk recht uit Artikel 6 en 15-22 is met één klik vanuit je profiel uit te oefenen."
     },
     "platform": {
       "eyebrow": "Gebouwd voor Europa.",
-      "titleLine1": "Ontworpen voor Europese instellingen.",
-      "titleLine2": "Vertrouwd over grenzen heen.",
-      "body": "HealthAI is gebouwd met een Europese aanpak voor privacy, compliance en samenwerking. Eén platform. Veel landen. Gedeelde standaarden.",
+      "titleLine1": "Ontworpen met Europese universiteiten.",
+      "titleLine2": "Open over de grenzen heen.",
+      "body": "HealthAI wordt ontwikkeld door het Erasmus+-consortium HEALTH-AI. Persoonsgegevens worden verwerkt volgens de AVG en, voor gebruikers in Türkiye, de KVKK.",
       "mapAlt": "Kaart van het Europese samenwerkingsnetwerk",
-      "standardsLine1": "Europese standaarden.",
-      "standardsLine2": "Wereldwijde impact.",
       "standardsDesc": "We ondersteunen innovatie in de zorg door middel van veilige, ethische en conforme samenwerking.",
       "features": {
         "gdpr": {
-          "title": "GDPR-native by design",
-          "desc": "Privacy, beveiliging en datasoevereiniteit staan centraal."
+          "title": "Privacy by design",
+          "desc": "We verzamelen alleen wat nodig is om te matchen. Geen patiëntgegevens, geen bestandsuploads, geen opnamen van gesprekken."
         },
         "institutions": {
-          "title": "Gebouwd voor Europese instellingen",
-          "desc": "Afgestemd op EU-regelgeving, ethiek en onderzoeksstandaarden."
+          "title": "Beheerd door universiteiten",
+          "desc": "Beheerd door de partneruniversiteiten van het HEALTH-AI-consortium."
         },
         "crossBorder": {
           "title": "Grensoverschrijdende samenwerking",
@@ -108,16 +107,16 @@
     "structured": {
       "titleLine1": "Gestructureerde",
       "titleLine2": "samenwerking.",
-      "paragraph1": "We weten dat medisch-technische samenwerkingen kunnen vastlopen door juridische onzekerheid, een vaag toepassingsgebied en de verkeerde introductie. Ons protocol is ontworpen om het eerste gesprek eenvoudig te maken — en de afspraak legitiem.",
-      "paragraph2": "Zie het platform als het gemeenschappelijke uitgangspunt: een gedeelde taal, een gedeelde NDA, een gedeeld logboek — zodat elke afspraak vastgelegd begint.",
+      "paragraph1": "Samenwerkingen tussen clinici en ingenieurs lopen vaak vast op een onduidelijke scope, zorgen over vertrouwelijkheid of de verkeerde introductie. HealthAI maakt het eerste contact eenvoudig en vooraf afgesproken.",
+      "paragraph2": "Beide partijen gebruiken hetzelfde berichtformaat en aanvaarden dezelfde wederzijdse geheimhoudingsverklaring voordat contactgegevens worden gedeeld. Gesprekken vinden buiten het platform plaats.",
       "directoryMatching": "Directory & Matching",
-      "institutionalVerification": "Geverifieerde accounts",
+      "institutionalVerification": "Accounts met geverifieerd e-mailadres",
       "ndaMeetingFlow": "NDA & Vergaderproces",
       "directoryMatchingDesc": "Clinici en ingenieurs plaatsen korte, gestructureerde berichten: het zorgdomein, de expertise die ze zoeken, de projectfase en de verwachte inzet. De directory rangschikt berichten op hoe goed ze bij je profiel passen, zodat partners bewust worden gevonden en niet door toeval of persoonlijke netwerken.",
       "institutionalVerificationDesc": "Elk account begint met een bevestigd e-mailadres en vermeldt zijn rol en instelling, zodat je weet met wie je praat vóór de eerste vergadering.",
       "ndaMeetingFlowDesc": "Interesse begint met een kort bericht. De eigenaar van het bericht stelt tijden voor, de andere partij kiest er een en jullie spreken af via je eigen Zoom of Teams. Ideeën blijven op hoofdlijnen tot beide partijen verder willen, en het bericht sluit als \"Partner gevonden\" zodra er een samenwerking ontstaat.",
       "questionsPrompt": "Heb je vragen over het platform?",
-      "readPolicy": "Lees beleid →"
+      "contactUs": "Neem contact op →"
     },
     "upcoming": {
       "titleLine1": "Toekomstige",
@@ -131,12 +130,12 @@
       "multiSiteDesc": "Coördineer werving en protocolbeoordelingen tussen meerdere instellingen binnen de directory."
     },
     "tour": {
-      "eyebrow": "03 · Hoe het werkt",
+      "eyebrow": "Hoe het werkt",
       "headingLine1": "Een werkende",
       "headingLine2": "gebruikersgids.",
       "subtitle": "Elke stap komt overeen met een echt scherm in HealthAI, van profielinstelling en AI-gerangschikt bladeren tot vergaderbeslissingen en meldingen.",
       "stepCounter": "Stap {{num}} / 0{{total}}",
-      "visual": {"clinicianProfile":"Profiel van zorgprofessional","institutionVerified":"Instelling geverifieerd","matchBasis":"Basis voor matching","matchBasisDesc":"Expertise, locatie, rol en samenwerkingsdoelen.","draftPost":"Concept · nieuw bericht","bestMatch":"Beste AI-match","page":"Pagina 1 van 3","matchScore":"{{score}}% match","inSync":"Filters, sortering en paginering blijven op elkaar afgestemd.","ndaStep":"Stap 01 · NDA","ndaInline":"NDA van één pagina, direct geaccepteerd.","pendingReview":"Wacht op beoordeling","accept":"Accepteren","complete":"Afronden","followThread":"Volg het proces.","requestAccepted":"Afspraakverzoek geaccepteerd","newMatch":"Nieuwe AI-match beschikbaar","exportReady":"Profielexport staat klaar"},
+      "visual": {"clinicianProfile":"Profiel van zorgprofessional","institutionVerified":"E-mail geverifieerd","matchBasis":"Basis voor matching","matchBasisDesc":"Expertise, locatie, rol en samenwerkingsdoelen.","draftPost":"Concept · nieuw bericht","bestMatch":"Beste AI-match","page":"Pagina 1 van 3","matchScore":"{{score}}% match","inSync":"Filters, sortering en paginering blijven op elkaar afgestemd.","ndaStep":"Stap 01 · NDA","ndaInline":"NDA van één pagina, direct geaccepteerd.","pendingReview":"Wacht op beoordeling","accept":"Accepteren","complete":"Afronden","followThread":"Volg het proces.","requestAccepted":"Afspraakverzoek geaccepteerd","newMatch":"Nieuwe AI-match beschikbaar","exportReady":"Profielexport staat klaar"},
       "jumpToStep": "Ga naar stap {{num}}: {{name}}",
       "previousStep": "Vorige stap",
       "nextStep": "Volgende stap",
@@ -150,7 +149,7 @@
           "desc": "Vul je rol, instelling, stad, land, expertise en samenwerkingsinteresses in. Deze velden bepalen de profielmatchscore die gebruikers zien bij Projecten zoeken.",
           "screen": "Profiel",
           "routeLabel": "Profiel openen",
-          "checkpoints": ["Verifieer je e-mailadres", "Voeg stad en land toe", "Kies expertise en interesses"]
+          "checkpoints": ["Kies je rol: Ingenieur of Zorgprofessional", "Verifieer je e-mailadres", "Voeg stad en land toe", "Kies expertise en interesses"]
         },
         "browse": {
           "name": "Verkennen",
@@ -220,7 +219,7 @@
       "title": "Account aanmaken",
       "subtitle": "Word lid van het HealthAI co-creatieplatform",
       "name": "Volledige naam",
-      "email": "E-mailadres (een institutioneel adres wordt aanbevolen)",
+      "email": "Institutioneel e-mailadres",
       "password": "Wachtwoord",
       "confirm": "Bevestig wachtwoord",
       "role": "Ik ben een",
@@ -579,7 +578,9 @@
       "messages": "Chatberichten",
       "messagesDesc": "Nieuwe berichten in actieve vergadergesprekken",
       "weeklyDigest": "Wekelijkse e-mailsamenvatting",
-      "weeklyDigestDesc": "Ontvang een wekelijks overzicht van nieuwe berichten die aansluiten bij jouw expertise, aankomende vergaderingen en ongelezen berichten"
+      "weeklyDigestDesc": "Ontvang een wekelijks overzicht van nieuwe berichten die aansluiten bij jouw expertise, aankomende vergaderingen en ongelezen berichten",
+      "checkIns": "Check-ins samenwerking",
+      "checkInsDesc": "Een herinnering vier weken na Partner Found om te delen hoe de samenwerking gaat"
     },
     "password": {
       "title": "Wachtwoord wijzigen",
@@ -603,7 +604,7 @@
       "deleteDesc": "Verwijder je account en alle bijbehorende gegevens permanent.",
       "deleteBtn": "Account verwijderen",
       "gdpr17": "AVG art. 17 - Recht op vergetelheid",
-      "retentionNote": "Alle gegevens worden versleuteld opgeslagen. Auditlogs met betrekking tot je account worden 24 maanden bewaard conform ons privacybeleid, ook nadat het account is verwijderd."
+      "retentionNote": "Alle gegevens worden versleuteld opgeslagen. Auditlogs met betrekking tot je account worden 12 maanden bewaard conform ons privacybeleid, ook nadat het account is verwijderd."
     },
     "help": {
       "title": "Hulp nodig?",
@@ -630,7 +631,7 @@
     "deleteModal": {
       "badge": "Gevarenzone",
       "title": "Je account verwijderen?",
-      "body": "Dit kan niet ongedaan worden gemaakt. Je profiel, berichten en meldingen worden permanent verwijderd. Auditlogs worden 24 maanden bewaard conform ons privacybeleid.",
+      "body": "Dit kan niet ongedaan worden gemaakt. Je profiel, berichten en meldingen worden permanent verwijderd. Auditlogs worden 12 maanden bewaard conform ons privacybeleid.",
       "passwordPlaceholder": "Bevestig met je huidige wachtwoord",
       "deleting": "Bezig met verwijderen…",
       "failed": "Het account kon niet worden verwijderd."
@@ -715,6 +716,13 @@
     "europe": "Gebouwd in Europa",
     "noPatient": "Geen patiëntgegevens",
     "wakingServer": "Server wordt gestart — de eerste aanvraag na een rustige periode kan tot een minuut duren.",
+    "closeAccount": {
+      "link": "Mijn account sluiten",
+      "heading": "Sluit je account",
+      "sub": "Vul je e-mailadres en wachtwoord in om je account definitief te verwijderen.",
+      "back": "Terug naar inloggen",
+      "done": "Je account is verwijderd."
+    },
     "login": {
       "heading": "Welkom terug",
       "sub": "Log in met het e-mailadres waarmee je je hebt geregistreerd.",
@@ -1047,6 +1055,10 @@
     "comment_reply": {
       "title": "Nieuwe reactie op jouw reactie",
       "body": "{{actorName}} heeft gereageerd op jouw reactie op \"{{postTitle}}\"."
+    },
+    "feedback_reminder": {
+      "title": "Hoe gaat je samenwerking?",
+      "body": "Er staat een kort feedbackformulier over “{{postTitle}}” voor je klaar."
     }
   },
   "messagesPage": {
@@ -1139,14 +1151,16 @@
       "verification": "Verificatiewachtrij",
       "posts": "Berichten & vermeldingen",
       "logs": "Activiteitenlogs",
-      "meetings": "Vergaderingen"
+      "meetings": "Vergaderingen",
+      "feedback": "Feedback"
     },
     "tabsShort": {
       "overview": "Overzicht",
       "users": "Gebruikers",
       "verification": "Verifiëren",
       "posts": "Berichten",
-      "logs": "Logs"
+      "logs": "Logs",
+      "feedback": "Feedback"
     },
     "sidebar": {
       "security": "Beveiliging",
@@ -1253,7 +1267,7 @@
     },
     "logs": {
       "title": "Activiteitenlogs",
-      "subtitle": "Onvervalsbaar · Bewaartermijn 24 maanden",
+      "subtitle": "Onvervalsbaar · Bewaartermijn 12 maanden",
       "allActions": "Alle acties",
       "allResults": "Alle resultaten",
       "success": "Succes",
@@ -1270,7 +1284,38 @@
         "result": "Resultaat",
         "ip": "IP"
       },
-      "footerNotice": "Logs zijn onvervalsbaar · Verwijderen niet toegestaan · Bewaartermijn 24 maanden"
+      "footerNotice": "Logs zijn onvervalsbaar · Verwijderen niet toegestaan · Bewaartermijn 12 maanden"
+    },
+    "feedback": {
+      "title": "Feedback op samenwerkingen",
+      "subtitle": "Check-ins van mensen van wie het bericht als Partner Found is gemarkeerd. Keur de opmerkingen goed die op de pagina Verhalen komen.",
+      "count_one": "{{count}} antwoord",
+      "count_other": "{{count}} antwoorden",
+      "empty": "Nog geen feedback.",
+      "deletedPost": "Verwijderd bericht",
+      "deletedUser": "Verwijderde gebruiker",
+      "unknownPartner": "partner niet genoemd",
+      "byLine": "{{name}} ({{role}}) over {{counterpart}}",
+      "respondent": {
+        "owner": "auteur van het bericht",
+        "partner": "partner"
+      },
+      "rating": "Beoordeling",
+      "story": {
+        "pending": "Niet gepubliceerd",
+        "approved": "Op Verhalen",
+        "rejected": "Afgewezen"
+      },
+      "noComment": "Geen opmerking om te publiceren.",
+      "noConsent": "Ging niet akkoord met een verhaal.",
+      "waitingCounterpart": "De andere persoon is nog niet akkoord.",
+      "bothAgreed": "Beide personen gingen akkoord met een verhaal.",
+      "approve": "Publiceren",
+      "reject": "Afwijzen",
+      "unpublish": "Offline halen",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "decideFailed": "Het verhaal kon niet worden bijgewerkt."
     }
   },
   "common": {
@@ -1333,7 +1378,7 @@
       "nameMin": "Volledige naam moet minstens 2 tekens bevatten",
       "firstNameMin": "Voornaam moet minstens 2 tekens bevatten",
       "lastNameMin": "Achternaam moet minstens 2 tekens bevatten",
-      "institutionalOnly": "Alleen institutionele .edu- of .gov-e-mailadressen worden geaccepteerd. Persoonlijke e-mailproviders zijn niet toegestaan.",
+      "institutionalOnly": "Persoonlijke e-mailadressen (Gmail, Outlook, Yahoo en dergelijke) worden niet geaccepteerd. Gebruik het adres van je universiteit of instelling.",
       "passwordMin8": "Wachtwoord moet minstens 8 tekens bevatten",
       "confirmRequired": "Bevestig je wachtwoord",
       "roleRequired": "Selecteer een rol",
@@ -1409,7 +1454,13 @@
     "confirmTitle": "Dit bericht markeren als Partner gevonden?",
     "confirmBody": "“{{title}}” accepteert geen vergaderverzoeken meer, en verzoeken die nog wachten op een antwoord worden gesloten. Vergaderingen met een reeds bevestigd tijdstip blijven in de agenda staan.",
     "confirmUndo": "Van gedachten veranderd? Je kunt het bericht later opnieuw openen vanaf de berichtpagina.",
-    "confirm": "Ja, markeren als partner gevonden"
+    "confirm": "Ja, markeren als partner gevonden",
+    "choose": "Met wie werk je samen?",
+    "chooseHint": "Mensen die je via dit bericht hebt gesproken. Ook zij worden om feedback gevraagd.",
+    "other": "Iemand anders",
+    "otherHint": "Niet op het platform, of jullie hebben elkaar niet via dit bericht gesproken.",
+    "otherName": "Naam (optioneel)",
+    "noCandidates": "Nog niemand heeft een bevestigd gesprek over dit bericht. Kies “Iemand anders”."
   },
   "postDetail": {
     "publishing": "Bezig met publiceren…",
@@ -1515,10 +1566,30 @@
     "forClinicians": "Voor clinici",
     "forEngineers": "Voor ingenieurs",
     "contactTeam": "Contact met team",
-    "copyright": "Copyright",
-    "institutionalOnly": "Elk account verifieert zijn e-mailadres. Een institutioneel adres wordt aanbevolen.",
+    "copyright": "© 2026 Çankaya University",
+    "institutionalOnly": "Elk account wordt geverifieerd met een institutioneel e-mailadres.",
     "noUploads": "Geen bestandsuploads. Geen patiëntgegevens. Geen uitzonderingen.",
-    "builtByTeam": "Gebouwd in Europa · door Team HealthAI"
+    "builtByTeam": "Gebouwd in Europa · door Team HealthAI",
+    "kvkkNotice": "KVKK Aydınlatma Metni"
+  },
+  "termsConsent": {
+    "kicker": "Voordat je verdergaat",
+    "title": "Bekijk onze Gebruiksvoorwaarden en ons Privacybeleid",
+    "body": "We hebben de Gebruiksvoorwaarden en het Privacybeleid van HealthAI gepubliceerd, versie 1.0, van kracht sinds 7 december 2026. Je moet de voorwaarden accepteren om het platform te blijven gebruiken.",
+    "inShort": "In het kort",
+    "points": {
+      "firstContact": "HealthAI ondersteunt alleen het eerste contact. Het werk na de eerste ontmoeting vindt buiten het platform plaats.",
+      "noPatientData": "Zet geen patiëntgegevens of vertrouwelijke technische details in je berichten.",
+      "university": "Çankaya University beheert het platform en slaat je gegevens op in Türkiye, onder de AVG en de KVKK.",
+      "yourData": "Je kunt je gegevens op elk moment inzien, corrigeren, exporteren of verwijderen."
+    },
+    "readTerms": "Lees de Gebruiksvoorwaarden",
+    "readPrivacy": "Lees het Privacybeleid",
+    "acceptTerms": "Ik accepteer de Gebruiksvoorwaarden van HealthAI.",
+    "confirmPrivacy": "Ik heb het Privacybeleid van HealthAI gelezen.",
+    "decline": "Weigeren en uitloggen",
+    "accept": "Accepteren en verdergaan",
+    "note": "We leggen je akkoord vast met de datum en de versie van het document. Als je weigert, kun je je account nog steeds sluiten via de inlogpagina."
   },
   "cookieBanner": {
     "label": "Cookietoestemming",
@@ -1533,6 +1604,7 @@
     "options": "Taalopties"
   },
   "apiErrors": {
+    "termsOutdated": "Deze voorwaarden zijn verouderd. Laad de pagina opnieuw.",
     "network": "We kunnen de server niet bereiken. Controleer je verbinding en probeer het opnieuw.",
     "timeout": "De server reageerde te traag. Probeer het opnieuw.",
     "tooManyRequests": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
@@ -1553,7 +1625,7 @@
     "incorrectPassword": "Onjuist wachtwoord.",
     "sessionExpired": "Je sessie is verlopen. Log opnieuw in.",
     "emailDomainInvalid": "We kunnen dit e-maildomein niet vinden. Controleer het adres op typefouten.",
-    "institutionalOnly": "Alleen institutionele .edu- of .gov-adressen kunnen zich registreren.",
+    "institutionalOnly": "Persoonlijke e-mailadressen (Gmail, Outlook, Yahoo en dergelijke) worden niet geaccepteerd. Gebruik het adres van je universiteit of instelling.",
     "nameMin": "De naam moet minstens 2 tekens lang zijn.",
     "forbidden": "Je hebt geen toestemming om dit te doen.",
     "userNotFound": "Deze gebruiker is niet gevonden.",
@@ -1681,72 +1753,109 @@
     "badge": "Privacybeleid",
     "titleLine1": "Privacy-",
     "titleLine2": "beleid",
-    "gdprBadge": "Informatie over je AVG-rechten",
-    "lastUpdated": "Laatst bijgewerkt · 7 nov 2026",
     "bindingNote": "Deze vertaling is bedoeld voor het gemak. De Engelse tekst van dit beleid is bindend.",
-    "who": {
-      "title": "Wie we zijn",
-      "body": "Het HEALTH AI co-creatieplatform verbindt ingenieurs en zorgprofessionals in heel Europa voor gestructureerde samenwerking in onderzoek.",
-      "contact": "Contact:"
-    },
-    "collect": {
-      "title": "Gegevens die we verzamelen",
-      "accountLabel": "Accountgegevens:",
-      "account": "Volledige naam, e-mailadres (een institutioneel adres wordt aanbevolen), rol, instelling, stad, land, bio, expertisetags.",
-      "activityLabel": "Activiteitsgegevens:",
-      "activity": "Geplaatste / bewerkte berichten, verstuurde / ontvangen vergaderverzoeken, inlogmomenten.",
-      "securityLabel": "Beveiligingslogs:",
-      "security": "IP-adres (inlogmomenten), mislukte inlogpogingen, bereikte verzoeklimieten. Worden 24 maanden bewaard.",
-      "sessionLabel": "Sessiegegevens:",
-      "session": "Een sessietoken wordt bewaard in de sessieopslag van de browser, of in de blijvende browseropslag als “Onthoud mij” is aangevinkt. De applicatie logt gebruikers uit na 30 minuten inactiviteit.",
-      "notCollected": "We verzamelen <b>geen</b> patiëntgegevens, medische dossiers of bedrijfseigen intellectueel eigendom. Bestanden uploaden is op dit platform niet toegestaan."
-    },
-    "legal": {
-      "title": "Rechtsgrond (AVG art. 6)",
-      "contractLabel": "Uitvoering van een overeenkomst —",
-      "contract": "account- en samenwerkingsgegevens die worden verwerkt om de dienst te leveren.",
-      "interestLabel": "Gerechtvaardigd belang —",
-      "interest": "beveiligingslogs en verzoeklimieten om de integriteit van het platform te beschermen.",
-      "consentLabel": "Toestemming —",
-      "consent": "niet-essentiële cookies (geaccepteerd via de banner)."
-    },
-    "retention": {
-      "title": "Bewaartermijnen",
-      "accountPosts": "Account & berichten",
-      "whileActive": "Zolang actief",
-      "securityLogs": "Beveiligingslogs",
-      "months24": "24 maanden",
-      "session": "Sessie",
-      "inMemory": "In het geheugen",
-      "tamper": "Beveiligingslogs zijn fraudebestendig: handmatig verwijderen is niet toegestaan."
-    },
-    "rights": {
-      "title": "Je rechten (AVG art. 15–22)",
-      "accessLabel": "Inzage (art. 15):",
-      "access": "Bekijk je profiel en berichten op het platform.",
-      "portabilityLabel": "Overdraagbaarheid (art. 20):",
-      "portability": "Exporteer je gegevens als JSON via Profiel → Mijn gegevens exporteren.",
-      "erasureLabel": "Verwijdering (art. 17):",
-      "erasure": "Verwijder je account via Profiel → Account verwijderen. Beveiligingslogs kunnen volgens het bewaarbeleid niet worden verwijderd.",
-      "rectificationLabel": "Rectificatie (art. 16):",
-      "rectification": "Bewerk je profiel wanneer je wilt.",
-      "objectionLabel": "Bezwaar (art. 21):",
-      "objection": "Neem contact op via <mono>{{email}}</mono> om bezwaar te maken tegen de verwerking."
-    },
-    "cookies": {
-      "title": "Cookies",
-      "essential": "We gebruiken alleen <b>essentiële cookies</b> die nodig zijn voor de beveiliging van je sessie. Er worden geen analytische, advertentie- of trackingcookies van derden gebruikt.",
-      "choose": "Je kunt in de cookiebanner kiezen voor <pill>Alleen essentieel</pill> om cookies uitdrukkelijk te beperken."
-    },
-    "transfers": {
-      "title": "Gegevensoverdracht",
-      "processing": "Om de dienst te leveren worden account-, profiel-, bericht-, vergader-, chat-, meldings- en beveiligingsloggegevens verwerkt op de serverinfrastructuur van het platform. Deze gegevens blijven niet beperkt tot de browsersessie van de gebruiker.",
-      "hosting": "De hostinglocatie en dienstverleners kunnen per installatie verschillen. Voor vragen over de huidige hosting of gegevensverwerking kun je contact opnemen via <mono>{{email}}</mono>."
-    },
-    "contact": {
-      "kicker": "Contact & klachten",
-      "title": "Neem altijd contact op.",
-      "body": "E-mail: <mail>{{email}}</mail>. Je hebt het recht een klacht in te dienen bij je nationale toezichthouder voor gegevensbescherming."
+    "gdprBadge": "Informatieplicht AVG · KVKK",
+    "lastUpdated": "Laatst bijgewerkt · 8 dec 2026",
+    "intro": "Dit beleid is onze informatieverstrekking op grond van de artikelen 13 en 14 van de AVG en artikel 10 van de KVKK.",
+    "sections": {
+      "controller": {
+        "title": "Wie is verantwoordelijk",
+        "paragraphs": [
+          "De verwerkingsverantwoordelijke (veri sorumlusu) is Çankaya University, Eskişehir Yolu 29. Km, Yukarıyurtçu Mahallesi, Mimar Sinan Caddesi No:4, 06815 Etimesgut/Ankara, Türkiye."
+        ]
+      },
+      "collect": {
+        "title": "Welke gegevens we verzamelen",
+        "items": [
+          "institutioneel e-mailadres, naam, rol en instelling",
+          "expertisegebied, stad en land",
+          "je berichten, gespreksverzoeken en voorgestelde gesprekstijden",
+          "je antwoorden op korte check-ins na een match",
+          "technische logs: tijdstip, handeling en IP-adres, bewaard voor beveiliging"
+        ]
+      },
+      "notCollected": {
+        "title": "Wat we niet verzamelen",
+        "paragraphs": [
+          "Patiëntgegevens, gezondheidsgegevens, bestanden, inhoud van gesprekken en betaalgegevens."
+        ]
+      },
+      "purposes": {
+        "title": "Waarvoor we ze gebruiken en op welke rechtsgrond",
+        "table": {
+          "purpose": "Doel",
+          "gdpr": "Grondslag AVG",
+          "kvkk": "Grondslag KVKK"
+        },
+        "rows": {
+          "account": {
+            "purpose": "Je account beheren en je berichten aan andere gebruikers tonen",
+            "gdpr": "Art. 6(1)(b), overeenkomst",
+            "kvkk": "Art. 5(2)(c), overeenkomst"
+          },
+          "security": {
+            "purpose": "Beveiliging, misbruik voorkomen, auditlogs",
+            "gdpr": "Art. 6(1)(f), gerechtvaardigd belang",
+            "kvkk": "Art. 5(2)(f), gerechtvaardigd belang"
+          },
+          "legal": {
+            "purpose": "Voldoen aan wettelijke verplichtingen",
+            "gdpr": "Art. 6(1)(c), wettelijke verplichting",
+            "kvkk": "Art. 5(2)(ç), wettelijke verplichting"
+          },
+          "statistics": {
+            "purpose": "Anonieme platformstatistieken uit check-ins",
+            "gdpr": "Art. 6(1)(f), gerechtvaardigd belang",
+            "kvkk": "Art. 5(2)(f), gerechtvaardigd belang"
+          }
+        },
+        "after": [
+          "We verzamelen deze gegevens elektronisch, via de formulieren die je invult en de handelingen die je op het platform verricht. We gebruiken ze niet voor reclame en verkopen ze niet."
+        ]
+      },
+      "sharing": {
+        "title": "Wie ze kan zien",
+        "paragraphs": [
+          "Andere ingelogde gebruikers zien je naam, rol, instelling, expertise, stad, land en berichten. Je e-mailadres wordt pas gedeeld nadat beide partijen een gespreksverzoek hebben geaccepteerd. Beheerders bij de partneruniversiteiten van het HEALTH-AI-project kunnen accountgegevens inzien voor ondersteuning en beveiliging. Onze hostingprovider verwerkt gegevens in onze opdracht op basis van een schriftelijke overeenkomst. We delen gegevens alleen met autoriteiten wanneer de wet dat vereist."
+        ]
+      },
+      "storage": {
+        "title": "Waar ze worden opgeslagen",
+        "paragraphs": [
+          "Op servers die door Çankaya University in Türkiye worden beheerd. Als je in de EU of EER woont, worden je gegevens bij je registratie naar ons in Türkiye verzonden. Voor Türkiye bestaat geen adequaatheidsbesluit van de EU; we beschermen je gegevens zoals in dit beleid beschreven. Beheerders bij partneruniversiteiten buiten Türkiye kunnen accountgegevens inzien voor ondersteuning en beveiliging. Deze doorgiften volgen artikel 9 van de KVKK en maken gebruik van standaardovereenkomsten tussen de universiteiten."
+        ]
+      },
+      "retention": {
+        "title": "Hoe lang we ze bewaren",
+        "paragraphs": [
+          "Accountgegevens: zolang je account open is; ze worden binnen 30 dagen verwijderd nadat je je account sluit of na 12 maanden zonder inloggen. Logs: 12 maanden. Anonieme statistieken kunnen langer worden bewaard, omdat ze niemand identificeren."
+        ]
+      },
+      "rights": {
+        "title": "Je rechten",
+        "paragraphs": [
+          "Je kunt vragen om je gegevens in te zien, te corrigeren, te verwijderen of te exporteren, om het gebruik ervan te beperken, of bezwaar maken tegen het gebruik. Op grond van artikel 11 van de KVKK kun je ook vragen welke derden je gegevens hebben ontvangen en schadevergoeding eisen bij onrechtmatige verwerking. Schrijf naar <mail>{{email}}</mail>. We antwoorden binnen 30 dagen.",
+          "Je kunt ook een klacht indienen bij de toezichthouder voor gegevensbescherming: in de EU of EER bij de toezichthouder van je eigen land; in Türkiye bij de Raad voor de Bescherming van Persoonsgegevens (Kişisel Verileri Koruma Kurulu), nadat je je eerst tot ons hebt gewend."
+        ]
+      },
+      "security": {
+        "title": "Beveiliging",
+        "paragraphs": [
+          "Versleutelde verbindingen, gehashte wachtwoorden, automatisch uitloggen, beheerderstoegang op basis van rol en toegangslogs."
+        ]
+      },
+      "cookies": {
+        "title": "Cookies",
+        "paragraphs": [
+          "Alleen cookies die nodig zijn om je ingelogd te houden. Geen advertentie- of trackingcookies."
+        ]
+      },
+      "changes": {
+        "title": "Wijzigingen",
+        "paragraphs": [
+          "We informeren geregistreerde gebruikers over belangrijke wijzigingen ten minste 15 dagen voordat ze ingaan."
+        ]
+      }
     }
   },
   "pdf": {
@@ -1755,5 +1864,126 @@
     "generatedBy": "Gemaakt met het HEALTH AI co-creatieplatform",
     "aiFooter": "Door AI gemaakte samenvatting — HEALTH AI co-creatieplatform",
     "summaryTitle": "Samenvatting van de vergadering: {{title}}"
+  },
+  "feedback": {
+    "give": "Feedback geven",
+    "edit": "Feedback bewerken",
+    "eyebrow": "Check-in samenwerking",
+    "matchedWith": "Je bent gekoppeld aan {{name}}.",
+    "private": "Alleen jij en het platformteam zien je antwoorden.",
+    "q1": "1. Heeft jullie eerste gesprek plaatsgevonden?",
+    "q2": "2. Is er een samenwerking ontstaan?",
+    "q3": "3. Hoe nuttig was de match?",
+    "optional": "(optioneel)",
+    "meeting": {
+      "yes": "Ja",
+      "no": "Nee",
+      "scheduled": "Gepland"
+    },
+    "collaboration": {
+      "yes": "Ja",
+      "no": "Nee",
+      "discussing": "Nog in overleg"
+    },
+    "stars_one": "{{count}} ster van 5",
+    "stars_other": "{{count}} sterren van 5",
+    "comment": "Opmerking",
+    "commentHint": "(optioneel, {{max}} tekens)",
+    "commentPlaceholder": "Wat werkte, wat niet?",
+    "consent": "Toon mijn opmerking als anoniem samenwerkingsverhaal. Het wordt alleen gepubliceerd als de andere deelnemer ook akkoord gaat.",
+    "consentUnavailable": "Verhalen vragen akkoord van beide personen, dus een samenwerking met iemand buiten het platform blijft privé.",
+    "turnOff": "Je kunt check-in-herinneringen uitzetten in je profielinstellingen.",
+    "skip": "Overslaan",
+    "submit": "Versturen",
+    "saving": "Opslaan…",
+    "required": "Beantwoord de eerste twee vragen om te versturen.",
+    "saveFailed": "Je feedback kon niet worden opgeslagen. Probeer het opnieuw.",
+    "thanksTitle": "Bedankt voor je feedback.",
+    "thanksBody": "Je antwoorden zijn opgeslagen. Je kunt ze altijd wijzigen via het bericht."
+  },
+  "stories": {
+    "title": "Samenwerkingsverhalen",
+    "intro": "Wat leden vertellen over de samenwerkingen die ze hier begonnen.",
+    "consentNote": "Anoniem · alleen gepubliceerd met toestemming van beide partijen",
+    "loadFailed": "De verhalen konden niet worden geladen. Probeer het later opnieuw.",
+    "emptyTitle": "Nog geen verhalen",
+    "emptyBody": "Verhalen verschijnen hier zodra beide mensen in een samenwerking akkoord gaan met delen."
+  },
+  "termsPage": {
+    "badge": "Gebruiksvoorwaarden",
+    "titleLine1": "Gebruiks-",
+    "titleLine2": "voorwaarden",
+    "bindingNote": "Deze vertaling is bedoeld voor het gemak. De Engelse tekst van deze voorwaarden is bindend.",
+    "sections": {
+      "platform": {
+        "title": "Het platform",
+        "paragraphs": [
+          "HealthAI is een platform waar zorgprofessionals en ingenieurs partners vinden voor projecten op het gebied van gezondheidstechnologie. Het wordt ontwikkeld en beheerd door Çankaya University, Ankara, Türkiye (‘wij’), als onderdeel van het Erasmus+-project HEALTH-AI. HealthAI ondersteunt alleen het eerste contact. Al het werk na het eerste gesprek vindt buiten het platform plaats."
+        ]
+      },
+      "joining": {
+        "title": "Wie kan meedoen",
+        "paragraphs": [
+          "Je moet ten minste 18 jaar zijn en je registreren met een institutioneel e-mailadres van een universiteit of vergelijkbare instelling. Je kiest één rol: Ingenieur of Zorgprofessional. Je moet juiste informatie over jezelf geven."
+        ]
+      },
+      "account": {
+        "title": "Je account",
+        "paragraphs": [
+          "Houd je wachtwoord geheim. Je bent verantwoordelijk voor activiteiten via je account. Je kunt je account op elk moment sluiten via je instellingen."
+        ]
+      },
+      "posting": {
+        "title": "Wat je plaatst",
+        "paragraphs": [
+          "Je bent verantwoordelijk voor wat je plaatst en voor de bescherming van je eigen ideeën en intellectueel eigendom. Plaats geen:"
+        ],
+        "items": [
+          "patiëntgegevens of gezondheidsgegevens over een persoon",
+          "vertrouwelijke technische details, bedrijfsgeheimen of onbeschermde uitvindingen",
+          "onjuiste, beledigende of onrechtmatige inhoud, of reclame"
+        ],
+        "after": [
+          "Het platform accepteert geen bestandsuploads. We kunnen berichten verwijderen die deze regels overtreden."
+        ]
+      },
+      "meetings": {
+        "title": "Gesprekken",
+        "paragraphs": [
+          "Voordat contactgegevens worden gedeeld, aanvaarden beide gebruikers een wederzijdse geheimhoudingsverklaring (Deel C). Gesprekken vinden buiten het platform plaats. Wij zijn daarbij geen partij en houden geen verslag bij van de inhoud."
+        ]
+      },
+      "notDo": {
+        "title": "Wat we niet doen",
+        "paragraphs": [
+          "We geven geen medisch, juridisch, financieel of beleggingsadvies. Een bericht op HealthAI betekent niet dat we de persoon, het project of het product goedkeuren, controleren of aanbevelen. We controleren geen wettelijke goedkeuringen zoals CE-markering. We beheren geen contracten of betalingen tussen gebruikers."
+        ]
+      },
+      "responsibility": {
+        "title": "Aansprakelijkheid",
+        "paragraphs": [
+          "Gebruikers beslissen en handelen op eigen verantwoordelijkheid. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor inhoud die gebruikers plaatsen, voor de resultaten van een samenwerking of voor verliezen tussen gebruikers. Niets hierin beperkt aansprakelijkheid die wettelijk niet kan worden beperkt."
+        ]
+      },
+      "suspension": {
+        "title": "Opschorting",
+        "paragraphs": [
+          "We kunnen een account opschorten dat deze voorwaarden overtreedt. Je kunt bezwaar maken door te schrijven naar <mail>{{email}}</mail>."
+        ]
+      },
+      "changes": {
+        "title": "Wijzigingen",
+        "paragraphs": [
+          "We informeren geregistreerde gebruikers over belangrijke wijzigingen ten minste 15 dagen voordat ze ingaan."
+        ]
+      },
+      "law": {
+        "title": "Toepasselijk recht",
+        "paragraphs": [
+          "Op deze voorwaarden is het recht van Türkiye van toepassing. Dit doet niets af aan de consumentenrechten die je in je eigen land hebt."
+        ]
+      }
+    },
+    "lastUpdated": "Laatst bijgewerkt · 8 dec 2026"
   }
 }

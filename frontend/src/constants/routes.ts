@@ -18,7 +18,9 @@ export const ROUTES = {
   MESSAGES:         '/messages',
   CONVERSATION:     '/messages/:id',
   ABOUT:            '/about',
+  STORIES:          '/stories',
   PRIVACY:          '/privacy',
+  TERMS:            '/terms',
   NOT_FOUND:        '/404',
   UNAUTHORIZED:     '/unauthorized',
 } as const

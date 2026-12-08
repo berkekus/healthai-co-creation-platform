@@ -16,14 +16,14 @@ const MEETING_TYPES: NotificationType[] = [
   'meeting_request', 'meeting_accepted', 'meeting_declined', 'meeting_cancelled', 'meeting_completed',
 ]
 const POST_TYPES: NotificationType[] = [
-  'post_closed', 'post_status_changed', 'partner_found', 'interest_received', 'new_comment',
+  'post_closed', 'post_status_changed', 'partner_found', 'interest_received', 'new_comment', 'feedback_reminder',
 ]
 const SYSTEM_TYPES: NotificationType[] = ['account_activity', 'new_message']
 
 function getIconStyle(type: NotificationType): { Icon: typeof Bell; bg: string; color: string } {
   if (type === 'meeting_declined' || type === 'meeting_cancelled') return { Icon: Calendar, bg: '#F7EDEE', color: '#B64B55' }
   if (type === 'meeting_request' || type === 'meeting_accepted' || type === 'meeting_completed') return { Icon: Calendar, bg: '#E8F4F7', color: '#6FB8C4' }
-  if (type === 'partner_found') return { Icon: Users, bg: '#E8F4F7', color: '#6FB8C4' }
+  if (type === 'partner_found' || type === 'feedback_reminder') return { Icon: Users, bg: '#E8F4F7', color: '#6FB8C4' }
   if (type === 'interest_received') return { Icon: Star, bg: '#E3DCD2', color: '#36213E' }
   if (type === 'post_closed' || type === 'post_status_changed') return { Icon: FileText, bg: '#E8F4F7', color: '#6FB8C4' }
   if (type === 'account_activity') return { Icon: Shield, bg: '#EEF0F3', color: '#36213E' }

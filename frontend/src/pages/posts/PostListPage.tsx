@@ -46,6 +46,7 @@ import type { PostSort } from '../../lib/postsApi'
 import { CITIES, COUNTRIES } from '../../data/locations'
 import { computeMatchReasons, getCombinedMatchScore } from '../../utils/matchPosts'
 import PostStatusBadge from '../../components/posts/PostStatusBadge'
+import GiveFeedbackButton from '../../components/posts/GiveFeedbackButton'
 import type { Post, PostAuthorRole, PostStatus, ProjectStage } from '../../types/post.types'
 
 /** "Myself" is how you find your own posts: the directory and "my posts" are one list with one filter. */
@@ -523,7 +524,7 @@ function FilterSidebar({
         </div>
       </div>
 
-      <div className="space-y-8">
+      <div className="divide-y divide-[var(--border)] [&>*]:py-7 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
         <SegmentedControl active={postedBy} onChange={onPostedBy} />
         {/* Site-styled, searchable controls: the browser's own dropdowns looked different on every
             machine and could not be searched (survey N28). */}
@@ -826,20 +827,12 @@ function PostListSkeleton() {
             <SkeletonLine height={26} width="75%" />
             <SkeletonLine width="100%" />
             <SkeletonLine width="66%" />
-            <div className="flex gap-3 pt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3">
               <SkeletonPill height={16} width={96} />
               <SkeletonPill height={16} width={80} />
-            </div>
-          </div>
-          <div className="post-row-side flex flex-col items-end justify-between gap-8">
-            <div className="flex gap-3">
-              <SkeletonPill height={32} width={112} />
-              <SkeletonPill height={32} width={96} />
-            </div>
-            <div className="flex flex-wrap justify-end gap-2">
-              <SkeletonPill height={22} width={80} />
               <SkeletonPill height={22} width={64} />
               <SkeletonPill height={22} width={96} />
+              <SkeletonPill height={22} width={80} />
             </div>
           </div>
         </div>
@@ -886,8 +879,8 @@ function PostRow({
   const { t } = useTranslation()
   return (
     <article
-      className={`post-row block transition hover:bg-hai-offwhite ${compact ? 'post-row-compact' : ''} ${isLast ? '' : 'border-b border-[var(--border)]'}`}
-      style={{ minHeight: compact ? 220 : 246, padding: '32px 28px' }}
+      className={`post-row block transition hover:bg-hai-offwhite ${isLast ? '' : 'border-b border-[var(--border)]'}`}
+      style={{ minHeight: compact ? 200 : 220, padding: '32px 28px' }}
     >
       <div style={{ paddingTop: compact ? 0 : 54 }}>
         <div
@@ -913,6 +906,11 @@ function PostRow({
               {post.aiReason}
             </div>
           )}
+          {post.status === 'partner_found' && (
+            <div className="ml-auto">
+              <GiveFeedbackButton postId={post.id} />
+            </div>
+          )}
         </div>
 
         <Link to={postDetail(post.id)} className="group block">
@@ -920,7 +918,7 @@ function PostRow({
           <p className="mt-4 max-w-[900px] break-words text-base font-semibold leading-6 text-[var(--muted)]">{post.description}</p>
         </Link>
 
-        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-black text-[var(--muted)]">
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-black text-[var(--muted)]">
           <span className="text-[var(--primary)]">{post.author}</span>
           <span className="inline-flex items-center gap-1.5">
             <MapPin size={13} />
@@ -932,19 +930,14 @@ function PostRow({
               <span className="uppercase tracking-[0.12em]">{post.daysLeft}</span>
             </>
           )}
-        </div>
-      </div>
-
-      <div className="post-row-side flex flex-col items-end justify-between gap-8">
-        <div className="flex max-w-[340px] flex-wrap items-center justify-end gap-3">
-          <StatusPill label={post.stage} />
-          <StatusPill label={post.type} />
-          <StatusPill label={post.commitment} />
-        </div>
-        <div className="flex max-w-[340px] flex-wrap justify-end gap-2 self-end">
-          {post.tags.map(tag => (
-            <Tag key={`${tag.kind}-${tag.label}`} label={tag.label} highlight={tag.kind === 'match'} lang={tag.english ? 'en' : undefined} />
-          ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusPill label={post.stage} />
+            <StatusPill label={post.type} />
+            <StatusPill label={post.commitment} />
+            {post.tags.map(tag => (
+              <Tag key={`${tag.kind}-${tag.label}`} label={tag.label} highlight={tag.kind === 'match'} lang={tag.english ? 'en' : undefined} />
+            ))}
+          </div>
           {mineOnly && (
             <Button
               type="button"
@@ -953,7 +946,7 @@ function PostRow({
               variant="outline"
               size="sm"
               icon={<Trash2 size={13} />}
-              className="h-8 border-[#F0C8CC] text-[#B64B55] hover:bg-[#F7EDEE]"
+              className="ml-auto h-8 border-[#F0C8CC] text-[#B64B55] hover:bg-[#F7EDEE]"
             >
               {isDeleting ? t('messagesPage.deleting') : t('common.delete')}
             </Button>
@@ -983,7 +976,7 @@ function Tag({ label, lang, highlight }: { label: string; lang?: string; highlig
 
 function StatusPill({ label }: { label: string }) {
   return (
-    <Badge variant="outline" size="md" className="min-w-24 border-[var(--border)] text-[var(--tag-text)]">
+    <Badge variant="outline" className="border-[var(--border)] text-[var(--tag-text)]">
       {label}
     </Badge>
   )

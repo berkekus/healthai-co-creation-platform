@@ -35,5 +35,8 @@ LogSchema.index({ userId: 1 })
 LogSchema.index({ createdAt: -1 })
 LogSchema.index({ action: 1 })
 LogSchema.index({ result: 1 })
+// The Privacy Policy keeps logs for 12 months; the database removes older entries itself.
+// A separate index, because MongoDB refuses to add an expiry to the existing createdAt one.
+LogSchema.index({ createdAt: 1 }, { expireAfterSeconds: 365 * 24 * 60 * 60 })
 
 export default model<ILog>('Log', LogSchema)

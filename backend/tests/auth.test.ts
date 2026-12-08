@@ -125,10 +125,24 @@ describe('POST /api/auth/register', () => {
     },
   )
 
-  it('accepts a personal email provider while the institutional-only flag is disabled', async () => {
-    const res = await registerWith(`personal-${Date.now()}@gmail.com`)
-    expect(res.status).toBe(201)
-  })
+  // The site promises that every account uses an institutional address, but a
+  // university need not be on .edu: European ones rarely are.
+  it.each(['ulisboa.pt', 'charite.de', 'student.cankaya.edu.tr'])(
+    'accepts a university address at %s',
+    async (domain) => {
+      const res = await registerWith(`uni-${Date.now()}@${domain}`)
+      expect(res.status).toBe(201)
+    },
+  )
+
+  it.each(['gmail.com', 'Outlook.com', 'hotmail.com.tr', 'yahoo.co.uk', 'icloud.com', 'yandex.ru'])(
+    'refuses a personal address at %s',
+    async (domain) => {
+      const res = await registerWith(`personal-${Date.now()}@${domain}`)
+      expect(res.status).toBe(400)
+      expect(res.body.message).toMatch(/personal email/i)
+    },
+  )
 })
 
 describe('POST /api/auth/login', () => {

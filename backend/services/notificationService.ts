@@ -1,6 +1,26 @@
 import Notification, { NotificationType } from '../models/Notification'
+import User, { INotifPrefs } from '../models/User'
 import { makeError } from '../utils/AppError'
 
+// The profile switch that controls each kind of notice. null is always delivered:
+// a password change must reach its owner, and comments have no switch.
+const SWITCH_FOR: Record<NotificationType, keyof INotifPrefs | null> = {
+  meeting_request: 'meetingRequests',
+  meeting_accepted: 'meetingUpdates',
+  meeting_declined: 'meetingUpdates',
+  meeting_cancelled: 'meetingUpdates',
+  meeting_completed: 'meetingUpdates',
+  partner_found: 'meetingUpdates', // it closes the reader's own meeting request
+  interest_received: 'interestReceived',
+  post_closed: 'adminMessages',
+  post_status_changed: 'adminMessages',
+  new_message: 'messages',
+  feedback_reminder: 'checkIns',
+  new_comment: null,
+  account_activity: null,
+}
+
+/** Stores a notice, unless its recipient switched that kind off; then it returns null. */
 export async function pushNotification(data: {
   userId: string
   type: NotificationType
@@ -10,6 +30,12 @@ export async function pushNotification(data: {
   metadata?: Record<string, string>
   linkTo?: string
 }) {
+  // A saved-search alert was asked for by saving the search; deleting the search stops it.
+  const pref = data.contentKey === 'saved_search_match' ? null : SWITCH_FOR[data.type]
+  if (pref) {
+    const recipient = await User.findById(data.userId).select('notifPrefs').lean()
+    if (recipient?.notifPrefs?.[pref] === false) return null
+  }
   return Notification.create({ ...data, isRead: false })
 }
 

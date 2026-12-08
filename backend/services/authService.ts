@@ -6,6 +6,7 @@ import Post from '../models/Post'
 import Meeting from '../models/Meeting'
 import Notification from '../models/Notification'
 import Avatar from '../models/Avatar'
+import CollaborationFeedback from '../models/CollaborationFeedback'
 import { sendVerificationEmail, sendAccountDeletedEmail, sendPasswordResetEmail } from './emailService'
 import { pushNotification } from './notificationService'
 import { deleteAvatarFile } from '../middleware/uploadMiddleware'
@@ -14,6 +15,8 @@ import { hashPassword, verifyPassword } from '../utils/passwordHash'
 import { normalizeProfessionalFields } from '../utils/profileFields'
 import { escapeRegex } from '../constants/domains'
 import { emailDomainAcceptsMail } from '../utils/emailDomain'
+import { withSharedEmailsOnly } from '../utils/meetingEmails'
+import { TERMS_VERSION } from '../constants/terms'
 import logger from '../src/logger'
 const VERIFY_TOKEN_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
 
@@ -77,6 +80,7 @@ function sanitize(user: IUser) {
     githubUsername: user.githubUsername,
     linkedinId: user.linkedinId,
     notifPrefs: user.notifPrefs,
+    termsAccepted: user.termsAcceptedVersion === TERMS_VERSION,
     isVerified: user.isVerified,
     isSuspended: user.isSuspended,
     lastActive: user.lastActive,
@@ -204,12 +208,28 @@ export async function loginUser(email: string, password: string) {
   return { user: sanitize(user), token }
 }
 
+/**
+ * Records that the user accepted the current Terms of Use. The client names the version it showed, so a
+ * page left open across a new version cannot accept text the user never saw. Accepting again (a second
+ * tab) keeps the first date; `recorded` tells the caller whether anything changed.
+ */
+export async function acceptTerms(userId: string, version: unknown) {
+  if (version !== TERMS_VERSION) throw makeError('These terms are out of date. Please reload the page.', 409)
+  const updated = await User.findOneAndUpdate(
+    { _id: userId, termsAcceptedVersion: { $ne: TERMS_VERSION } },
+    { $set: { termsAcceptedVersion: TERMS_VERSION, termsAcceptedAt: new Date() } },
+    { new: true },
+  )
+  if (updated) return { user: sanitize(updated), recorded: true }
+  return { user: await getUserById(userId), recorded: false }
+}
+
 export async function updateNotifPrefs(
   userId: string,
   prefs: Partial<IUser['notifPrefs']>
 ) {
   const update: Record<string, unknown> = {}
-  const allowed: (keyof IUser['notifPrefs'])[] = ['meetingRequests', 'meetingUpdates', 'interestReceived', 'adminMessages', 'messages', 'weeklyDigest']
+  const allowed: (keyof IUser['notifPrefs'])[] = ['meetingRequests', 'meetingUpdates', 'interestReceived', 'adminMessages', 'messages', 'weeklyDigest', 'checkIns']
   for (const key of allowed) {
     if (typeof prefs[key] === 'boolean') update[`notifPrefs.${key}`] = prefs[key]
   }
@@ -324,7 +344,8 @@ export async function exportUserData(userId: string) {
     gdprNote: 'Exported per GDPR Article 20 — Right to Data Portability.',
     profile: safeUser,
     posts,
-    meetings,
+    // The other side's address belongs in the export only once it was shared with this user.
+    meetings: meetings.map(withSharedEmailsOnly),
     auditLogs: logs.logs,
   }
 }
@@ -369,6 +390,18 @@ async function cascadeDeleteUser(
     { ownerId: userId },
     { $set: { ownerName: 'Deleted user', ownerEmail: '' } },
     { session }
+  )
+  // Check-ins are personal data: the person's own answers go, and so do the answers
+  // others gave on the posts that are deleted with this account.
+  const ownPostIds = await Post.find({ authorId: userId }, { _id: 1 }, { session }).distinct('_id')
+  await CollaborationFeedback.deleteMany(
+    { $or: [{ respondentId: userId }, { postId: { $in: ownPostIds } }] },
+    { session },
+  )
+  await Post.updateMany(
+    { partnerId: userId },
+    { $set: { partnerName: 'Deleted user' }, $unset: { partnerId: 1 } },
+    { session },
   )
   await Post.deleteMany({ authorId: userId }, { session })
   await Notification.deleteMany({ userId }, { session })

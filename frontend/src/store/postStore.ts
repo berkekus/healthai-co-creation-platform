@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type { Post, PostCreateData, PostAuthorRole } from '../types/post.types'
+import type { PartnerChoice } from '../types/feedback.types'
 import api from '../lib/api'
 import { queryClient, postKeys } from '../lib/queryClient'
 import { normalisePost } from '../lib/postsApi'
@@ -11,7 +12,8 @@ import { normalisePost } from '../lib/postsApi'
 interface PostState {
   create: (data: PostCreateData, authorId: string, authorName: string, authorRole: PostAuthorRole) => Promise<Post>
   update: (id: string, data: Partial<Post>) => Promise<void>
-  markPartnerFound: (id: string) => Promise<void>
+  /** Closes the post and records who the author partnered with. */
+  markPartnerFound: (id: string, partner: PartnerChoice) => Promise<void>
   /** Undo "Partner Found"; an expired post needs a new expiry date. */
   reopen: (id: string, expiryDate?: string) => Promise<void>
   publish: (id: string) => Promise<void>
@@ -37,9 +39,11 @@ export const usePostStore = create<PostState>()(() => ({
     invalidatePostQueries()
   },
 
-  markPartnerFound: async (id) => {
-    await api.post<{ success: boolean; data: Post }>(`/posts/${id}/partner-found`)
+  markPartnerFound: async (id, partner) => {
+    await api.post<{ success: boolean; data: Post }>(`/posts/${id}/partner-found`, partner)
     invalidatePostQueries()
+    // The new collaboration opens a check-in for both people.
+    void queryClient.invalidateQueries({ queryKey: ['feedback'] })
   },
 
   reopen: async (id, expiryDate) => {

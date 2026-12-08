@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: No env files committed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Only the example env files may be tracked
+        run: |
+          found=$(git ls-files | grep -E '(^|/)\.env(\.|$)' | grep -vE '\.example$' || true)
+          if [ -n "$found" ]; then
+            echo "::error::These env files can hold secrets and must not be committed:"
+            echo "$found"
+            exit 1
+          fi
+
+  backend:
+    name: Backend (build and tests)
+    # Pinned: the MongoDB version the tests download has no build for newer Ubuntu releases.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-ubuntu-24.04-${{ hashFiles('backend/package-lock.json') }}
+      - run: npm ci
+      - run: npm run build # type-checks the code, tests and scripts, like the deploy does
+      - run: npm test
+      - run: npm run smoke # starts the built server and uses it over HTTP
+
+  frontend:
+    name: Frontend (tests and build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build # the same command Vercel runs

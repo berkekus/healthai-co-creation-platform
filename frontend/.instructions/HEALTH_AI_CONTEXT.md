@@ -182,7 +182,7 @@ export const LOG_ACTIONS = [
 ```
 
 **Log kaydı alanları:** `timestamp | userId | role | action | targetEntityId | result | ipAddress (opsiyonel)`  
-**Saklama süresi:** 24 ay  
+**Saklama süresi:** 12 ay  
 **Erişim:** Sadece Admin
 
 ---
