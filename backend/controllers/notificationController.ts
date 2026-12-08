@@ -9,7 +9,8 @@ export const createNotification = asyncHandler<AuthenticatedRequest>(async (req,
     return
   }
   const notification = await notificationService.pushNotification({ userId, type, title, body, linkTo })
-  res.status(201).json({ success: true, data: notification })
+  // null: the person switched this kind of notice off, so nothing was created.
+  res.status(notification ? 201 : 200).json({ success: true, data: notification })
 })
 
 export const getNotifications = asyncHandler<AuthenticatedRequest>(async (req, res) => {

@@ -81,7 +81,8 @@ export const useNotificationStore = create<NotificationState>()((set, get) => ({
 
   push: async (n) => {
     try {
-      const { data } = await api.post<{ success: boolean; data: Notification }>('/notifications', n)
+      const { data } = await api.post<{ success: boolean; data: Notification | null }>('/notifications', n)
+      if (!data.data) return // the person switched this kind of notice off
       const notification = normalise(data.data)
       set(s => ({
         notifications: [notification, ...s.notifications],
