@@ -1,0 +1,45 @@
+name: Deploy check
+
+# After backend changes reach main, waits until the live server runs that commit.
+# A red run means Render did not deploy it, even though the push succeeded.
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy-check
+  cancel-in-progress: true
+
+jobs:
+  backend-live:
+    name: Backend is live on Render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Wait until the live server runs this commit
+        env:
+          HEALTH_URL: https://healthai-co-creation-platform.onrender.com/api/health
+          ATTEMPTS: '40'
+          PAUSE: '30' # seconds
+        run: |
+          want="ok ${GITHUB_SHA::7}"
+          for attempt in $(seq 1 "$ATTEMPTS"); do
+            seen=$(curl -sS --max-time 90 "$HEALTH_URL" | node -e '
+              let text = ""
+              process.stdin.on("data", part => { text += part }).on("end", () => {
+                try { const h = JSON.parse(text); console.log(`${h.status} ${h.version ?? "(no version)"}`) }
+                catch { console.log("no answer") }
+              })')
+            if [ "$seen" = "$want" ]; then
+              echo "The live backend runs ${GITHUB_SHA::7} and its database is connected."
+              exit 0
+            fi
+            echo "Attempt $attempt of $ATTEMPTS: the server says '$seen', waiting for '$want'."
+            sleep "$PAUSE"
+          done
+          echo "::error::The live backend does not run ${GITHUB_SHA::7}. In Render, check that auto-deploy is on, read the latest deploy log, or use Manual Deploy."
+          exit 1
