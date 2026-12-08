@@ -1,271 +1,246 @@
 /**
- * End-to-end smoke test: register → login → createPost → publishPost → requestMeeting
+ * End-to-end smoke test of the built server: npm run smoke
  *
- * Requires a running backend server.
- * Usage:
- *   BASE_URL=http://localhost:5000 npx ts-node-dev --transpile-only scripts/smoke-test.ts
- *   npm run smoke
+ * Starts a throwaway MongoDB and the compiled server on a free port, goes through
+ * registration, posting and a meeting request over HTTP, then removes everything.
+ * It never talks to a server or database you already have.
  */
+import { ChildProcess, spawn } from 'child_process'
+import { mkdtempSync, rmSync } from 'fs'
+import { createServer } from 'net'
+import { tmpdir } from 'os'
+import path from 'path'
+import { MongoMemoryReplSet } from 'mongodb-memory-server'
+import mongoose from 'mongoose'
+import User from '../models/User'
 
-const BASE = (process.env.BASE_URL ?? 'http://localhost:5000').replace(/\/$/, '')
+const SERVER_ENTRY = path.join(__dirname, '..', 'src', 'index.js')
+const PASSWORD = 'smoke-password-1'
 
-let passed = 0
-let failed = 0
+let base = ''
+let failures = 0
 
-function step(label: string) {
-  process.stdout.write(`  ${label} ... `)
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+
+async function step(label: string, check: () => Promise<void>) {
+  try {
+    await check()
+    console.log(`  ok    ${label}`)
+  } catch (err) {
+    failures++
+    console.log(`  FAIL  ${label}\n        ${(err as Error).message}`)
+  }
 }
 
-function ok() {
-  console.log('\x1b[32m✓\x1b[0m')
-  passed++
-}
-
-function fail(msg: string) {
-  console.log(`\x1b[31m✗\x1b[0m  ${msg}`)
-  failed++
-}
-
-async function req<T>(
-  method: string,
-  path: string,
-  options: { body?: unknown; token?: string } = {}
-): Promise<{ status: number; body: T }> {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (options.token) headers['Authorization'] = `Bearer ${options.token}`
-
-  const res = await fetch(`${BASE}${path}`, {
+async function call(method: string, route: string, options: { token?: string; body?: unknown } = {}) {
+  const res = await fetch(`${base}${route}`, {
     method,
-    headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
+    },
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+  })
+  const text = await res.text()
+  return { status: res.status, body: text ? JSON.parse(text) : null }
+}
+
+function expect(condition: unknown, message: string) {
+  if (!condition) throw new Error(message)
+}
+
+function expectStatus(res: { status: number; body: unknown }, status: number) {
+  expect(res.status === status, `expected ${status}, got ${res.status}: ${JSON.stringify(res.body)}`)
+}
+
+async function journey() {
+  const engineer = { name: 'Smoke Engineer', email: 'engineer@smoke.edu', role: 'engineer', token: '' }
+  const doctor = { name: 'Smoke Doctor', email: 'doctor@smoke.edu', role: 'healthcare_professional', token: '' }
+  const signIn = (email: string, password = PASSWORD) => call('POST', '/api/auth/login', { body: { email, password } })
+
+  await step('two people register', async () => {
+    for (const { name, email, role } of [engineer, doctor]) {
+      expectStatus(await call('POST', '/api/auth/register', {
+        body: { name, email, role, password: PASSWORD, institution: 'Smoke University', city: 'Ankara', country: 'Turkey' },
+      }), 201)
+    }
   })
 
-  const body = (await res.json()) as T
-  return { status: res.status, body }
-}
+  await step('an unverified account cannot sign in', async () => {
+    expectStatus(await signIn(engineer.email), 403)
+  })
 
-function unique() {
-  return `smoke-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
-}
+  // The verification link goes out by mail, and no mail is configured here.
+  await User.updateMany({}, { $set: { isVerified: true } })
 
-async function run() {
-  console.log(`\nSmoke test → ${BASE}\n`)
-
-  // ── 1. Health ──────────────────────────────────────────────────────────────
-  step('GET /health')
-  try {
-    const { status, body } = await req<{ status: string }>('GET', '/health')
-    if (status === 200 && (body as any).status === 'ok') ok()
-    else fail(`status=${status}`)
-  } catch (e) {
-    fail(`unreachable — is the server running? (${(e as Error).message})`)
-    console.log('\nCannot continue without a running server.\n')
-    process.exit(1)
-  }
-
-  // ── 2. Register user A (engineer) ──────────────────────────────────────────
-  const emailA = `${unique()}@smoke.edu`
-  let tokenA = ''
-  let userAId = ''
-  let userAName = ''
-
-  step('POST /api/auth/register (user A)')
-  try {
-    const { status, body } = await req<any>('POST', '/api/auth/register', {
-      body: {
-        name: 'Smoke Engineer',
-        email: emailA,
-        password: 'password123',
-        role: 'engineer',
-        institution: 'Smoke University',
-        city: 'Istanbul',
-        country: 'Turkey',
-      },
-    })
-    // Register returns 201 with user but no token (email verification flow)
-    if (status === 201 && body.data?.user?.id) {
-      userAId = body.data.user.id
-      userAName = body.data.user.name
-      ok()
-    } else {
-      fail(`status=${status} body=${JSON.stringify(body)}`)
+  await step('both sign in once verified', async () => {
+    for (const person of [engineer, doctor]) {
+      const res = await signIn(person.email)
+      expectStatus(res, 200)
+      person.token = res.body.data.token
     }
-  } catch (e) {
-    fail((e as Error).message)
-  }
+  })
 
-  // ── 3. Login as user A (dev: email verification not enforced) ─────────────
-  step('POST /api/auth/login (user A)')
-  try {
-    const { status, body } = await req<any>('POST', '/api/auth/login', {
-      body: { email: emailA, password: 'password123' },
-    })
-    if (status === 200 && body.data?.token) {
-      tokenA = body.data.token
-      ok()
-    } else {
-      fail(`status=${status} body=${JSON.stringify(body)}`)
-    }
-  } catch (e) {
-    fail((e as Error).message)
-  }
+  await step('the session knows who is signed in', async () => {
+    const res = await call('GET', '/api/auth/me', { token: engineer.token })
+    expectStatus(res, 200)
+    expect(res.body.data.email === engineer.email, `signed in as ${res.body.data.email}`)
+  })
 
-  // ── 4. GET /api/auth/me ────────────────────────────────────────────────────
-  step('GET /api/auth/me')
-  try {
-    const { status, body } = await req<any>('GET', '/api/auth/me', { token: tokenA })
-    if (status === 200 && body.data?.email === emailA) ok()
-    else fail(`status=${status}`)
-  } catch (e) {
-    fail((e as Error).message)
-  }
-
-  // ── 5. Create draft post ───────────────────────────────────────────────────
   let postId = ''
-  let postTitle = ''
-
-  step('POST /api/posts (draft)')
-  try {
-    const { status, body } = await req<any>('POST', '/api/posts', {
-      token: tokenA,
+  await step('the engineer drafts a post and publishes it', async () => {
+    const draft = await call('POST', '/api/posts', {
+      token: engineer.token,
       body: {
-        title: 'Smoke Test Post',
+        title: 'Smoke test: ECG alerting',
         domain: 'cardiology',
-        expertiseRequired: 'Machine Learning',
-        description: 'Automated smoke test post — safe to ignore.',
+        expertiseRequired: 'Cardiology',
+        description: 'A post made by the smoke test to walk through the platform.',
         projectStage: 'idea',
         collaborationType: 'research_partner',
         levelOfCommitment: 'flexible',
         confidentiality: 'public_pitch',
-        city: 'Istanbul',
+        city: 'Ankara',
         country: 'Turkey',
         expiryDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
       },
     })
-    if (status === 201 && body.data?.id) {
-      postId = body.data.id
-      postTitle = body.data.title
-      ok()
-    } else {
-      fail(`status=${status} body=${JSON.stringify(body)}`)
-    }
-  } catch (e) {
-    fail((e as Error).message)
-  }
+    expectStatus(draft, 201)
+    postId = draft.body.data.id
+    const published = await call('POST', `/api/posts/${postId}/publish`, { token: engineer.token })
+    expectStatus(published, 200)
+    expect(published.body.data.status === 'active', `post status is ${published.body.data.status}`)
+  })
 
-  // ── 6. Publish post ────────────────────────────────────────────────────────
-  step(`POST /api/posts/:id/publish`)
-  if (!postId) {
-    fail('skipped — no postId')
-  } else {
-    try {
-      const { status, body } = await req<any>('POST', `/api/posts/${postId}/publish`, { token: tokenA })
-      // publishPost sets status to 'active'
-      if (status === 200 && body.data?.status === 'active') ok()
-      else fail(`status=${status} body=${JSON.stringify(body)}`)
-    } catch (e) {
-      fail((e as Error).message)
-    }
-  }
+  await step('the doctor finds the post in the list', async () => {
+    const res = await call('GET', '/api/posts', { token: doctor.token })
+    expectStatus(res, 200)
+    const ids = res.body.data.posts.map((p: { id?: string; _id?: string }) => p.id ?? p._id)
+    expect(ids.includes(postId), `post ${postId} is not listed`)
+  })
 
-  // ── 7. Register + login user B (healthcare professional) ─────────────────
-  const emailB = `${unique()}@smoke.edu`
-  let tokenB = ''
-
-  step('POST /api/auth/register (user B)')
-  try {
-    const { status, body } = await req<any>('POST', '/api/auth/register', {
+  let meetingId = ''
+  await step('the doctor asks for a meeting', async () => {
+    const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+    const res = await call('POST', '/api/meetings', {
+      token: doctor.token,
       body: {
-        name: 'Smoke Doctor',
-        email: emailB,
-        password: 'password123',
-        role: 'healthcare_professional',
-        institution: 'Smoke Hospital',
-        city: 'Berlin',
-        country: 'Germany',
+        postId,
+        message: 'I would like to talk about the clinical side of this.',
+        ndaAccepted: true,
+        proposedSlots: [{ date, time: '10:00' }],
       },
     })
-    if (status === 201 && body.data?.user?.id) ok()
-    else fail(`status=${status} body=${JSON.stringify(body)}`)
-  } catch (e) {
-    fail((e as Error).message)
-  }
+    expectStatus(res, 201)
+    meetingId = res.body.data.id
+  })
 
-  step('POST /api/auth/login (user B)')
-  try {
-    const { status, body } = await req<any>('POST', '/api/auth/login', {
-      body: { email: emailB, password: 'password123' },
-    })
-    if (status === 200 && body.data?.token) {
-      tokenB = body.data.token
-      ok()
-    } else {
-      fail(`status=${status} body=${JSON.stringify(body)}`)
+  await step('the engineer accepts it', async () => {
+    const res = await call('POST', `/api/meetings/${meetingId}/accept`, { token: engineer.token })
+    expectStatus(res, 200)
+    expect(res.body.data.status === 'time_proposed', `meeting status is ${res.body.data.status}`)
+  })
+
+  await step('the doctor is notified', async () => {
+    // The notice is written just after the response, so give it a moment.
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const res = await call('GET', '/api/notifications', { token: doctor.token })
+      expectStatus(res, 200)
+      if (res.body.data.notifications.some((n: { type: string }) => n.type === 'meeting_accepted')) return
+      await sleep(250)
     }
-  } catch (e) {
-    fail((e as Error).message)
-  }
+    throw new Error('no meeting_accepted notification arrived')
+  })
 
-  // ── 8. Request meeting (user B → post owned by user A) ────────────────────
-  step('POST /api/meetings (user B requests)')
-  if (!postId || !tokenB) {
-    fail('skipped — missing postId or tokenB')
-  } else {
-    try {
-      const { status, body } = await req<any>('POST', '/api/meetings', {
-        token: tokenB,
-        body: {
-          postId,
-          postTitle,
-          ownerId: userAId,
-          ownerName: userAName,
-          message: 'Smoke test meeting request — safe to ignore. This is a longer message to pass the 20-char minimum.',
-          ndaAccepted: true,
-          proposedSlots: [
-            { date: '2025-06-01', time: '10:00' },
-            { date: '2025-06-02', time: '14:00' },
-            { date: '2025-06-03', time: '09:00' },
-          ],
-        },
-      })
-      if (status === 201 && body.data?.id) ok()
-      else fail(`status=${status} body=${JSON.stringify(body)}`)
-    } catch (e) {
-      fail((e as Error).message)
-    }
-  }
+  await step('a wrong password is refused', async () => {
+    expectStatus(await signIn(engineer.email, 'not-the-password'), 401)
+  })
 
-  // ── 9. Wrong password → 401 ────────────────────────────────────────────────
-  step('POST /api/auth/login wrong-password → 401')
-  try {
-    const { status } = await req<any>('POST', '/api/auth/login', {
-      body: { email: emailA, password: 'wrongpassword' },
-    })
-    if (status === 401) ok()
-    else fail(`expected 401, got ${status}`)
-  } catch (e) {
-    fail((e as Error).message)
-  }
-
-  // ── 10. No token → 401 ────────────────────────────────────────────────────
-  step('GET /api/auth/me no-token → 401')
-  try {
-    const { status } = await req<any>('GET', '/api/auth/me')
-    if (status === 401) ok()
-    else fail(`expected 401, got ${status}`)
-  } catch (e) {
-    fail((e as Error).message)
-  }
-
-  // ── Summary ────────────────────────────────────────────────────────────────
-  const total = passed + failed
-  const colour = failed === 0 ? '\x1b[32m' : '\x1b[31m'
-  console.log(`\n${colour}${passed}/${total} passed${failed > 0 ? `, ${failed} failed` : ''}\x1b[0m\n`)
-
-  if (failed > 0) process.exit(1)
+  await step('a request without a token is refused', async () => {
+    expectStatus(await call('GET', '/api/auth/me'), 401)
+  })
 }
 
-run().catch((e) => {
-  console.error('\nUnexpected error:', e)
+function freePort() {
+  return new Promise<number>((resolve, reject) => {
+    const probe = createServer()
+    probe.once('error', reject)
+    probe.listen(0, () => {
+      const { port } = probe.address() as { port: number }
+      probe.close(() => resolve(port))
+    })
+  })
+}
+
+async function waitUntilHealthy(server: ChildProcess) {
+  const deadline = Date.now() + 60_000
+  while (Date.now() < deadline) {
+    if (server.exitCode !== null) throw new Error(`the server stopped with exit code ${server.exitCode}`)
+    try {
+      if ((await call('GET', '/api/health')).body?.status === 'ok') return
+    } catch {
+      // not listening yet
+    }
+    await sleep(250)
+  }
+  throw new Error('the server did not become healthy within 60 seconds')
+}
+
+function stop(server: ChildProcess) {
+  return new Promise<void>(resolve => {
+    if (server.exitCode !== null) return resolve()
+    server.once('exit', () => resolve())
+    server.kill()
+  })
+}
+
+async function main() {
+  const db = await MongoMemoryReplSet.create({ replSet: { count: 1 } })
+  const workDir = mkdtempSync(path.join(tmpdir(), 'healthai-smoke-'))
+  const port = await freePort()
+  base = `http://127.0.0.1:${port}`
+
+  // Only these variables are passed on, and the empty working folder holds no .env,
+  // so the server cannot reach a real database, mail account or AI key.
+  const server = spawn(process.execPath, ['--single-threaded-gc', SERVER_ENTRY], {
+    cwd: workDir,
+    env: {
+      PATH: process.env.PATH,
+      SystemRoot: process.env.SystemRoot, // Windows needs it for networking
+      NODE_ENV: 'test',
+      PORT: String(port),
+      MONGO_URI: db.getUri(),
+      JWT_SECRET: 'smoke-test-secret-that-is-long-enough',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  let output = ''
+  server.stdout.on('data', chunk => { output += chunk })
+  server.stderr.on('data', chunk => { output += chunk })
+
+  console.log(`\nSmoke test of the built server on ${base}\n`)
+  try {
+    await mongoose.connect(db.getUri())
+    await waitUntilHealthy(server)
+    await journey()
+  } catch (err) {
+    failures++
+    console.log(`  FAIL  ${(err as Error).message}`)
+  } finally {
+    await stop(server)
+    await mongoose.disconnect()
+    await db.stop()
+    rmSync(workDir, { recursive: true, force: true })
+  }
+
+  if (failures > 0) {
+    console.log(`\n${failures} check(s) failed. Last server output:\n${output.slice(-4000)}`)
+    process.exit(1)
+  }
+  console.log('\nAll checks passed.\n')
+}
+
+main().catch(err => {
+  console.error(err)
   process.exit(1)
 })
