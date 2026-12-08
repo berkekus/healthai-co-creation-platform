@@ -47,7 +47,7 @@ Mühendisler ile sağlık profesyonellerini yapılandırılmış, GDPR uyumlu bi
 - [x] `DELETE /api/auth/me` endpoint (Faz 10'da tamamlandı)
 - [x] **`GET /api/auth/me/export`** endpoint — profil + postlar + meetingler + audit loglar JSON olarak server'dan döndürülüyor
 - [x] ProfilePage `handleExport` → gerçek API çağrısı, blob download
-- [ ] Log retention job — 24 aydan eski logları silen scheduled task (demo için kapsam dışı)
+- [ ] Log retention job — 12 aydan eski logları silen scheduled task (demo için kapsam dışı)
 - [ ] Privacy Policy sayfasında içerik doğrulaması
 
 **Çıktı:** Sınav jürisi sorduğunda "GDPR uyumlu" iddiası kanıtlanabilir

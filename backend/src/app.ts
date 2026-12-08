@@ -14,6 +14,7 @@ import aiRoutes from '../routes/aiRoutes'
 import savedSearchRoutes from '../routes/savedSearchRoutes'
 import commentRoutes, { commentRouter } from '../routes/commentRoutes'
 import avatarRoutes from '../routes/avatarRoutes'
+import feedbackRoutes from '../routes/feedbackRoutes'
 import { errorHandler, notFound } from '../middleware/errorHandler'
 import passport from 'passport'
 import { initPassport } from './passport'
@@ -77,6 +78,7 @@ app.use('/api/saved-searches', savedSearchRoutes)
 app.use('/api/posts/:id/comments', commentRoutes)
 app.use('/api/comments', commentRouter)
 app.use('/api/avatars', avatarRoutes)
+app.use('/api/feedback', feedbackRoutes)
 
 app.use(notFound)
 app.use(errorHandler)

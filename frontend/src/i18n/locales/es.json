@@ -24,7 +24,8 @@
     "notificationsUnread": "Notificaciones ({{n}} sin leer)",
     "messagesUnread": "Mensajes ({{n}} sin leer)",
     "accountMenu": "Menú de cuenta",
-    "toggleMenu": "Alternar menú"
+    "toggleMenu": "Alternar menú",
+    "stories": "Historias"
   },
   "landing": {
     "nav": {
@@ -47,11 +48,11 @@
     "hero": {
       "titleLine1": "European HealthTech",
       "titleLine2": "Co-Creation & Innovation Platform",
-      "subtitle": "Un directorio estructurado y nativo de GDPR donde clínicos e ingenieros europeos publican, se emparejan y se reúnen — todo con verificación de correo y una pista de auditoría inmutable."
+      "subtitle": "Una plataforma estructurada donde clínicos e ingenieros de universidades europeas se encuentran, publican ideas y organizan una primera reunión. Cada cuenta se verifica con una dirección de correo electrónico institucional."
     },
     "directory": {
       "verifiedNetwork": "Red profesional verificada",
-      "join": "Unirse al directorio",
+      "join": "Únete a la red",
       "engineerLabel": "PARA INGENIEROS",
       "engineerTitle": "Construye con visión clínica.",
       "engineerBody": "Comparte tu idea o encuentra el socio sanitario adecuado para cocrear soluciones.",
@@ -60,30 +61,28 @@
       "clinicianBody": "Colabora con ingenieros en necesidades clínicas reales e innovaciones."
     },
     "trust": {
-      "euHosted": "Alojado en la UE y nativo de GDPR",
-      "auditTrail": "Pista de auditoría inmutable",
+      "euHosted": "Privacidad desde el diseño",
+      "auditTrail": "Registros de actividad a prueba de manipulaciones",
       "zeroPatientData": "Cero datos de pacientes",
-      "europeanInstitutions": "Creado para instituciones europeas",
+      "europeanInstitutions": "Creada con universidades europeas",
       "gdprNative": "Nativo de GDPR",
-      "body": "¿Planeas una colaboración médico-tecnológica? Cada interacción está regida por la verificación del correo, un registro de auditoría inalterable de 24 meses y una política de cero datos de pacientes. Sin subida de archivos. Sin ambigüedad. Todos los derechos del Artículo 6 y 15-22 son ejercitables desde tu perfil, a un clic de distancia."
+      "body": "¿Planeas una colaboración médico-tecnológica? Cada interacción está regida por la verificación del correo, un registro de auditoría inalterable de 12 meses y una política de cero datos de pacientes. Sin subida de archivos. Sin ambigüedad. Todos los derechos del Artículo 6 y 15-22 son ejercitables desde tu perfil, a un clic de distancia."
     },
     "platform": {
       "eyebrow": "Creado para Europa.",
-      "titleLine1": "Diseñado para instituciones europeas.",
-      "titleLine2": "Confiable más allá de las fronteras.",
-      "body": "HealthAI se creó con un enfoque europeo de privacidad, cumplimiento y colaboración. Una plataforma. Muchos países. Estándares compartidos.",
+      "titleLine1": "Diseñada con universidades europeas.",
+      "titleLine2": "Abierta más allá de las fronteras.",
+      "body": "HealthAI está desarrollada por el consorcio Erasmus+ HEALTH-AI. Los datos personales se tratan conforme al RGPD y, para los usuarios en Türkiye, a la KVKK.",
       "mapAlt": "Mapa de la red de colaboración europea",
-      "standardsLine1": "Estándares europeos.",
-      "standardsLine2": "Impacto global.",
       "standardsDesc": "Apoyando la innovación en salud mediante una colaboración segura, ética y conforme a la normativa.",
       "features": {
         "gdpr": {
-          "title": "GDPR nativo por diseño",
-          "desc": "Privacidad, seguridad y soberanía de datos en el centro."
+          "title": "Privacidad desde el diseño",
+          "desc": "Solo recogemos lo que necesita el emparejamiento. Sin datos de pacientes, sin subida de archivos, sin grabaciones de reuniones."
         },
         "institutions": {
-          "title": "Creado para instituciones europeas",
-          "desc": "Alineado con regulaciones de la UE, ética y estándares de investigación."
+          "title": "Gestionada por universidades",
+          "desc": "Gestionada por las universidades socias del consorcio HEALTH-AI."
         },
         "crossBorder": {
           "title": "Colaboración transfronteriza",
@@ -108,16 +107,16 @@
     "structured": {
       "titleLine1": "Colaboración",
       "titleLine2": "estructurada.",
-      "paragraph1": "Sabemos que las asociaciones médico-tecnológicas pueden estancarse por incertidumbre legal, alcance impreciso y presentaciones equivocadas. Nuestro protocolo está diseñado para facilitar la primera conversación — y legitimar el acuerdo.",
-      "paragraph2": "Piensa en la plataforma como el terreno común: una gramática compartida, un NDA compartido, un registro compartido — para que cada reunión empiece documentada.",
+      "paragraph1": "Las colaboraciones entre clínicos e ingenieros a menudo se estancan por un alcance poco claro, dudas sobre la confidencialidad o una presentación equivocada. HealthAI hace que el primer contacto sea sencillo y esté acordado de antemano.",
+      "paragraph2": "Ambas partes usan el mismo formato de publicación y aceptan el mismo compromiso mutuo de confidencialidad antes de compartir los datos de contacto. Las reuniones tienen lugar fuera de la plataforma.",
       "directoryMatching": "Directorio y Emparejamiento",
-      "institutionalVerification": "Cuentas verificadas",
+      "institutionalVerification": "Cuentas con correo verificado",
       "ndaMeetingFlow": "NDA y Flujo de Reuniones",
       "directoryMatchingDesc": "Clínicos e ingenieros publican anuncios breves y estructurados: el ámbito sanitario, la experiencia que necesitan, la fase del proyecto y el compromiso esperado. El directorio ordena los anuncios según lo bien que encajan con tu perfil, para que los socios se encuentren por diseño y no por casualidad o por contactos personales.",
       "institutionalVerificationDesc": "Cada cuenta empieza con una dirección de correo confirmada e indica su función e institución, para que sepas con quién hablas antes de la primera reunión.",
       "ndaMeetingFlowDesc": "El interés empieza con un mensaje breve. Quien publica propone horarios, la otra parte elige uno y os reunís en vuestro propio Zoom o Teams. Las ideas se mantienen a alto nivel hasta que ambas partes deciden avanzar, y el anuncio se cierra como \"Socio encontrado\" cuando se forma una colaboración.",
       "questionsPrompt": "¿Tienes alguna pregunta sobre la plataforma?",
-      "readPolicy": "Leer política →"
+      "contactUs": "Contáctanos →"
     },
     "upcoming": {
       "titleLine1": "Próximas",
@@ -131,12 +130,12 @@
       "multiSiteDesc": "Coordina el reclutamiento y las revisiones de protocolo entre múltiples instituciones dentro del directorio."
     },
     "tour": {
-      "eyebrow": "03 · Cómo funciona",
+      "eyebrow": "Cómo funciona",
       "headingLine1": "Una guía",
       "headingLine2": "de uso real.",
       "subtitle": "Cada paso corresponde a una pantalla real de HealthAI, desde la configuración del perfil y la exploración clasificada por IA hasta las decisiones de reuniones y las notificaciones.",
       "stepCounter": "Paso {{num}} / 0{{total}}",
-      "visual": {"clinicianProfile":"Perfil clínico","institutionVerified":"Institución verificada","matchBasis":"Base de coincidencia","matchBasisDesc":"Experiencia, ubicación, rol y objetivos de colaboración.","draftPost":"Borrador · nueva publicación","bestMatch":"Mejor coincidencia IA","page":"Página 1 de 3","matchScore":"{{score}} % de coincidencia","inSync":"Filtros, orden y paginación se mantienen sincronizados.","ndaStep":"Paso 01 · NDA","ndaInline":"NDA de una página, aceptado en línea.","pendingReview":"Pendiente de revisión","accept":"Aceptar","complete":"Completar","followThread":"Sigue el proceso.","requestAccepted":"Solicitud de reunión aceptada","newMatch":"Hay una nueva coincidencia de IA","exportReady":"La exportación del perfil está lista"},
+      "visual": {"clinicianProfile":"Perfil clínico","institutionVerified":"Correo verificado","matchBasis":"Base de coincidencia","matchBasisDesc":"Experiencia, ubicación, rol y objetivos de colaboración.","draftPost":"Borrador · nueva publicación","bestMatch":"Mejor coincidencia IA","page":"Página 1 de 3","matchScore":"{{score}} % de coincidencia","inSync":"Filtros, orden y paginación se mantienen sincronizados.","ndaStep":"Paso 01 · NDA","ndaInline":"NDA de una página, aceptado en línea.","pendingReview":"Pendiente de revisión","accept":"Aceptar","complete":"Completar","followThread":"Sigue el proceso.","requestAccepted":"Solicitud de reunión aceptada","newMatch":"Hay una nueva coincidencia de IA","exportReady":"La exportación del perfil está lista"},
       "jumpToStep": "Ir al paso {{num}}: {{name}}",
       "previousStep": "Paso anterior",
       "nextStep": "Paso siguiente",
@@ -150,7 +149,7 @@
           "desc": "Completa tu rol, institución, ciudad, país, experiencia e intereses de colaboración. Estos campos determinan la puntuación de coincidencia de perfil que ven los usuarios en Buscar proyectos.",
           "screen": "Perfil",
           "routeLabel": "Abrir perfil",
-          "checkpoints": ["Verifica tu correo", "Añade ciudad y país", "Elige experiencia e intereses"]
+          "checkpoints": ["Elige tu rol: Ingeniero o Profesional sanitario", "Verifica tu correo", "Añade ciudad y país", "Elige experiencia e intereses"]
         },
         "browse": {
           "name": "Explorar",
@@ -220,7 +219,7 @@
       "title": "Crear una cuenta",
       "subtitle": "Únete a la plataforma de cocreación de HealthAI",
       "name": "Nombre completo",
-      "email": "Correo electrónico (se recomienda uno institucional)",
+      "email": "Correo electrónico institucional",
       "password": "Contraseña",
       "confirm": "Confirmar contraseña",
       "role": "Soy",
@@ -579,7 +578,9 @@
       "messages": "Mensajes de chat",
       "messagesDesc": "Nuevos mensajes en conversaciones de reuniones activas",
       "weeklyDigest": "Resumen semanal por correo",
-      "weeklyDigestDesc": "Recibe un resumen semanal de nuevas publicaciones que coincidan con tu especialidad, próximas reuniones y mensajes sin leer"
+      "weeklyDigestDesc": "Recibe un resumen semanal de nuevas publicaciones que coincidan con tu especialidad, próximas reuniones y mensajes sin leer",
+      "checkIns": "Seguimiento de colaboraciones",
+      "checkInsDesc": "Un recordatorio cuatro semanas después de Partner Found para contar cómo va la colaboración"
     },
     "password": {
       "title": "Cambiar contraseña",
@@ -603,7 +604,7 @@
       "deleteDesc": "Elimina permanentemente tu cuenta y todos los datos asociados.",
       "deleteBtn": "Eliminar cuenta",
       "gdpr17": "RGPD Art. 17 - Derecho de supresión",
-      "retentionNote": "Todos los datos se almacenan cifrados en reposo. Los registros de auditoría relacionados con tu cuenta se conservan durante 24 meses conforme a nuestra política de privacidad, incluso después de eliminar la cuenta."
+      "retentionNote": "Todos los datos se almacenan cifrados en reposo. Los registros de auditoría relacionados con tu cuenta se conservan durante 12 meses conforme a nuestra política de privacidad, incluso después de eliminar la cuenta."
     },
     "help": {
       "title": "¿Necesitas ayuda?",
@@ -630,7 +631,7 @@
     "deleteModal": {
       "badge": "Zona de peligro",
       "title": "¿Eliminar tu cuenta?",
-      "body": "Esta acción no se puede deshacer. Tu perfil, publicaciones y notificaciones se eliminarán de forma permanente. Los registros de auditoría se conservan durante 24 meses conforme a nuestra política de privacidad.",
+      "body": "Esta acción no se puede deshacer. Tu perfil, publicaciones y notificaciones se eliminarán de forma permanente. Los registros de auditoría se conservan durante 12 meses conforme a nuestra política de privacidad.",
       "passwordPlaceholder": "Confirma con tu contraseña actual",
       "deleting": "Eliminando…",
       "failed": "No se pudo eliminar la cuenta."
@@ -1047,6 +1048,10 @@
     "comment_reply": {
       "title": "Nueva respuesta a tu comentario",
       "body": "{{actorName}} respondió a tu comentario en \"{{postTitle}}\"."
+    },
+    "feedback_reminder": {
+      "title": "¿Cómo va tu colaboración?",
+      "body": "Te espera un breve formulario de opinión sobre “{{postTitle}}”."
     }
   },
   "messagesPage": {
@@ -1139,14 +1144,16 @@
       "verification": "Cola de verificación",
       "posts": "Publicaciones y anuncios",
       "logs": "Registros de actividad",
-      "meetings": "Reuniones"
+      "meetings": "Reuniones",
+      "feedback": "Opiniones"
     },
     "tabsShort": {
       "overview": "Resumen",
       "users": "Usuarios",
       "verification": "Verificar",
       "posts": "Publicaciones",
-      "logs": "Registros"
+      "logs": "Registros",
+      "feedback": "Opiniones"
     },
     "sidebar": {
       "security": "Seguridad",
@@ -1253,7 +1260,7 @@
     },
     "logs": {
       "title": "Registros de actividad",
-      "subtitle": "A prueba de manipulaciones · Retención de 24 meses",
+      "subtitle": "A prueba de manipulaciones · Retención de 12 meses",
       "allActions": "Todas las acciones",
       "allResults": "Todos los resultados",
       "success": "Correcto",
@@ -1270,7 +1277,38 @@
         "result": "Resultado",
         "ip": "IP"
       },
-      "footerNotice": "Los registros son a prueba de manipulaciones · No se permite su eliminación · Retención de 24 meses"
+      "footerNotice": "Los registros son a prueba de manipulaciones · No se permite su eliminación · Retención de 12 meses"
+    },
+    "feedback": {
+      "title": "Opiniones sobre colaboraciones",
+      "subtitle": "Seguimientos de personas cuya publicación se marcó como Partner Found. Aprueba los comentarios que se mostrarán en Historias.",
+      "count_one": "{{count}} respuesta",
+      "count_other": "{{count}} respuestas",
+      "empty": "Aún no hay opiniones.",
+      "deletedPost": "Publicación eliminada",
+      "deletedUser": "Usuario eliminado",
+      "unknownPartner": "colaborador sin nombre",
+      "byLine": "{{name}} ({{role}}) sobre {{counterpart}}",
+      "respondent": {
+        "owner": "autor de la publicación",
+        "partner": "colaborador"
+      },
+      "rating": "Valoración",
+      "story": {
+        "pending": "Sin publicar",
+        "approved": "En Historias",
+        "rejected": "Rechazada"
+      },
+      "noComment": "No hay comentario que publicar.",
+      "noConsent": "No aceptó compartirlo como historia.",
+      "waitingCounterpart": "La otra persona aún no lo ha aceptado.",
+      "bothAgreed": "Ambas personas aceptaron la historia.",
+      "approve": "Publicar",
+      "reject": "Rechazar",
+      "unpublish": "Retirar",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "decideFailed": "No se pudo actualizar la historia."
     }
   },
   "common": {
@@ -1333,7 +1371,7 @@
       "nameMin": "El nombre completo debe tener al menos 2 caracteres",
       "firstNameMin": "El nombre debe tener al menos 2 caracteres",
       "lastNameMin": "Los apellidos deben tener al menos 2 caracteres",
-      "institutionalOnly": "Solo se aceptan direcciones de correo institucionales .edu o .gov. No se permiten proveedores de correo personal.",
+      "institutionalOnly": "No se aceptan direcciones de correo personales (Gmail, Outlook, Yahoo y similares). Usa la dirección de tu universidad o institución.",
       "passwordMin8": "La contraseña debe tener al menos 8 caracteres",
       "confirmRequired": "Confirma tu contraseña",
       "roleRequired": "Selecciona un rol",
@@ -1409,7 +1447,13 @@
     "confirmTitle": "¿Marcar esta publicación como Socio encontrado?",
     "confirmBody": "“{{title}}” dejará de aceptar solicitudes de reunión, y las solicitudes que sigan esperando respuesta se cerrarán. Las reuniones que ya tengan un horario confirmado permanecerán en el calendario.",
     "confirmUndo": "¿Cambiaste de opinión? Puedes reabrir la publicación más tarde desde su página.",
-    "confirm": "Sí, marcar socio encontrado"
+    "confirm": "Sí, marcar socio encontrado",
+    "choose": "¿Con quién colaboras?",
+    "chooseHint": "Personas con las que te reuniste a través de esta publicación. También se les pedirá su opinión.",
+    "other": "Otra persona",
+    "otherHint": "No está en la plataforma o no os reunisteis a través de esta publicación.",
+    "otherName": "Su nombre (opcional)",
+    "noCandidates": "Aún nadie tiene una reunión confirmada en esta publicación. Elige “Otra persona”."
   },
   "postDetail": {
     "publishing": "Publicando…",
@@ -1515,10 +1559,11 @@
     "forClinicians": "Para clínicos",
     "forEngineers": "Para ingenieros",
     "contactTeam": "Contactar con el equipo",
-    "copyright": "Derechos de autor",
-    "institutionalOnly": "Cada cuenta verifica su correo. Se recomienda una dirección institucional.",
+    "copyright": "© 2026 Universidad Çankaya",
+    "institutionalOnly": "Cada cuenta se verifica con una dirección de correo electrónico institucional.",
     "noUploads": "Sin subida de archivos. Sin datos de pacientes. Sin excepciones.",
-    "builtByTeam": "Creado en Europa · por el equipo HealthAI"
+    "builtByTeam": "Creado en Europa · por el equipo HealthAI",
+    "kvkkNotice": "KVKK Aydınlatma Metni"
   },
   "cookieBanner": {
     "label": "Consentimiento de cookies",
@@ -1553,7 +1598,7 @@
     "incorrectPassword": "Contraseña incorrecta.",
     "sessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
     "emailDomainInvalid": "No encontramos este dominio de correo. Revisa si la dirección tiene errores.",
-    "institutionalOnly": "Solo se pueden registrar direcciones institucionales .edu o .gov.",
+    "institutionalOnly": "No se aceptan direcciones de correo personales (Gmail, Outlook, Yahoo y similares). Usa la dirección de tu universidad o institución.",
     "nameMin": "El nombre debe tener al menos 2 caracteres.",
     "forbidden": "No tienes permiso para hacer esto.",
     "userNotFound": "No se ha encontrado este usuario.",
@@ -1681,72 +1726,109 @@
     "badge": "Política de privacidad",
     "titleLine1": "Política de",
     "titleLine2": "privacidad",
-    "gdprBadge": "Información sobre derechos RGPD",
-    "lastUpdated": "Última actualización · 7 nov 2026",
     "bindingNote": "Esta traducción se ofrece por comodidad. El texto vinculante es la versión en inglés de esta política.",
-    "who": {
-      "title": "Quiénes somos",
-      "body": "La plataforma de co-creación HEALTH AI conecta a ingenieros y profesionales sanitarios de toda Europa para colaborar en investigación de forma estructurada.",
-      "contact": "Contacto:"
-    },
-    "collect": {
-      "title": "Datos que recopilamos",
-      "accountLabel": "Datos de la cuenta:",
-      "account": "Nombre completo, dirección de correo (se recomienda una institucional), rol, institución, ciudad, país, biografía, etiquetas de experiencia.",
-      "activityLabel": "Datos de actividad:",
-      "activity": "Publicaciones creadas / editadas, solicitudes de reunión enviadas / recibidas, inicios de sesión.",
-      "securityLabel": "Registros de seguridad:",
-      "security": "Dirección IP (inicios de sesión), intentos fallidos de inicio de sesión, límites de solicitudes alcanzados. Se conservan 24 meses.",
-      "sessionLabel": "Datos de sesión:",
-      "session": "Se guarda un token de sesión en el almacenamiento de sesión del navegador, o en el almacenamiento persistente si se marca “Recordarme”. La aplicación cierra la sesión tras 30 minutos de inactividad.",
-      "notCollected": "<b>No</b> recopilamos datos de pacientes, historias clínicas ni propiedad intelectual de terceros. En esta plataforma no se permite subir archivos."
-    },
-    "legal": {
-      "title": "Base jurídica (RGPD art. 6)",
-      "contractLabel": "Ejecución de un contrato —",
-      "contract": "datos de la cuenta y de colaboración tratados para prestar el servicio.",
-      "interestLabel": "Interés legítimo —",
-      "interest": "registros de seguridad y límites de solicitudes para proteger la integridad de la plataforma.",
-      "consentLabel": "Consentimiento —",
-      "consent": "cookies no esenciales (aceptadas mediante el banner)."
-    },
-    "retention": {
-      "title": "Conservación de datos",
-      "accountPosts": "Cuenta y publicaciones",
-      "whileActive": "Mientras esté activa",
-      "securityLogs": "Registros de seguridad",
-      "months24": "24 meses",
-      "session": "Sesión",
-      "inMemory": "En memoria",
-      "tamper": "Los registros de seguridad son a prueba de manipulaciones: no se permite borrarlos manualmente."
-    },
-    "rights": {
-      "title": "Tus derechos (RGPD art. 15–22)",
-      "accessLabel": "Acceso (art. 15):",
-      "access": "Consulta tu perfil y tus publicaciones en la plataforma.",
-      "portabilityLabel": "Portabilidad (art. 20):",
-      "portability": "Exporta tus datos en JSON desde Perfil → Exportar mis datos.",
-      "erasureLabel": "Supresión (art. 17):",
-      "erasure": "Elimina tu cuenta desde Perfil → Eliminar cuenta. Los registros de seguridad no pueden eliminarse según la política de conservación.",
-      "rectificationLabel": "Rectificación (art. 16):",
-      "rectification": "Edita tu perfil cuando quieras.",
-      "objectionLabel": "Oposición (art. 21):",
-      "objection": "Escribe a <mono>{{email}}</mono> para oponerte al tratamiento."
-    },
-    "cookies": {
-      "title": "Cookies",
-      "essential": "Solo usamos <b>cookies esenciales</b> necesarias para la seguridad de la sesión. No usamos cookies de analítica, publicidad ni seguimiento de terceros.",
-      "choose": "Puedes elegir <pill>Solo esenciales</pill> en el banner de consentimiento para limitar las cookies de forma explícita."
-    },
-    "transfers": {
-      "title": "Transferencias de datos",
-      "processing": "Para prestar el servicio, los datos de cuenta, perfil, publicaciones, reuniones, mensajes, notificaciones y registros de seguridad se tratan en la infraestructura de servidores de la plataforma. Estos datos no se limitan a la sesión del navegador del usuario.",
-      "hosting": "La ubicación del alojamiento y los proveedores pueden variar según la instalación. Si tienes preguntas sobre el alojamiento actual o el tratamiento de datos, escribe a <mono>{{email}}</mono>."
-    },
-    "contact": {
-      "kicker": "Contacto y reclamaciones",
-      "title": "Escríbenos cuando quieras.",
-      "body": "Correo: <mail>{{email}}</mail>. Tienes derecho a presentar una reclamación ante la autoridad nacional de protección de datos."
+    "gdprBadge": "Aviso informativo RGPD · KVKK",
+    "lastUpdated": "Última actualización · 8 dic 2026",
+    "intro": "Esta política es nuestro aviso informativo conforme a los artículos 13 y 14 del RGPD y al artículo 10 de la KVKK.",
+    "sections": {
+      "controller": {
+        "title": "Quién es el responsable",
+        "paragraphs": [
+          "El responsable del tratamiento (veri sorumlusu) es la Universidad Çankaya, Eskişehir Yolu 29. Km, Yukarıyurtçu Mahallesi, Mimar Sinan Caddesi No:4, 06815 Etimesgut/Ankara, Türkiye."
+        ]
+      },
+      "collect": {
+        "title": "Qué datos recogemos",
+        "items": [
+          "dirección de correo electrónico institucional, nombre, rol e institución",
+          "área de especialidad, ciudad y país",
+          "tus publicaciones, solicitudes de reunión y horarios de reunión propuestos",
+          "tus respuestas a los breves seguimientos tras una conexión",
+          "registros técnicos: hora, acción y dirección IP, conservados por seguridad"
+        ]
+      },
+      "notCollected": {
+        "title": "Qué datos no recogemos",
+        "paragraphs": [
+          "Datos de pacientes, datos de salud, archivos, contenido de las reuniones y datos de pago."
+        ]
+      },
+      "purposes": {
+        "title": "Para qué los usamos y con qué base jurídica",
+        "table": {
+          "purpose": "Finalidad",
+          "gdpr": "Base RGPD",
+          "kvkk": "Base KVKK"
+        },
+        "rows": {
+          "account": {
+            "purpose": "Gestionar tu cuenta y mostrar tus publicaciones a otros usuarios",
+            "gdpr": "Art. 6(1)(b), contrato",
+            "kvkk": "Art. 5(2)(c), contrato"
+          },
+          "security": {
+            "purpose": "Seguridad, prevención de abusos, registros de auditoría",
+            "gdpr": "Art. 6(1)(f), interés legítimo",
+            "kvkk": "Art. 5(2)(f), interés legítimo"
+          },
+          "legal": {
+            "purpose": "Cumplir obligaciones legales",
+            "gdpr": "Art. 6(1)(c), obligación legal",
+            "kvkk": "Art. 5(2)(ç), obligación legal"
+          },
+          "statistics": {
+            "purpose": "Estadísticas anónimas de la plataforma a partir de los seguimientos",
+            "gdpr": "Art. 6(1)(f), interés legítimo",
+            "kvkk": "Art. 5(2)(f), interés legítimo"
+          }
+        },
+        "after": [
+          "Recogemos estos datos por medios electrónicos, a través de los formularios que rellenas y las acciones que realizas en la plataforma. No los usamos para publicidad ni los vendemos."
+        ]
+      },
+      "sharing": {
+        "title": "Quién puede verlos",
+        "paragraphs": [
+          "Los demás usuarios con sesión iniciada ven tu nombre, rol, institución, especialidad, ciudad, país y publicaciones. Tu dirección de correo electrónico solo se comparte después de que ambas partes acepten una solicitud de reunión. Los administradores de las universidades socias del proyecto HEALTH-AI pueden ver los datos de las cuentas con fines de soporte y seguridad. Nuestro proveedor de alojamiento trata los datos por cuenta nuestra en virtud de un contrato escrito. Solo compartimos datos con las autoridades cuando la ley lo exige."
+        ]
+      },
+      "storage": {
+        "title": "Dónde se almacenan",
+        "paragraphs": [
+          "En servidores gestionados por la Universidad Çankaya en Türkiye. Si vives en la UE o el EEE, tus datos se nos envían a Türkiye cuando te registras. Türkiye no cuenta con una decisión de adecuación de la UE, y protegemos tus datos como se describe en esta política. Los administradores de universidades socias fuera de Türkiye pueden ver los datos de las cuentas con fines de soporte y seguridad. Estas transferencias se ajustan al artículo 9 de la KVKK y se basan en contratos tipo entre las universidades."
+        ]
+      },
+      "retention": {
+        "title": "Cuánto tiempo los conservamos",
+        "paragraphs": [
+          "Datos de la cuenta: mientras tu cuenta esté abierta; se eliminan en un plazo de 30 días después de que la cierres o tras 12 meses sin iniciar sesión. Registros: 12 meses. Las estadísticas anónimas pueden conservarse más tiempo porque no identifican a nadie."
+        ]
+      },
+      "rights": {
+        "title": "Tus derechos",
+        "paragraphs": [
+          "Puedes solicitar ver, corregir, eliminar o exportar tus datos, limitar su uso u oponerte a él. Conforme al artículo 11 de la KVKK, también puedes preguntar qué terceros han recibido tus datos y reclamar una indemnización por un tratamiento ilícito. Escribe a <mail>{{email}}</mail>. Respondemos en un plazo de 30 días.",
+          "También puedes presentar una reclamación ante la autoridad de protección de datos: en la UE o el EEE, la autoridad de tu país; en Türkiye, la Junta de Protección de Datos Personales (Kişisel Verileri Koruma Kurulu), después de haberte dirigido primero a nosotros."
+        ]
+      },
+      "security": {
+        "title": "Seguridad",
+        "paragraphs": [
+          "Conexiones cifradas, contraseñas con hash, cierre de sesión automático, acceso de administradores según su rol y registros de acceso."
+        ]
+      },
+      "cookies": {
+        "title": "Cookies",
+        "paragraphs": [
+          "Solo las cookies necesarias para mantener tu sesión iniciada. Ninguna cookie publicitaria ni de seguimiento."
+        ]
+      },
+      "changes": {
+        "title": "Cambios",
+        "paragraphs": [
+          "Informaremos a los usuarios registrados de los cambios importantes al menos 15 días antes de que se apliquen."
+        ]
+      }
     }
   },
   "pdf": {
@@ -1755,5 +1837,126 @@
     "generatedBy": "Generado por la plataforma de co-creación HEALTH AI",
     "aiFooter": "Resumen generado por IA — plataforma de co-creación HEALTH AI",
     "summaryTitle": "Resumen de la reunión: {{title}}"
+  },
+  "feedback": {
+    "give": "Dar opinión",
+    "edit": "Editar opinión",
+    "eyebrow": "Seguimiento de la colaboración",
+    "matchedWith": "Conectaste con {{name}}.",
+    "private": "Solo tú y el equipo de la plataforma pueden ver tus respuestas.",
+    "q1": "1. ¿Se celebró vuestra primera reunión?",
+    "q2": "2. ¿Surgió una colaboración?",
+    "q3": "3. ¿Qué tan útil fue la conexión?",
+    "optional": "(opcional)",
+    "meeting": {
+      "yes": "Sí",
+      "no": "No",
+      "scheduled": "Programada"
+    },
+    "collaboration": {
+      "yes": "Sí",
+      "no": "No",
+      "discussing": "Aún lo hablamos"
+    },
+    "stars_one": "{{count}} estrella de 5",
+    "stars_other": "{{count}} estrellas de 5",
+    "comment": "Comentario",
+    "commentHint": "(opcional, {{max}} caracteres)",
+    "commentPlaceholder": "¿Qué funcionó y qué no?",
+    "consent": "Mostrar mi comentario como una historia de colaboración anónima. Solo se publica si la otra persona también está de acuerdo.",
+    "consentUnavailable": "Las historias necesitan el acuerdo de ambas personas, así que una colaboración con alguien de fuera de la plataforma sigue siendo privada.",
+    "turnOff": "Puedes desactivar los recordatorios de seguimiento en tu perfil.",
+    "skip": "Omitir",
+    "submit": "Enviar",
+    "saving": "Guardando…",
+    "required": "Responde las dos primeras preguntas para enviar.",
+    "saveFailed": "No se pudo guardar tu opinión. Inténtalo de nuevo.",
+    "thanksTitle": "Gracias por tu opinión.",
+    "thanksBody": "Tus respuestas se han guardado. Puedes cambiarlas cuando quieras desde la publicación."
+  },
+  "stories": {
+    "title": "Historias de colaboración",
+    "intro": "Lo que cuentan los miembros sobre las colaboraciones que empezaron aquí.",
+    "consentNote": "Anónimas · publicadas solo con el consentimiento de ambas partes",
+    "loadFailed": "No se pudieron cargar las historias. Inténtalo más tarde.",
+    "emptyTitle": "Aún no hay historias",
+    "emptyBody": "Las historias aparecen aquí cuando las dos personas de una colaboración aceptan compartirla."
+  },
+  "termsPage": {
+    "badge": "Condiciones de uso",
+    "titleLine1": "Condiciones",
+    "titleLine2": "de uso",
+    "bindingNote": "Esta traducción se ofrece por comodidad. El texto vinculante es la versión en inglés de estas condiciones.",
+    "sections": {
+      "platform": {
+        "title": "La plataforma",
+        "paragraphs": [
+          "HealthAI es una plataforma en la que profesionales sanitarios e ingenieros encuentran socios para proyectos de tecnología sanitaria. La desarrolla y gestiona la Universidad Çankaya, Ankara, Türkiye («nosotros»), como parte del proyecto Erasmus+ HEALTH-AI. HealthAI solo facilita el primer contacto. Cualquier trabajo posterior a la primera reunión se realiza fuera de la plataforma."
+        ]
+      },
+      "joining": {
+        "title": "Quién puede unirse",
+        "paragraphs": [
+          "Debes tener al menos 18 años y registrarte con una dirección de correo electrónico institucional de una universidad o institución similar. Eliges un único rol: Ingeniero o Profesional sanitario. Debes facilitar información veraz sobre ti."
+        ]
+      },
+      "account": {
+        "title": "Tu cuenta",
+        "paragraphs": [
+          "Mantén tu contraseña en privado. Eres responsable de la actividad realizada con tu cuenta. Puedes cerrar tu cuenta en cualquier momento desde tu configuración."
+        ]
+      },
+      "posting": {
+        "title": "Lo que publicas",
+        "paragraphs": [
+          "Eres responsable de lo que publicas y de proteger tus propias ideas y tu propiedad intelectual. No publiques:"
+        ],
+        "items": [
+          "datos de pacientes ni ningún dato de salud sobre una persona",
+          "detalles técnicos confidenciales, secretos comerciales ni invenciones no protegidas",
+          "contenido falso, ofensivo o ilícito, ni publicidad"
+        ],
+        "after": [
+          "La plataforma no acepta la subida de archivos. Podemos eliminar las publicaciones que incumplan estas normas."
+        ]
+      },
+      "meetings": {
+        "title": "Reuniones",
+        "paragraphs": [
+          "Antes de que se compartan los datos de contacto, ambos usuarios aceptan un compromiso mutuo de confidencialidad (Parte C). Las reuniones tienen lugar fuera de la plataforma. No somos parte en ellas y no guardamos ningún registro de su contenido."
+        ]
+      },
+      "notDo": {
+        "title": "Lo que no hacemos",
+        "paragraphs": [
+          "No ofrecemos asesoramiento médico, jurídico, financiero ni de inversión. Que algo se publique en HealthAI no significa que aprobemos, comprobemos o recomendemos a la persona, el proyecto o el producto. No verificamos autorizaciones regulatorias como el marcado CE. No gestionamos contratos ni pagos entre usuarios."
+        ]
+      },
+      "responsibility": {
+        "title": "Responsabilidad",
+        "paragraphs": [
+          "Los usuarios deciden y actúan bajo su propia responsabilidad. En la medida en que la ley lo permita, no somos responsables del contenido publicado por los usuarios, de los resultados de una colaboración ni de las pérdidas entre usuarios. Nada de lo aquí dispuesto limita la responsabilidad que no puede limitarse por ley."
+        ]
+      },
+      "suspension": {
+        "title": "Suspensión",
+        "paragraphs": [
+          "Podemos suspender una cuenta que incumpla estas condiciones. Puedes oponerte escribiendo a <mail>{{email}}</mail>."
+        ]
+      },
+      "changes": {
+        "title": "Cambios",
+        "paragraphs": [
+          "Informaremos a los usuarios registrados de los cambios importantes al menos 15 días antes de que se apliquen."
+        ]
+      },
+      "law": {
+        "title": "Legislación aplicable",
+        "paragraphs": [
+          "Estas condiciones se rigen por la legislación de Türkiye. Esto no elimina los derechos como consumidor que tengas en tu propio país."
+        ]
+      }
+    },
+    "lastUpdated": "Última actualización · 8 dic 2026"
   }
 }

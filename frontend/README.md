@@ -90,7 +90,7 @@ src/
 - **Post management** — draft / active / meeting_scheduled / partner_found / closed / expired states · confidentiality (public pitch vs. meeting-only) · expiry countdown
 - **Smart matching** — per-card match chips (city · country · cross-role · expertise overlap) and a "Best matches for you" featured row driven by `utils/matchPosts.ts`
 - **Meetings** — 3-step interest flow with NDA + slot selection · owner workflow (accept / counter-propose / decline) · tabbed inbox (All / Incoming / Outgoing / Confirmed)
-- **Admin panel** — user suspension, post moderation, tamper-resistant activity log (24-month retention, CSV export)
+- **Admin panel** — user suspension, post moderation, tamper-resistant activity log (12-month retention, CSV export)
 - **GDPR** — Art. 6 legal basis · Art. 15 / 17 / 20 / 21 user rights · JSON data export · account deletion · cookie consent banner · privacy policy (`/privacy`)
 - **Loading states** — shared `Skeleton` primitives (`<Skeleton/>`, `<SkeletonLine/>`, `<SkeletonPill/>`, `<PostCardSkeleton/>`, `<SkeletonGrid/>`)
 - **Error states** — designed `404` + `403` pages with "Go back" · quick-link shortcuts · role-aware CTAs

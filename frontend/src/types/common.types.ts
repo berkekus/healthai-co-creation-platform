@@ -11,6 +11,7 @@ export type NotificationType =
   | 'account_activity'
   | 'new_message'
   | 'new_comment'
+  | 'feedback_reminder'
 
 export interface Notification {
   id: string

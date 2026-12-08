@@ -31,7 +31,9 @@ describe('site chrome in Turkish', () => {
     expect(screen.getByRole('link', { name: 'Gizlilik Politikası' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'KVKK / GDPR Hakları' })).toBeInTheDocument()
     expect(screen.getByText(/hasta verisi yok/)).toBeInTheDocument()
-    expect(screen.getByText(/This platform is funded by the Erasmus\+ KA220 HED Project/)).toBeInTheDocument()
+    expect(screen.getByText(/This platform is co-funded by the Erasmus\+ Programme of the European Union/)).toBeInTheDocument()
+    expect(screen.getByText(/Neither the European Union nor the granting authority can be held responsible/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Kullanım koşulları' })).toHaveAttribute('href', '/terms')
   })
 
   it('translates the landing page footer', () => {
@@ -40,6 +42,9 @@ describe('site chrome in Turkish', () => {
     expect(screen.getByRole('heading', { name: 'Yasal' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Klinisyenler için' })).toBeInTheDocument()
     expect(screen.getByText(/Dosya yükleme yok/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'KVKK Aydınlatma Metni' })).toHaveAttribute('href', '/privacy')
+    expect(screen.getByText('© 2026 Çankaya Üniversitesi')).toBeInTheDocument()
+    expect(screen.getByText('HealthAI')).toBeInTheDocument()
   })
 
   it('asks for cookie consent in Turkish', () => {

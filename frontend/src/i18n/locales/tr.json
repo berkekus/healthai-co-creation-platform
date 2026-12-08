@@ -24,7 +24,8 @@
     "notificationsUnread": "Bildirimler ({{n}} okunmamış)",
     "messagesUnread": "Mesajlar ({{n}} okunmamış)",
     "accountMenu": "Hesap menüsü",
-    "toggleMenu": "Menüyü aç/kapat"
+    "toggleMenu": "Menüyü aç/kapat",
+    "stories": "Hikâyeler"
   },
   "landing": {
     "nav": {
@@ -47,11 +48,11 @@
     "hero": {
       "titleLine1": "European HealthTech",
       "titleLine2": "Co-Creation & Innovation Platform",
-      "subtitle": "Avrupalı klinisyenlerin ve mühendislerin yayınladığı, eşleştiği ve buluştuğu; e-posta doğrulaması ve değiştirilemez denetim kaydıyla desteklenen, GDPR uyumlu yapılandırılmış bir dizin."
+      "subtitle": "Avrupa üniversitelerindeki klinisyenlerin ve mühendislerin birbirini bulduğu, fikir paylaştığı ve ilk görüşmeyi ayarladığı yapılandırılmış bir platform. Her hesap kurumsal bir e-posta adresiyle doğrulanır."
     },
     "directory": {
       "verifiedNetwork": "Doğrulanmış Profesyonel Ağ",
-      "join": "Dizine Katıl",
+      "join": "Ağa katılın",
       "engineerLabel": "MÜHENDİSLER İÇİN",
       "engineerTitle": "Klinik içgörüyle geliştirin.",
       "engineerBody": "Fikrinizi paylaşın veya çözümünüzü birlikte geliştirecek doğru sağlık ortağını bulun.",
@@ -60,30 +61,28 @@
       "clinicianBody": "Gerçek klinik ihtiyaçlar ve yenilikler için mühendislerle iş birliği yapın."
     },
     "trust": {
-      "euHosted": "AB'de barındırılır & GDPR uyumlu",
-      "auditTrail": "Değiştirilemez denetim kaydı",
+      "euHosted": "Tasarımdan itibaren gizlilik",
+      "auditTrail": "Değiştirilmeye dayanıklı işlem kayıtları",
       "zeroPatientData": "Sıfır hasta verisi",
-      "europeanInstitutions": "Avrupa kurumları için geliştirildi",
+      "europeanInstitutions": "Avrupa üniversiteleriyle geliştirildi",
       "gdprNative": "GDPR uyumlu",
-      "body": "Tıp-mühendislik iş birliği mi planlıyorsunuz? Her etkileşim e-posta doğrulaması, 24 aylık değiştirilemez denetim kaydı ve sıfır hasta verisi politikasıyla güvence altındadır. Dosya yükleme yok. Belirsizlik yok. Madde 6 ve 15-22 kapsamındaki her hak profilinizden tek tıkla kullanılabilir."
+      "body": "Tıp-mühendislik iş birliği mi planlıyorsunuz? Her etkileşim e-posta doğrulaması, 12 aylık değiştirilemez denetim kaydı ve sıfır hasta verisi politikasıyla güvence altındadır. Dosya yükleme yok. Belirsizlik yok. Madde 6 ve 15-22 kapsamındaki her hak profilinizden tek tıkla kullanılabilir."
     },
     "platform": {
       "eyebrow": "Avrupa için geliştirildi.",
-      "titleLine1": "Avrupa kurumları için tasarlandı.",
-      "titleLine2": "Sınırlar ötesinde güvenilir.",
-      "body": "HealthAI gizlilik, uyumluluk ve iş birliği için Avrupa öncelikli bir yaklaşımla geliştirildi. Tek platform. Birçok ülke. Ortak standartlar.",
+      "titleLine1": "Avrupa üniversiteleriyle tasarlandı.",
+      "titleLine2": "Sınırların ötesine açık.",
+      "body": "HealthAI, Erasmus+ HEALTH-AI konsorsiyumu tarafından geliştirilmektedir. Kişisel veriler GDPR’a ve Türkiye’deki kullanıcılar için KVKK’ya uygun olarak işlenir.",
       "mapAlt": "Avrupa iş birliği ağı haritası",
-      "standardsLine1": "Avrupa standartları.",
-      "standardsLine2": "Küresel etki.",
       "standardsDesc": "Güvenli, etik ve uyumlu iş birliği yoluyla sağlıkta yeniliği destekliyoruz.",
       "features": {
         "gdpr": {
-          "title": "Tasarımı gereği GDPR uyumlu",
-          "desc": "Gizlilik, güvenlik ve veri egemenliği merkezdedir."
+          "title": "Tasarımdan itibaren gizlilik",
+          "desc": "Yalnızca eşleştirme için gerekenleri topluyoruz. Hasta verisi yok, dosya yükleme yok, görüşme kaydı yok."
         },
         "institutions": {
-          "title": "Avrupa kurumları için geliştirildi",
-          "desc": "AB düzenlemeleri, etik ilkeler ve araştırma standartlarıyla uyumludur."
+          "title": "Üniversiteler tarafından yürütülür",
+          "desc": "HEALTH-AI konsorsiyumunun ortak üniversiteleri tarafından işletilir."
         },
         "crossBorder": {
           "title": "Sınır ötesi iş birliği",
@@ -108,16 +107,16 @@
     "structured": {
       "titleLine1": "Yapılandırılmış",
       "titleLine2": "iş birliği.",
-      "paragraph1": "Tıp-mühendislik ortaklıklarının hukuki belirsizlik, muğlak kapsam ve yanlış tanışıklıklar yüzünden tıkanabildiğini biliyoruz. Protokolümüz ilk görüşmeyi kolaylaştırmak ve el sıkışmayı meşru kılmak için tasarlandı.",
-      "paragraph2": "Platformu ortak zemin olarak düşünün: ortak bir dil, ortak bir NDA, ortak bir kayıt — böylece her toplantı kayıt altında başlar.",
+      "paragraph1": "Klinisyenler ile mühendisler arasındaki ortaklıklar çoğu zaman belirsiz kapsam, gizlilik kaygıları ya da yanlış tanıştırma yüzünden tıkanır. HealthAI ilk teması basit ve önceden üzerinde anlaşılmış hale getirir.",
+      "paragraph2": "İki taraf da aynı ilan biçimini kullanır ve iletişim bilgileri paylaşılmadan önce aynı karşılıklı gizlilik taahhüdünü kabul eder. Görüşmeler platform dışında yapılır.",
       "directoryMatching": "Dizin ve Eşleştirme",
-      "institutionalVerification": "Doğrulanmış Hesaplar",
+      "institutionalVerification": "E-postası doğrulanmış hesaplar",
       "ndaMeetingFlow": "NDA ve Toplantı Süreci",
       "directoryMatchingDesc": "Klinisyenler ve mühendisler kısa, yapılandırılmış ilanlar yayınlar: sağlık alanı, aranan uzmanlık, projenin aşaması ve beklenen katkı düzeyi. Dizin ilanları profilinize ne kadar uyduğuna göre sıralar; böylece ortaklar tesadüfle ya da kişisel çevreyle değil, bilinçli olarak bulunur.",
       "institutionalVerificationDesc": "Her hesap doğrulanmış bir e-posta adresiyle başlar ve rolünü ve kurumunu belirtir; böylece ilk toplantıdan önce kiminle konuştuğunuzu bilirsiniz.",
       "ndaMeetingFlowDesc": "İlgi kısa bir mesajla başlar. İlan sahibi zaman önerir, karşı taraf birini seçer ve kendi Zoom ya da Teams hesabınızda görüşürsünüz. İki taraf da ilerlemeye karar verene kadar fikirler genel düzeyde kalır; bir işbirliği kurulduğunda ilan \"Ortak Bulundu\" olarak kapanır.",
       "questionsPrompt": "Platform hakkında sorularınız mı var?",
-      "readPolicy": "Politikayı oku →"
+      "contactUs": "Bize ulaşın →"
     },
     "upcoming": {
       "titleLine1": "Yakında",
@@ -131,12 +130,12 @@
       "multiSiteDesc": "Dizin içindeki birden fazla kurum arasında katılımcı toplama ve protokol incelemelerini koordine edin."
     },
     "tour": {
-      "eyebrow": "03 · Nasıl çalışır",
+      "eyebrow": "Nasıl çalışır",
       "headingLine1": "Gerçek bir",
       "headingLine2": "kullanım kılavuzu.",
       "subtitle": "Her adım, HealthAI'deki gerçek bir ekrana karşılık gelir; profil kurulumundan AI destekli göz atmaya, toplantı kararlarından bildirimlere kadar.",
       "stepCounter": "Adım {{num}} / 0{{total}}",
-      "visual": {"clinicianProfile":"Klinisyen profili","institutionVerified":"Kurum doğrulandı","matchBasis":"Eşleşme ölçütü","matchBasisDesc":"Uzmanlık, konum, rol ve iş birliği hedefleri.","draftPost":"Taslak · yeni ilan","bestMatch":"YZ en iyi eşleşme","page":"Sayfa 1 / 3","matchScore":"%{{score}} eşleşme","inSync":"Filtreler, sıralama ve sayfalama birlikte çalışır.","ndaStep":"Adım 01 · NDA","ndaInline":"Tek sayfalık NDA, sayfada onaylanır.","pendingReview":"İnceleme bekliyor","accept":"Kabul et","complete":"Tamamla","followThread":"Süreci takip edin.","requestAccepted":"Toplantı talebi kabul edildi","newMatch":"Yeni bir YZ eşleşmesi var","exportReady":"Profil dışa aktarımı hazır"},
+      "visual": {"clinicianProfile":"Klinisyen profili","institutionVerified":"E-posta doğrulandı","matchBasis":"Eşleşme ölçütü","matchBasisDesc":"Uzmanlık, konum, rol ve iş birliği hedefleri.","draftPost":"Taslak · yeni ilan","bestMatch":"YZ en iyi eşleşme","page":"Sayfa 1 / 3","matchScore":"%{{score}} eşleşme","inSync":"Filtreler, sıralama ve sayfalama birlikte çalışır.","ndaStep":"Adım 01 · NDA","ndaInline":"Tek sayfalık NDA, sayfada onaylanır.","pendingReview":"İnceleme bekliyor","accept":"Kabul et","complete":"Tamamla","followThread":"Süreci takip edin.","requestAccepted":"Toplantı talebi kabul edildi","newMatch":"Yeni bir YZ eşleşmesi var","exportReady":"Profil dışa aktarımı hazır"},
       "jumpToStep": "{{num}}. adıma atla: {{name}}",
       "previousStep": "Önceki adım",
       "nextStep": "Sonraki adım",
@@ -150,7 +149,7 @@
           "desc": "Rolünüzü, kurumunuzu, şehir ve ülkenizi, uzmanlığınızı ve iş birliği ilgi alanlarınızı tamamlayın. Bu alanlar, Proje Bul'te görülen profil eşleşme puanını besler.",
           "screen": "Profil",
           "routeLabel": "Profili aç",
-          "checkpoints": ["E-postanızı doğrulayın", "Şehir ve ülke ekleyin", "Uzmanlık ve ilgi alanlarını seçin"]
+          "checkpoints": ["Rolünüzü seçin: Mühendis veya Sağlık Profesyoneli", "E-postanızı doğrulayın", "Şehir ve ülke ekleyin", "Uzmanlık ve ilgi alanlarını seçin"]
         },
         "browse": {
           "name": "Keşfet",
@@ -220,7 +219,7 @@
       "title": "Hesap oluştur",
       "subtitle": "HealthAI ortak yaratım platformuna katılın",
       "name": "Ad Soyad",
-      "email": "E-posta (kurumsal adres önerilir)",
+      "email": "Kurumsal e-posta adresi",
       "password": "Şifre",
       "confirm": "Şifreyi onayla",
       "role": "Ben bir",
@@ -579,7 +578,9 @@
       "messages": "Sohbet mesajları",
       "messagesDesc": "Aktif toplantı görüşmelerindeki yeni mesajlar",
       "weeklyDigest": "Haftalık e-posta özeti",
-      "weeklyDigestDesc": "Uzmanlığınıza uygun yeni gönderiler, yaklaşan toplantılar ve okunmamış mesajların haftalık özetini alın"
+      "weeklyDigestDesc": "Uzmanlığınıza uygun yeni gönderiler, yaklaşan toplantılar ve okunmamış mesajların haftalık özetini alın",
+      "checkIns": "İşbirliği değerlendirmeleri",
+      "checkInsDesc": "Partner Found’dan dört hafta sonra işbirliğinin nasıl gittiğini sormak için bir hatırlatma"
     },
     "password": {
       "title": "Şifreyi değiştir",
@@ -603,7 +604,7 @@
       "deleteDesc": "Hesabınızı ve tüm ilişkili verileri kalıcı olarak silin.",
       "deleteBtn": "Hesabı sil",
       "gdpr17": "KVKK / GDPR Md. 17 - Silinme hakkı",
-      "retentionNote": "Tüm veriler şifrelenmiş olarak saklanır. Hesabınızla ilgili denetim kayıtları, gizlilik politikamız gereği hesap silinse bile 24 ay saklanır."
+      "retentionNote": "Tüm veriler şifrelenmiş olarak saklanır. Hesabınızla ilgili denetim kayıtları, gizlilik politikamız gereği hesap silinse bile 12 ay saklanır."
     },
     "help": {
       "title": "Yardıma mı ihtiyacınız var?",
@@ -630,7 +631,7 @@
     "deleteModal": {
       "badge": "Tehlikeli bölge",
       "title": "Hesabınız silinsin mi?",
-      "body": "Bu işlem geri alınamaz. Profiliniz, ilanlarınız ve bildirimleriniz kalıcı olarak silinir. Denetim kayıtları gizlilik politikamız gereği 24 ay saklanır.",
+      "body": "Bu işlem geri alınamaz. Profiliniz, ilanlarınız ve bildirimleriniz kalıcı olarak silinir. Denetim kayıtları gizlilik politikamız gereği 12 ay saklanır.",
       "passwordPlaceholder": "Mevcut şifrenizle onaylayın",
       "deleting": "Siliniyor…",
       "failed": "Hesap silinemedi."
@@ -1047,6 +1048,10 @@
     "comment_reply": {
       "title": "Yorumunuza yanıt geldi",
       "body": "{{actorName}}, \"{{postTitle}}\" ilanındaki yorumunuza yanıt verdi."
+    },
+    "feedback_reminder": {
+      "title": "İşbirliğiniz nasıl gidiyor?",
+      "body": "“{{postTitle}}” için kısa bir geri bildirim formu sizi bekliyor."
     }
   },
   "messagesPage": {
@@ -1139,14 +1144,16 @@
       "verification": "Doğrulama Kuyruğu",
       "posts": "İlanlar",
       "logs": "Aktivite Kayıtları",
-      "meetings": "Toplantılar"
+      "meetings": "Toplantılar",
+      "feedback": "Geri bildirim"
     },
     "tabsShort": {
       "overview": "Genel Bakış",
       "users": "Kullanıcılar",
       "verification": "Doğrula",
       "posts": "İlanlar",
-      "logs": "Kayıtlar"
+      "logs": "Kayıtlar",
+      "feedback": "Geri bildirim"
     },
     "sidebar": {
       "security": "Güvenlik",
@@ -1253,7 +1260,7 @@
     },
     "logs": {
       "title": "Aktivite Kayıtları",
-      "subtitle": "Değiştirilemez · 24 ay saklanır",
+      "subtitle": "Değiştirilemez · 12 ay saklanır",
       "allActions": "Tüm işlemler",
       "allResults": "Tüm sonuçlar",
       "success": "Başarılı",
@@ -1270,7 +1277,38 @@
         "result": "Sonuç",
         "ip": "IP"
       },
-      "footerNotice": "Kayıtlar değiştirilemez · Silme yapılamaz · 24 ay saklanır"
+      "footerNotice": "Kayıtlar değiştirilemez · Silme yapılamaz · 12 ay saklanır"
+    },
+    "feedback": {
+      "title": "İşbirliği geri bildirimleri",
+      "subtitle": "İlanı Partner Found olarak işaretlenen kişilerin değerlendirmeleri. Hikâyeler sayfasında gösterilecek yorumları onaylayın.",
+      "count_one": "{{count}} cevap",
+      "count_other": "{{count}} cevap",
+      "empty": "Henüz geri bildirim yok.",
+      "deletedPost": "Silinmiş ilan",
+      "deletedUser": "Silinmiş kullanıcı",
+      "unknownPartner": "partner belirtilmemiş",
+      "byLine": "{{name}} ({{role}}) → {{counterpart}}",
+      "respondent": {
+        "owner": "ilan sahibi",
+        "partner": "partner"
+      },
+      "rating": "Puan",
+      "story": {
+        "pending": "Yayında değil",
+        "approved": "Hikâyelerde",
+        "rejected": "Reddedildi"
+      },
+      "noComment": "Yayınlanacak yorum yok.",
+      "noConsent": "Hikâye olarak paylaşmayı kabul etmedi.",
+      "waitingCounterpart": "Diğer kişi henüz onaylamadı.",
+      "bothAgreed": "İki taraf da hikâyeyi onayladı.",
+      "approve": "Yayınla",
+      "reject": "Reddet",
+      "unpublish": "Yayından kaldır",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "decideFailed": "Hikâye güncellenemedi."
     }
   },
   "common": {
@@ -1333,7 +1371,7 @@
       "nameMin": "Ad Soyad en az 2 karakter olmalı",
       "firstNameMin": "Ad en az 2 karakter olmalı",
       "lastNameMin": "Soyad en az 2 karakter olmalı",
-      "institutionalOnly": "Yalnızca kurumsal .edu veya .gov e-posta adresleri kabul edilir. Kişisel e-posta sağlayıcılarına izin verilmez.",
+      "institutionalOnly": "Kişisel e-posta adresleri (Gmail, Outlook, Yahoo vb.) kabul edilmez. Lütfen üniversitenizin veya kurumunuzun adresini kullanın.",
       "passwordMin8": "Şifre en az 8 karakter olmalı",
       "confirmRequired": "Lütfen şifrenizi onaylayın",
       "roleRequired": "Lütfen bir rol seçin",
@@ -1409,7 +1447,13 @@
     "confirmTitle": "Bu ilan “Ortak bulundu” olarak işaretlensin mi?",
     "confirmBody": "“{{title}}” artık toplantı talebi almayacak ve yanıt bekleyen talepler kapatılacak. Zamanı kesinleşmiş görüşmeler takvimde kalır.",
     "confirmUndo": "Fikriniz değişirse ilanı daha sonra kendi sayfasından yeniden açabilirsiniz.",
-    "confirm": "Evet, ortak bulundu"
+    "confirm": "Evet, ortak bulundu",
+    "choose": "Kiminle ortak oldunuz?",
+    "chooseHint": "Bu ilan üzerinden görüştüğünüz kişiler. Onlardan da geri bildirim istenecek.",
+    "other": "Başka biri",
+    "otherHint": "Platformda değil ya da bu ilan üzerinden görüşmediniz.",
+    "otherName": "Adı (isteğe bağlı)",
+    "noCandidates": "Bu ilanda henüz onaylanmış bir görüşme yok. “Başka biri”ni seçin."
   },
   "postDetail": {
     "publishing": "Yayınlanıyor…",
@@ -1515,10 +1559,11 @@
     "forClinicians": "Klinisyenler için",
     "forEngineers": "Mühendisler için",
     "contactTeam": "Ekiple iletişime geç",
-    "copyright": "Telif hakkı",
-    "institutionalOnly": "Her hesap e-posta adresini doğrular. Kurumsal adres önerilir.",
+    "copyright": "© 2026 Çankaya Üniversitesi",
+    "institutionalOnly": "Her hesap kurumsal bir e-posta adresiyle doğrulanır.",
     "noUploads": "Dosya yükleme yok. Hasta verisi yok. İstisna yok.",
-    "builtByTeam": "Avrupa'da geliştirildi · HealthAI Ekibi"
+    "builtByTeam": "Avrupa'da geliştirildi · HealthAI Ekibi",
+    "kvkkNotice": "KVKK Aydınlatma Metni"
   },
   "cookieBanner": {
     "label": "Çerez onayı",
@@ -1553,7 +1598,7 @@
     "incorrectPassword": "Şifre hatalı.",
     "sessionExpired": "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.",
     "emailDomainInvalid": "Bu e-posta alan adı bulunamadı. Lütfen adreste yazım hatası olup olmadığını kontrol edin.",
-    "institutionalOnly": "Yalnızca kurumsal .edu veya .gov e-posta adresleriyle kayıt olunabilir.",
+    "institutionalOnly": "Kişisel e-posta adresleri (Gmail, Outlook, Yahoo vb.) kabul edilmez. Lütfen üniversitenizin veya kurumunuzun adresini kullanın.",
     "nameMin": "Ad en az 2 karakter olmalıdır.",
     "forbidden": "Bu işlem için yetkiniz yok.",
     "userNotFound": "Kullanıcı bulunamadı.",
@@ -1681,72 +1726,109 @@
     "badge": "Gizlilik politikası",
     "titleLine1": "Gizlilik",
     "titleLine2": "politikası",
-    "gdprBadge": "GDPR hakları hakkında bilgi",
-    "lastUpdated": "Son güncelleme · 7 Kasım 2026",
     "bindingNote": "Bu çeviri kolaylık amacıyla sunulmuştur. Bağlayıcı olan, bu politikanın İngilizce metnidir.",
-    "who": {
-      "title": "Biz kimiz",
-      "body": "HEALTH AI Ortak Üretim Platformu, Avrupa genelinde mühendisleri ve sağlık profesyonellerini yapılandırılmış araştırma işbirliği için bir araya getirir.",
-      "contact": "İletişim:"
-    },
-    "collect": {
-      "title": "Topladığımız veriler",
-      "accountLabel": "Hesap verileri:",
-      "account": "Ad soyad, e-posta adresi (kurumsal adres önerilir), rol, kurum, şehir, ülke, biyografi, uzmanlık etiketleri.",
-      "activityLabel": "Etkinlik verileri:",
-      "activity": "Oluşturulan / düzenlenen ilanlar, gönderilen / alınan toplantı istekleri, giriş kayıtları.",
-      "securityLabel": "Güvenlik kayıtları:",
-      "security": "IP adresi (giriş kayıtları), başarısız giriş denemeleri, istek limiti aşımları. 24 ay saklanır.",
-      "sessionLabel": "Oturum verileri:",
-      "session": "Oturum anahtarı tarayıcının oturum depolamasında, “Beni hatırla” seçildiğinde ise tarayıcının kalıcı depolamasında saklanır. Uygulama, 30 dakika işlem yapılmadığında kullanıcının oturumunu kapatır.",
-      "notCollected": "Hasta verisi, klinik kayıt veya şirkete ait fikri mülkiyet <b>toplamıyoruz</b>. Bu platformda dosya yüklemek yasaktır."
-    },
-    "legal": {
-      "title": "Hukuki dayanak (GDPR Md. 6)",
-      "contractLabel": "Sözleşmenin ifası —",
-      "contract": "hizmeti sunmak için işlenen hesap ve işbirliği verileri.",
-      "interestLabel": "Meşru menfaat —",
-      "interest": "platformun bütünlüğünü korumak için güvenlik kayıtları ve istek limitleri.",
-      "consentLabel": "Açık rıza —",
-      "consent": "zorunlu olmayan çerezler (banner üzerinden kabul edilir)."
-    },
-    "retention": {
-      "title": "Saklama süreleri",
-      "accountPosts": "Hesap ve ilanlar",
-      "whileActive": "Hesap aktif olduğu sürece",
-      "securityLogs": "Güvenlik kayıtları",
-      "months24": "24 ay",
-      "session": "Oturum",
-      "inMemory": "Bellekte",
-      "tamper": "Güvenlik kayıtları değiştirilemez; elle silinmelerine izin verilmez."
-    },
-    "rights": {
-      "title": "Haklarınız (GDPR Md. 15–22)",
-      "accessLabel": "Erişim (Md. 15):",
-      "access": "Profilinizi ve ilanlarınızı platformda görüntüleyin.",
-      "portabilityLabel": "Taşınabilirlik (Md. 20):",
-      "portability": "Verilerinizi Profil → Verilerimi dışa aktar üzerinden JSON olarak indirin.",
-      "erasureLabel": "Silme (Md. 17):",
-      "erasure": "Hesabınızı Profil → Hesabı sil üzerinden silin. Güvenlik kayıtları, saklama politikası gereği silinemez.",
-      "rectificationLabel": "Düzeltme (Md. 16):",
-      "rectification": "Profilinizi istediğiniz zaman düzenleyin.",
-      "objectionLabel": "İtiraz (Md. 21):",
-      "objection": "Verilerinizin işlenmesine itiraz etmek için <mono>{{email}}</mono> adresine yazın."
-    },
-    "cookies": {
-      "title": "Çerezler",
-      "essential": "Yalnızca oturum güvenliği için gereken <b>zorunlu çerezleri</b> kullanıyoruz. Analiz, reklam veya üçüncü taraf takip çerezi kullanılmaz.",
-      "choose": "Çerezleri açıkça sınırlamak için çerez onay banner'ında <pill>Yalnızca zorunlu</pill> seçeneğini seçebilirsiniz."
-    },
-    "transfers": {
-      "title": "Veri aktarımları",
-      "processing": "Hizmeti sunmak için hesap, profil, ilan, toplantı, mesaj, bildirim ve güvenlik kaydı verileri platformun sunucu altyapısında işlenir. Bu veriler kullanıcının tarayıcı oturumuyla sınırlı değildir.",
-      "hosting": "Barındırma konumu ve hizmet sağlayıcılar kuruluma göre değişebilir. Mevcut barındırma düzeni veya veri işleme hakkındaki sorularınız için <mono>{{email}}</mono> adresine yazın."
-    },
-    "contact": {
-      "kicker": "İletişim ve şikayetler",
-      "title": "Bize her zaman ulaşabilirsiniz.",
-      "body": "E-posta: <mail>{{email}}</mail>. Ülkenizdeki veri koruma otoritesine şikayette bulunma hakkına sahipsiniz."
+    "gdprBadge": "GDPR · KVKK aydınlatma metni",
+    "lastUpdated": "Son güncelleme · 8 Ara 2026",
+    "intro": "Bu politika, GDPR’ın 13. ve 14. maddeleri ile KVKK’nın 10. maddesi kapsamındaki aydınlatma metnimizdir.",
+    "sections": {
+      "controller": {
+        "title": "Veri sorumlusu",
+        "paragraphs": [
+          "Veri sorumlusu Çankaya Üniversitesi’dir: Eskişehir Yolu 29. Km, Yukarıyurtçu Mahallesi, Mimar Sinan Caddesi No:4, 06815 Etimesgut/Ankara, Türkiye."
+        ]
+      },
+      "collect": {
+        "title": "Hangi verileri topluyoruz",
+        "items": [
+          "kurumsal e-posta adresi, ad, rol ve kurum",
+          "uzmanlık alanı, şehir ve ülke",
+          "ilanlarınız, görüşme talepleriniz ve önerdiğiniz görüşme zamanları",
+          "bir eşleşmeden sonraki kısa değerlendirmelere verdiğiniz cevaplar",
+          "teknik kayıtlar: güvenlik amacıyla tutulan zaman, işlem ve IP adresi"
+        ]
+      },
+      "notCollected": {
+        "title": "Hangi verileri toplamıyoruz",
+        "paragraphs": [
+          "Hasta verileri, sağlık verileri, dosyalar, görüşme içerikleri ve ödeme bilgileri."
+        ]
+      },
+      "purposes": {
+        "title": "Verileri neden ve hangi hukuki sebeple kullanıyoruz",
+        "table": {
+          "purpose": "Amaç",
+          "gdpr": "GDPR hukuki sebebi",
+          "kvkk": "KVKK hukuki sebebi"
+        },
+        "rows": {
+          "account": {
+            "purpose": "Hesabınızı yürütmek ve ilanlarınızı diğer kullanıcılara göstermek",
+            "gdpr": "Md. 6(1)(b), sözleşme",
+            "kvkk": "Md. 5(2)(c), sözleşme"
+          },
+          "security": {
+            "purpose": "Güvenlik, kötüye kullanımın önlenmesi, denetim kayıtları",
+            "gdpr": "Md. 6(1)(f), meşru menfaat",
+            "kvkk": "Md. 5(2)(f), meşru menfaat"
+          },
+          "legal": {
+            "purpose": "Hukuki yükümlülüklerin yerine getirilmesi",
+            "gdpr": "Md. 6(1)(c), hukuki yükümlülük",
+            "kvkk": "Md. 5(2)(ç), hukuki yükümlülük"
+          },
+          "statistics": {
+            "purpose": "Değerlendirmelerden anonim platform istatistikleri",
+            "gdpr": "Md. 6(1)(f), meşru menfaat",
+            "kvkk": "Md. 5(2)(f), meşru menfaat"
+          }
+        },
+        "after": [
+          "Bu verileri elektronik ortamda, doldurduğunuz formlar ve platformda yaptığınız işlemler aracılığıyla topluyoruz. Verileri reklam amacıyla kullanmıyor ve satmıyoruz."
+        ]
+      },
+      "sharing": {
+        "title": "Verileri kimler görebilir",
+        "paragraphs": [
+          "Oturum açmış diğer kullanıcılar adınızı, rolünüzü, kurumunuzu, uzmanlığınızı, şehrinizi, ülkenizi ve ilanlarınızı görür. E-posta adresiniz yalnızca iki taraf da bir görüşme talebini kabul ettikten sonra paylaşılır. HEALTH-AI projesinin ortak üniversitelerindeki yöneticiler, destek ve güvenlik amacıyla hesap verilerini görebilir. Barındırma hizmeti sağlayıcımız verileri yazılı bir sözleşme kapsamında bizim adımıza işler. Verileri yetkili makamlarla yalnızca kanunen zorunlu olduğunda paylaşırız."
+        ]
+      },
+      "storage": {
+        "title": "Veriler nerede saklanır",
+        "paragraphs": [
+          "Çankaya Üniversitesi tarafından işletilen, Türkiye’deki sunucularda. AB veya AEA’da yaşıyorsanız, kayıt olduğunuzda verileriniz Türkiye’de bize aktarılır. Türkiye hakkında bir AB yeterlilik kararı bulunmamaktadır; verilerinizi bu politikada açıklandığı şekilde koruruz. Türkiye dışındaki ortak üniversitelerdeki yöneticiler, destek ve güvenlik amacıyla hesap verilerini görebilir. Bu aktarımlar KVKK’nın 9. maddesine uygun olarak ve üniversiteler arasındaki standart sözleşmelerle yapılır."
+        ]
+      },
+      "retention": {
+        "title": "Verileri ne kadar süre saklıyoruz",
+        "paragraphs": [
+          "Hesap verileri: hesabınız açık olduğu sürece saklanır; hesabınızı kapattıktan sonra veya 12 ay boyunca oturum açılmadığında 30 gün içinde silinir. Kayıtlar: 12 ay. Anonim istatistikler kimseyi tanımlamadığı için daha uzun süre saklanabilir."
+        ]
+      },
+      "rights": {
+        "title": "Haklarınız",
+        "paragraphs": [
+          "Verilerinizi görmeyi, düzeltilmesini, silinmesini veya dışa aktarılmasını, işlenmesinin kısıtlanmasını isteyebilir ya da işlenmesine itiraz edebilirsiniz. KVKK’nın 11. maddesi uyarınca ayrıca verilerinizin hangi üçüncü kişilere aktarıldığını öğrenmeyi ve kanuna aykırı işleme nedeniyle zararın giderilmesini talep edebilirsiniz. <mail>{{email}}</mail> adresine yazın. 30 gün içinde cevap veririz.",
+          "Veri koruma otoritesine de şikâyette bulunabilirsiniz: AB veya AEA’da ülkenizin otoritesine; Türkiye’de ise önce bize başvurduktan sonra Kişisel Verileri Koruma Kurulu’na."
+        ]
+      },
+      "security": {
+        "title": "Güvenlik",
+        "paragraphs": [
+          "Şifreli bağlantılar, özetlenmiş (hash) parolalar, otomatik oturum kapatma, role göre yönetici erişimi ve erişim kayıtları."
+        ]
+      },
+      "cookies": {
+        "title": "Çerezler",
+        "paragraphs": [
+          "Yalnızca oturumunuzu açık tutmak için gerekli çerezler. Reklam veya takip çerezi yok."
+        ]
+      },
+      "changes": {
+        "title": "Değişiklikler",
+        "paragraphs": [
+          "Önemli değişiklikleri, yürürlüğe girmeden en az 15 gün önce kayıtlı kullanıcılara bildiririz."
+        ]
+      }
     }
   },
   "pdf": {
@@ -1755,5 +1837,126 @@
     "generatedBy": "HEALTH AI Ortak Üretim Platformu tarafından oluşturuldu",
     "aiFooter": "Yapay zekâ ile oluşturulmuş özet — HEALTH AI Ortak Üretim Platformu",
     "summaryTitle": "Toplantı özeti: {{title}}"
+  },
+  "feedback": {
+    "give": "Geri bildirim ver",
+    "edit": "Geri bildirimi düzenle",
+    "eyebrow": "İşbirliği değerlendirmesi",
+    "matchedWith": "{{name}} ile eşleştiniz.",
+    "private": "Cevaplarınızı yalnızca siz ve platform ekibi görebilir.",
+    "q1": "1. İlk görüşmeniz gerçekleşti mi?",
+    "q2": "2. Bir işbirliği oluştu mu?",
+    "q3": "3. Eşleşme ne kadar faydalıydı?",
+    "optional": "(isteğe bağlı)",
+    "meeting": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "scheduled": "Planlandı"
+    },
+    "collaboration": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "discussing": "Hâlâ görüşüyoruz"
+    },
+    "stars_one": "5 üzerinden {{count}} yıldız",
+    "stars_other": "5 üzerinden {{count}} yıldız",
+    "comment": "Yorum",
+    "commentHint": "(isteğe bağlı, {{max}} karakter)",
+    "commentPlaceholder": "Ne işe yaradı, ne yaramadı?",
+    "consent": "Yorumum anonim bir işbirliği hikâyesi olarak gösterilebilir. Yalnızca diğer katılımcı da onaylarsa yayınlanır.",
+    "consentUnavailable": "Hikâyeler iki tarafın da onayını gerektirdiğinden, platform dışından biriyle kurulan işbirliği gizli kalır.",
+    "turnOff": "Değerlendirme hatırlatmalarını profil ayarlarınızdan kapatabilirsiniz.",
+    "skip": "Atla",
+    "submit": "Gönder",
+    "saving": "Kaydediliyor…",
+    "required": "Göndermek için ilk iki soruyu cevaplayın.",
+    "saveFailed": "Geri bildiriminiz kaydedilemedi. Lütfen tekrar deneyin.",
+    "thanksTitle": "Geri bildiriminiz için teşekkürler.",
+    "thanksBody": "Cevaplarınız kaydedildi. İstediğiniz zaman ilan sayfasından değiştirebilirsiniz."
+  },
+  "stories": {
+    "title": "İşbirliği hikâyeleri",
+    "intro": "Üyelerin burada başlattıkları işbirlikleri hakkında söyledikleri.",
+    "consentNote": "Anonim · yalnızca iki tarafın da onayıyla yayınlanır",
+    "loadFailed": "Hikâyeler yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+    "emptyTitle": "Henüz hikâye yok",
+    "emptyBody": "Bir işbirliğindeki iki kişi de paylaşmayı kabul ettiğinde hikâyeler burada görünür."
+  },
+  "termsPage": {
+    "badge": "Kullanım koşulları",
+    "titleLine1": "Kullanım",
+    "titleLine2": "koşulları",
+    "bindingNote": "Bu çeviri kolaylık amacıyla sunulmuştur. Bağlayıcı olan, bu koşulların İngilizce metnidir.",
+    "sections": {
+      "platform": {
+        "title": "Platform",
+        "paragraphs": [
+          "HealthAI, sağlık profesyonellerinin ve mühendislerin sağlık teknolojisi projeleri için ortak bulduğu bir platformdur. Erasmus+ HEALTH-AI projesi kapsamında Çankaya Üniversitesi (Ankara, Türkiye; “biz”) tarafından geliştirilmekte ve işletilmektedir. HealthAI yalnızca ilk teması destekler. İlk görüşmeden sonraki tüm çalışmalar platform dışında yürütülür."
+        ]
+      },
+      "joining": {
+        "title": "Kimler katılabilir",
+        "paragraphs": [
+          "En az 18 yaşında olmalı ve bir üniversitenin veya benzeri bir kurumun kurumsal e-posta adresiyle kayıt olmalısınız. Tek bir rol seçersiniz: Mühendis veya Sağlık Profesyoneli. Kendiniz hakkında doğru bilgi vermeniz gerekir."
+        ]
+      },
+      "account": {
+        "title": "Hesabınız",
+        "paragraphs": [
+          "Parolanızı gizli tutun. Hesabınız üzerinden yapılan işlemlerden siz sorumlusunuz. Hesabınızı istediğiniz zaman ayarlarınızdan kapatabilirsiniz."
+        ]
+      },
+      "posting": {
+        "title": "Paylaştıklarınız",
+        "paragraphs": [
+          "Paylaştıklarınızdan ve kendi fikirlerinizi ve fikri mülkiyetinizi korumaktan siz sorumlusunuz. Şunları paylaşmayın:"
+        ],
+        "items": [
+          "hasta verileri veya bir kişiye ait herhangi bir sağlık verisi",
+          "gizli teknik ayrıntılar, ticari sırlar veya korunmamış buluşlar",
+          "yanlış, saldırgan veya hukuka aykırı içerik ya da reklam"
+        ],
+        "after": [
+          "Platform dosya yüklemeyi kabul etmez. Bu kuralları ihlal eden ilanları kaldırabiliriz."
+        ]
+      },
+      "meetings": {
+        "title": "Görüşmeler",
+        "paragraphs": [
+          "İletişim bilgileri paylaşılmadan önce iki kullanıcı da karşılıklı bir gizlilik taahhüdünü (Bölüm C) kabul eder. Görüşmeler platform dışında yapılır. Bu görüşmelerin tarafı değiliz ve içeriklerine dair kayıt tutmayız."
+        ]
+      },
+      "notDo": {
+        "title": "Yapmadıklarımız",
+        "paragraphs": [
+          "Tıbbi, hukuki, mali veya yatırım tavsiyesi vermeyiz. Bir ilanın HealthAI’da yer alması, kişiyi, projeyi veya ürünü onayladığımız, kontrol ettiğimiz ya da önerdiğimiz anlamına gelmez. CE işareti gibi mevzuat onaylarını doğrulamayız. Kullanıcılar arasındaki sözleşmeleri veya ödemeleri yönetmeyiz."
+        ]
+      },
+      "responsibility": {
+        "title": "Sorumluluk",
+        "paragraphs": [
+          "Kullanıcılar kendi sorumlulukları altında karar verir ve hareket eder. Kanunun izin verdiği ölçüde, kullanıcıların paylaştığı içerikten, bir işbirliğinin sonuçlarından veya kullanıcılar arasındaki kayıplardan sorumlu değiliz. Bu metindeki hiçbir hüküm, kanunen sınırlandırılamayan sorumluluğu sınırlamaz."
+        ]
+      },
+      "suspension": {
+        "title": "Hesabın askıya alınması",
+        "paragraphs": [
+          "Bu koşulları ihlal eden bir hesabı askıya alabiliriz. <mail>{{email}}</mail> adresine yazarak itiraz edebilirsiniz."
+        ]
+      },
+      "changes": {
+        "title": "Değişiklikler",
+        "paragraphs": [
+          "Önemli değişiklikleri, yürürlüğe girmeden en az 15 gün önce kayıtlı kullanıcılara bildiririz."
+        ]
+      },
+      "law": {
+        "title": "Uygulanacak hukuk",
+        "paragraphs": [
+          "Bu koşullar Türkiye hukukuna tabidir. Bu, kendi ülkenizde sahip olduğunuz tüketici haklarını ortadan kaldırmaz."
+        ]
+      }
+    },
+    "lastUpdated": "Son güncelleme · 8 Ara 2026"
   }
 }

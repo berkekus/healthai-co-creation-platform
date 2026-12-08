@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import TranslateButton from '../../components/ui/TranslateButton'
 import CommentsSection from '../../components/posts/CommentsSection'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
+import PartnerFoundDialog from '../../components/posts/PartnerFoundDialog'
+import GiveFeedbackButton from '../../components/posts/GiveFeedbackButton'
 import { exportPostToPdf } from '../../utils/pdfExport'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
@@ -66,6 +68,8 @@ export default function PostDetailPage() {
   )
   const [publishing, setPublishing] = useState(false)
   const [publishError, setPublishError] = useState<string | null>(null)
+  // The four-week reminder links to /posts/:id?feedback=1 and opens the check-in.
+  const openFeedback = new URLSearchParams(location.search).get('feedback') === '1'
 
   // Drop the notice from history so a reload does not announce it again.
   useEffect(() => {
@@ -335,6 +339,9 @@ export default function PostDetailPage() {
                       {canEdit && <button onClick={() => navigate(postEdit(post.id))} className="h-[46px] rounded-full border border-line-strong bg-white px-7 text-sm font-black">{t('postDetail.edit')}</button>}
                     </>
                   ) : null}
+                  {post.status === 'partner_found' && (
+                    <GiveFeedbackButton postId={post.id} size="md" autoOpen={openFeedback} />
+                  )}
                 </div>
               </div>
             </div>
@@ -466,18 +473,14 @@ export default function PostDetailPage() {
       )}
 
       {dialog === 'partnerFound' && (
-        <ConfirmDialog
-          title={t('partnerFound.confirmTitle')}
-          confirmLabel={dialogBusy ? t('common.loading') : t('partnerFound.confirm')}
-          cancelLabel={t('common.cancel')}
-          onConfirm={() => runDialog(() => markPartnerFound(post.id))}
+        <PartnerFoundDialog
+          postId={post.id}
+          postTitle={post.title}
+          onConfirm={choice => runDialog(() => markPartnerFound(post.id, choice))}
           onCancel={() => setDialog(null)}
           busy={dialogBusy}
           error={dialogError}
-        >
-          <p>{t('partnerFound.confirmBody', { title: post.title })}</p>
-          <p>{t('partnerFound.confirmUndo')}</p>
-        </ConfirmDialog>
+        />
       )}
 
       {dialog === 'reopen' && (

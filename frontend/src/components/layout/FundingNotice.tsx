@@ -22,19 +22,27 @@ export default function FundingNotice({ tone = 'dark' }: { tone?: 'dark' | 'plum
         alt="Co-funded by Erasmus+"
         className="h-10 w-auto shrink-0"
       />
-      <p className="max-w-3xl">
-        This platform is funded by the Erasmus+ KA220 HED Project {PROJECT_NUMBER}{' '}
-        &ldquo;HEALTH-AI: Advancing Healthcare with Adaptive AI Training and a
-        Collaboration Platform&rdquo;. HealthAI Community Website:{' '}
-        <a
-          href={COMMUNITY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`underline underline-offset-2 transition-colors ${link}`}
-        >
-          healthai.cankaya.edu.tr
-        </a>
-      </p>
+      <div className="max-w-3xl space-y-2">
+        <p>
+          This platform is co-funded by the Erasmus+ Programme of the European Union under
+          project {PROJECT_NUMBER}, &ldquo;HEALTH-AI: Advancing Healthcare with Adaptive AI
+          Training and a Collaboration Platform&rdquo;. HealthAI Community Website:{' '}
+          <a
+            href={COMMUNITY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`underline underline-offset-2 transition-colors ${link}`}
+          >
+            healthai.cankaya.edu.tr
+          </a>
+        </p>
+        <p>
+          Funded by the European Union. Views and opinions expressed are however those of the
+          author(s) only and do not necessarily reflect those of the European Union or the
+          Turkish National Agency. Neither the European Union nor the granting authority can be
+          held responsible for them.
+        </p>
+      </div>
     </div>
   )
 }

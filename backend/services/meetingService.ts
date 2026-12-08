@@ -7,6 +7,7 @@ import { ensureMeetingConversation } from './conversationService'
 import { recalculateBadges } from './badgeService'
 import { makeError } from '../utils/AppError'
 import { isValidTimeZone, zonedTimeToUtc } from '../utils/timeZone'
+import { withSharedEmailsOnly } from '../utils/meetingEmails'
 
 const MAX_MEETING_MESSAGE_LENGTH = 500
 export const MIN_PROPOSED_SLOTS = 1
@@ -58,7 +59,10 @@ function normalizeProposedSlots(slots: unknown): ITimeSlot[] {
   })
 }
 
-/** Adds participant emails and the post's current status (e.g. closed with Partner Found). */
+/**
+ * Adds participant emails, once the owner has accepted the request, and the
+ * post's current status (e.g. closed with Partner Found).
+ */
 async function withDetails(meetings: IMeeting[]) {
   const userIds = [...new Set(meetings.flatMap(m => [m.requesterId.toString(), m.ownerId.toString()]))]
   const postIds = [...new Set(meetings.map(m => m.postId.toString()))]
@@ -68,12 +72,18 @@ async function withDetails(meetings: IMeeting[]) {
   ])
   const emails = new Map(users.map(u => [(u._id as any).toString(), u.email as string]))
   const postStatuses = new Map(posts.map(p => [(p._id as any).toString(), p.status as string]))
-  return meetings.map(m => ({
-    ...m.toJSON(),
-    requesterEmail: (m.requesterEmail || emails.get(m.requesterId.toString()) || ''),
-    ownerEmail:     (m.ownerEmail     || emails.get(m.ownerId.toString())     || ''),
-    postStatus: postStatuses.get(m.postId.toString()),
-  }))
+  return meetings.map(m => {
+    const view = {
+      ...m.toJSON(),
+      // Present at runtime already; named here so the type carries them.
+      id: m.id as string,
+      status: m.status,
+      requesterEmail: (m.requesterEmail || emails.get(m.requesterId.toString()) || ''),
+      ownerEmail:     (m.ownerEmail     || emails.get(m.ownerId.toString())     || ''),
+      postStatus: postStatuses.get(m.postId.toString()),
+    }
+    return withSharedEmailsOnly(view)
+  })
 }
 
 export async function requestMeeting(data: {
@@ -115,7 +125,7 @@ export async function requestMeeting(data: {
     linkTo: `/meetings`,
   }).catch(() => {})
 
-  return meeting
+  return (await withDetails([meeting]))[0]
 }
 
 export async function getMeetingById(id: string, requesterId: string, isAdmin: boolean) {

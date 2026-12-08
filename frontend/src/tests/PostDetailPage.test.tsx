@@ -9,9 +9,10 @@ import { useMeetingStore } from '../store/meetingStore'
 import { usePostStore } from '../store/postStore'
 import type { Post } from '../types/post.types'
 import type { User } from '../types/auth.types'
+import type { FeedbackOpportunity } from '../types/feedback.types'
 import { renderWithQuery } from './renderWithQuery'
 
-vi.mock('../lib/api', () => ({ default: { get: vi.fn(), post: vi.fn(), delete: vi.fn() } }))
+vi.mock('../lib/api', () => ({ default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() } }))
 vi.mock('../lib/socket', () => ({ connectSocket: vi.fn(), disconnectSocket: vi.fn(), getSocket: vi.fn() }))
 
 const owner: User = {
@@ -53,15 +54,35 @@ const markPartnerFound = vi.fn()
 const reopen = vi.fn()
 const publish = vi.fn()
 
+// People the author met through the post, offered as the partner when closing it.
+let partnerCandidates: { id: string; name: string }[] = []
+// Partner Found posts the signed-in user can give feedback on.
+let myFeedback: FeedbackOpportunity[] = []
+
+function feedbackOpportunity(extra: Partial<FeedbackOpportunity> = {}): FeedbackOpportunity {
+  return {
+    postId: 'post-1',
+    postTitle: 'Midwife-led postpartum monitoring',
+    role: 'owner',
+    counterpartName: 'Mert Aydın',
+    counterpartOnPlatform: true,
+    partnerFoundAt: '2026-10-01T00:00:00.000Z',
+    feedback: null,
+    ...extra,
+  }
+}
+
 // The page loads its post from the server (GET /posts/:id); comments come from their own endpoint.
 async function renderAs(user: User, post: Post, entry: string | { pathname: string; state: unknown } = '/posts/post-1') {
   useAuthStore.setState({ user, isAuthenticated: true })
   usePostStore.setState({ markPartnerFound, reopen, publish })
   useMeetingStore.setState({ meetings: [], fetchByUser: vi.fn() })
-  vi.mocked(api.get).mockImplementation(async (url: string) =>
-    url === `/posts/${post.id}`
-      ? { data: { success: true, data: post } }
-      : { data: { success: true, data: { comments: [], total: 0, page: 1, pages: 1 } } })
+  vi.mocked(api.get).mockImplementation(async (url: string) => {
+    if (url === `/posts/${post.id}`) return { data: { success: true, data: post } }
+    if (url === `/posts/${post.id}/partner-candidates`) return { data: { success: true, data: partnerCandidates } }
+    if (url === '/feedback/mine') return { data: { success: true, data: myFeedback } }
+    return { data: { success: true, data: { comments: [], total: 0, page: 1, pages: 1 } } }
+  })
   renderWithQuery(
     <MemoryRouter initialEntries={[entry]}>
       <Routes>
@@ -77,22 +98,101 @@ describe('PostDetailPage', () => {
     markPartnerFound.mockReset().mockResolvedValue(undefined)
     reopen.mockReset().mockResolvedValue(undefined)
     publish.mockReset().mockResolvedValue(undefined)
+    vi.mocked(api.post).mockReset()
+    partnerCandidates = []
+    myFeedback = []
   })
 
   afterEach(async () => {
     await i18n.changeLanguage('en')
   })
 
-  it('explains what Partner Found does and waits for confirmation', async () => {
+  it('explains what Partner Found does and asks who the partner is before closing', async () => {
+    partnerCandidates = [{ id: 'visitor-1', name: 'Mert Aydın' }]
     await renderAs(owner, makePost())
 
     fireEvent.click(screen.getByRole('button', { name: 'Mark partner found' }))
     const dialog = screen.getByRole('dialog')
     expect(within(dialog).getByText(/will stop accepting meeting requests/i)).toBeInTheDocument()
-    expect(markPartnerFound).not.toHaveBeenCalled()
+    const confirm = within(dialog).getByRole('button', { name: /yes, mark partner found/i })
+    expect(confirm).toBeDisabled()
 
+    fireEvent.click(await within(dialog).findByRole('radio', { name: 'Mert Aydın' }))
+    fireEvent.click(confirm)
+    await waitFor(() => expect(markPartnerFound).toHaveBeenCalledWith('post-1', { partnerId: 'visitor-1' }))
+  })
+
+  it('lets the author name a partner from outside the platform', async () => {
+    await renderAs(owner, makePost())
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mark partner found' }))
+    const dialog = screen.getByRole('dialog')
+    expect(await within(dialog).findByText(/no one has a confirmed meeting/i)).toBeInTheDocument()
+    fireEvent.click(within(dialog).getByRole('radio', { name: /someone else/i }))
+    fireEvent.change(within(dialog).getByLabelText('Their name (optional)'), { target: { value: '  Dr. Lee  ' } })
     fireEvent.click(within(dialog).getByRole('button', { name: /yes, mark partner found/i }))
-    await waitFor(() => expect(markPartnerFound).toHaveBeenCalledWith('post-1'))
+
+    await waitFor(() => expect(markPartnerFound).toHaveBeenCalledWith('post-1', { external: true, partnerName: 'Dr. Lee' }))
+  })
+
+  it('offers the check-in to someone on the collaboration and sends their answers', async () => {
+    myFeedback = [feedbackOpportunity()]
+    vi.mocked(api.post).mockResolvedValue({ data: { success: true, data: {} } })
+    vi.mocked(api.put).mockResolvedValue({ data: { success: true, data: {} } })
+    await renderAs(owner, makePost({ status: 'partner_found' }))
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Give feedback' }))
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveTextContent('Mert Aydın')
+    const submit = within(dialog).getByRole('button', { name: 'Submit' })
+    expect(submit).toBeDisabled()
+
+    fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: /first meeting/i })).getByRole('radio', { name: 'Yes' }))
+    fireEvent.click(within(within(dialog).getByRole('radiogroup', { name: /collaboration form/i })).getByRole('radio', { name: 'Still discussing' }))
+    fireEvent.click(within(dialog).getByRole('radio', { name: '4 stars out of 5' }))
+    fireEvent.change(within(dialog).getByRole('textbox'), { target: { value: 'Clear goals from day one.' } })
+    fireEvent.click(within(dialog).getByRole('checkbox'))
+    fireEvent.click(submit)
+
+    await waitFor(() => expect(api.put).toHaveBeenCalledWith('/feedback/posts/post-1', {
+      meetingHappened: 'yes', collaborationFormed: 'discussing', rating: 4, comment: 'Clear goals from day one.', storyConsent: true,
+    }))
+    expect(await within(dialog).findByText('Thank you for your feedback.')).toBeInTheDocument()
+  })
+
+  it('records a skip so the reminder stops, and keeps the button', async () => {
+    myFeedback = [feedbackOpportunity()]
+    vi.mocked(api.post).mockResolvedValue({ data: { success: true, data: {} } })
+    await renderAs(owner, makePost({ status: 'partner_found' }))
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Give feedback' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Skip' }))
+
+    await waitFor(() => expect(api.post).toHaveBeenCalledWith('/feedback/posts/post-1/skip'))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Give feedback' })).toBeInTheDocument()
+  })
+
+  it('opens the check-in straight away from the reminder link', async () => {
+    myFeedback = [feedbackOpportunity({ role: 'partner', counterpartName: 'Ana Costa' })]
+    await renderAs(visitor, makePost({ status: 'partner_found' }), '/posts/post-1?feedback=1')
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Collaboration check-in')
+  })
+
+  it('keeps story consent off when the partner is outside the platform', async () => {
+    myFeedback = [feedbackOpportunity({ counterpartName: null, counterpartOnPlatform: false })]
+    await renderAs(owner, makePost({ status: 'partner_found' }))
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Give feedback' }))
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).queryByRole('checkbox')).not.toBeInTheDocument()
+    expect(dialog).toHaveTextContent(/outside the platform stays private/i)
+  })
+
+  it('shows no check-in to people who were not on the collaboration', async () => {
+    await renderAs(visitor, makePost({ status: 'partner_found' }))
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/feedback/mine', expect.anything()))
+    expect(screen.queryByRole('button', { name: 'Give feedback' })).not.toBeInTheDocument()
   })
 
   it('lets the author reopen a post that was marked Partner Found', async () => {

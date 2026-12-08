@@ -2,10 +2,6 @@ import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { MAX_POST_DOMAINS } from '../constants/domains'
 
-// Kept for a future institutional-only rollout. The backend uses the matching
-// REQUIRE_INSTITUTIONAL_EMAIL environment variable.
-const REQUIRE_INSTITUTIONAL_EMAIL = import.meta.env.VITE_REQUIRE_INSTITUTIONAL_EMAIL === 'true'
-const INSTITUTIONAL_EMAIL_RE = /\.(edu|gov)(\.[a-z]{2,})?$/i
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // The check digit is verified by the API; this catches typos in the shape early.
 const ORCID_INPUT_RE = /^(https?:\/\/(www\.)?orcid\.org\/)?\d{4}-\d{4}-\d{4}-\d{3}[\dXx]$/
@@ -78,14 +74,13 @@ export function createLoginSchema(t: TFunction) {
 
 export function createRegisterSchema(t: TFunction) {
   const email = z.string().min(1, t('validators.emailRequired')).email(t('validators.emailInvalid'))
-  const registerEmail = REQUIRE_INSTITUTIONAL_EMAIL
-    ? email.refine(value => INSTITUTIONAL_EMAIL_RE.test(value), { message: t('validators.register.institutionalOnly') })
-    : email
 
   return z.object({
     firstName:   z.string().min(2, t('validators.register.firstNameMin')),
     lastName:    z.string().min(2, t('validators.register.lastNameMin')),
-    email:       registerEmail,
+    // Personal mail providers are refused by the API, which keeps the one list
+    // of them; its message arrives translated through apiErrors.
+    email,
     password:    z.string().min(8, t('validators.register.passwordMin8')),
     confirm:     z.string().min(1, t('validators.register.confirmRequired')),
     role:        z.enum(['engineer', 'healthcare_professional']).refine(v => !!v, { message: t('validators.register.roleRequired') }),

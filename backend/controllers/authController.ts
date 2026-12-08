@@ -7,12 +7,9 @@ import { asyncHandler } from '../utils/asyncHandler'
 import { deleteAvatarFile } from '../middleware/uploadMiddleware'
 import { storeAvatar, deleteAvatarsExcept } from '../services/avatarService'
 import { verifyTurnstile } from '../utils/verifyTurnstile'
+import { isPersonalEmail } from '../utils/personalEmail'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-// Institutional domains: .edu / .gov, optionally with a country suffix
-// (edu.tr, gov.uk, …). Keep this rule for a future institutional-only rollout.
-const INSTITUTIONAL_EMAIL_RE = /\.(edu|gov)(\.[a-z]{2,})?$/i
-const REQUIRE_INSTITUTIONAL_EMAIL = process.env.REQUIRE_INSTITUTIONAL_EMAIL === 'true'
 // Administration is granted only through a controlled operator action, never
 // by a public registration request.
 const REGISTRABLE_ROLES = ['engineer', 'healthcare_professional'] as const
@@ -34,8 +31,8 @@ export const register = asyncHandler(async (req, res) => {
     res.status(400).json({ success: false, message: 'Invalid email format' })
     return
   }
-  if (REQUIRE_INSTITUTIONAL_EMAIL && !INSTITUTIONAL_EMAIL_RE.test(email)) {
-    res.status(400).json({ success: false, message: 'Only institutional .edu or .gov email addresses are accepted. Personal email providers are not permitted.' })
+  if (isPersonalEmail(email)) {
+    res.status(400).json({ success: false, message: 'Personal email addresses (Gmail, Outlook, Yahoo and similar) are not accepted. Please use your university or institution address.' })
     return
   }
   if (!REGISTRABLE_ROLES.includes(role)) {
@@ -128,9 +125,9 @@ export const getMe = asyncHandler<AuthenticatedRequest>(async (req, res) => {
 })
 
 export const updateNotifPrefs = asyncHandler<AuthenticatedRequest>(async (req, res) => {
-  const { meetingRequests, meetingUpdates, interestReceived, adminMessages, messages, weeklyDigest } = req.body
+  const { meetingRequests, meetingUpdates, interestReceived, adminMessages, messages, weeklyDigest, checkIns } = req.body
   const user = await authService.updateNotifPrefs(req.userId, {
-    meetingRequests, meetingUpdates, interestReceived, adminMessages, messages, weeklyDigest,
+    meetingRequests, meetingUpdates, interestReceived, adminMessages, messages, weeklyDigest, checkIns,
   })
   res.json({ success: true, data: user })
 })

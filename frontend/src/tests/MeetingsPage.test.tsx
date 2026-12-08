@@ -1,5 +1,5 @@
 import { beforeEach, describe, it, expect, vi } from 'vitest'
-import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react'
+import { act, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import '../i18n'
 import api from '../lib/api'
@@ -10,6 +10,7 @@ import { useMeetingStore } from '../store/meetingStore'
 import { MEETING_STATUS_STYLE } from '../utils/meetingStatus'
 import type { Meeting, MeetingStatus } from '../types/meeting.types'
 import type { PostStatus } from '../types/post.types'
+import { renderWithQuery } from './renderWithQuery'
 
 vi.mock('../lib/api', () => ({ default: { get: vi.fn(), post: vi.fn() } }))
 vi.mock('../lib/socket', () => ({ connectSocket: vi.fn(), disconnectSocket: vi.fn(), getSocket: vi.fn() }))
@@ -47,7 +48,7 @@ const fetchMeetingsFromServer = useMeetingStore.getState().fetchByUser
 
 function renderPage(meetings: Meeting[], state?: unknown, options: { liveFetch?: boolean } = {}) {
   useMeetingStore.setState({ meetings, listStatus: 'loaded', fetchByUser: options.liveFetch ? fetchMeetingsFromServer : vi.fn(), ...actions })
-  return render(
+  return renderWithQuery(
     <MemoryRouter initialEntries={[{ pathname: '/meetings', state }]}>
       <Routes>
         <Route path="/meetings" element={<MeetingsPage />} />
@@ -210,9 +211,9 @@ describe('MeetingsPage', () => {
   it('asks before closing the post with Partner Found and then shows it as closed', async () => {
     let serverPostStatus: PostStatus = 'active'
     const slot = { date: '2030-03-14', time: '14:00' }
-    vi.mocked(api.get).mockImplementation(async () => ({
-      data: { success: true, data: [meeting('completed', 'owner', { confirmedSlot: slot, postStatus: serverPostStatus })] },
-    }))
+    vi.mocked(api.get).mockImplementation(async (url: string) => (url === '/posts/post-1/partner-candidates'
+      ? { data: { success: true, data: [{ id: 'ana', name: 'Ana Costa' }] } }
+      : { data: { success: true, data: [meeting('completed', 'owner', { confirmedSlot: slot, postStatus: serverPostStatus })] } }))
     vi.mocked(api.post).mockImplementation(async () => {
       serverPostStatus = 'partner_found'
       return { data: { success: true, data: { id: 'post-1', status: 'partner_found' } } }
@@ -222,10 +223,12 @@ describe('MeetingsPage', () => {
     fireEvent.click(await screen.findByRole('button', { name: /mark partner found/i }))
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveTextContent(/requests still waiting for an answer will be closed/i)
+    // The person from this meeting is offered as the partner, already chosen.
+    expect(await within(dialog).findByRole('radio', { name: 'Ana Costa' })).toBeChecked()
     fireEvent.click(within(dialog).getByRole('button', { name: /yes, mark partner found/i }))
 
     expect(await screen.findByText(/your post is marked as partner found/i)).toBeInTheDocument()
-    expect(api.post).toHaveBeenCalledWith('/posts/post-1/partner-found')
+    expect(api.post).toHaveBeenCalledWith('/posts/post-1/partner-found', { partnerId: 'ana' })
     expect(screen.queryByRole('button', { name: /mark partner found/i })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /go to post/i })).toHaveAttribute('href', '/posts/post-1')
   })

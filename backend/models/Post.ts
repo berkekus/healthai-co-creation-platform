@@ -29,6 +29,18 @@ export interface IPost extends Document {
   interestCount: number
   meetingCount: number
   interestedUserIds: Types.ObjectId[]
+  /**
+   * Who the author found, recorded when the post is marked Partner Found. Hidden from
+   * every query unless selected, so the list and detail endpoints never expose it.
+   * A partner from outside the platform has no id, only `partnerIsExternal` and an
+   * optional name typed by the author.
+   */
+  partnerId?: Types.ObjectId
+  partnerName?: string
+  partnerIsExternal?: boolean
+  partnerFoundAt?: Date
+  /** Set once the four-week feedback reminder has gone out. */
+  checkInReminderSentAt?: Date
   createdAt: Date
   updatedAt: Date
 }
@@ -78,6 +90,11 @@ const PostSchema = new Schema<IPost>(
     interestCount: { type: Number, default: 0, min: 0 },
     meetingCount: { type: Number, default: 0, min: 0 },
     interestedUserIds: [{ type: Schema.Types.ObjectId, ref: 'User', default: [] }],
+    partnerId: { type: Schema.Types.ObjectId, ref: 'User', select: false },
+    partnerName: { type: String, trim: true, select: false },
+    partnerIsExternal: { type: Boolean, select: false },
+    partnerFoundAt: { type: Date, select: false },
+    checkInReminderSentAt: { type: Date, select: false },
   },
   {
     timestamps: true,
@@ -98,5 +115,6 @@ PostSchema.index({ title: 'text', description: 'text', expertiseRequired: 'text'
 PostSchema.index({ status: 1, createdAt: -1, _id: -1 })
 PostSchema.index({ status: 1, expiryDate: 1, _id: 1 })
 PostSchema.index({ authorId: 1, createdAt: -1, _id: -1 })
+PostSchema.index({ partnerId: 1 }, { sparse: true })
 
 export default model<IPost>('Post', PostSchema)

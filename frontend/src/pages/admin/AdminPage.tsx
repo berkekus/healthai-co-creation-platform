@@ -4,8 +4,9 @@ import {
   BarChart2, Calendar, CheckCircle, ChevronRight, Clock,
   Download, FileText, Headphones, LayoutDashboard, Plus,
   Settings, Shield, Trash2, UserCheck, UserMinus, UserPlus,
-  Users, X, Search, ChevronDown,
+  Users, X, Search, ChevronDown, MessageSquareHeart,
 } from 'lucide-react'
+import AdminFeedbackView from '../../components/admin/AdminFeedbackView'
 import { useTranslation } from 'react-i18next'
 import { uiLocale } from '../../utils/formatDate'
 import type { TFunction } from 'i18next'
@@ -25,7 +26,7 @@ import type { ActivityLog } from '../../types/common.types'
 import type { User } from '../../types/auth.types'
 import { ROUTES } from '../../constants/routes'
 
-type AdminView = 'overview' | 'users' | 'posts' | 'logs' | 'verification'
+type AdminView = 'overview' | 'users' | 'posts' | 'logs' | 'verification' | 'feedback'
 const USERS_PAGE_SIZES = [20, 50, 100] as const
 const USERS_PAGE_SIZE_KEY = 'admin_usersPerPage'
 const POSTS_PAGE_SIZE = 20
@@ -113,7 +114,7 @@ function timeAgo(iso: string, t: TFunction) {
 // hover or keyboard focus, so labels never depend on a mouse.
 function AdminSidebar({ view, onNavigate }: { view: AdminView; onNavigate: (v: AdminView) => void }) {
   const { t } = useTranslation()
-  const mainViews = new Set<AdminView>(['overview', 'users', 'posts', 'logs', 'verification'])
+  const mainViews = new Set<AdminView>(['overview', 'users', 'posts', 'logs', 'verification', 'feedback'])
 
   const navItems: { id: string; label: string; icon: React.ReactNode; route?: string; soon?: true }[] = [
     { id: 'overview',     label: t('admin.tabs.overview'),     icon: <LayoutDashboard size={18} strokeWidth={1.8} /> },
@@ -121,6 +122,7 @@ function AdminSidebar({ view, onNavigate }: { view: AdminView; onNavigate: (v: A
     { id: 'verification', label: t('admin.tabs.verification'), icon: <UserCheck size={18} strokeWidth={1.8} /> },
     { id: 'posts',        label: t('admin.tabs.posts'),        icon: <FileText size={18} strokeWidth={1.8} /> },
     { id: 'logs',         label: t('admin.tabs.logs'),         icon: <Clock size={18} strokeWidth={1.8} /> },
+    { id: 'feedback',     label: t('admin.tabs.feedback'),     icon: <MessageSquareHeart size={18} strokeWidth={1.8} /> },
     { id: 'meetings',     label: t('admin.tabs.meetings'),     icon: <Calendar size={18} strokeWidth={1.8} />, route: ROUTES.MEETINGS },
     { id: 'security',     label: t('admin.sidebar.security'),  icon: <Shield size={18} strokeWidth={1.8} />, soon: true },
     { id: 'reports',      label: t('admin.sidebar.reports'),   icon: <BarChart2 size={18} strokeWidth={1.8} />, soon: true },
@@ -970,6 +972,7 @@ export default function AdminPage() {
     { id: 'verification', label: t('admin.tabsShort.verification'), icon: <UserCheck size={18} strokeWidth={1.8} /> },
     { id: 'posts',        label: t('admin.tabsShort.posts'),        icon: <FileText size={18} strokeWidth={1.8} /> },
     { id: 'logs',         label: t('admin.tabsShort.logs'),         icon: <Clock size={18} strokeWidth={1.8} /> },
+    { id: 'feedback',     label: t('admin.tabsShort.feedback'),     icon: <MessageSquareHeart size={18} strokeWidth={1.8} /> },
   ]
 
   return (
@@ -1175,6 +1178,8 @@ export default function AdminPage() {
             </div>
           </div>
         )}
+
+        {view === 'feedback' && <AdminFeedbackView />}
 
         {/* ── LOGS ── */}
         {view === 'logs' && (

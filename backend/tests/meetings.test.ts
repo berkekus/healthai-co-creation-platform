@@ -477,3 +477,60 @@ describe('GET /api/meetings — post status', () => {
     }
   })
 })
+
+// The privacy policy promises that an email address is shared only after both
+// sides accept a meeting request: the requester by sending it, the owner by
+// accepting it.
+describe('Meeting participant emails', () => {
+  it('keeps both addresses hidden while the request waits for the owner', async () => {
+    const { owner, post } = await publishedPostWithOwner()
+    const requester = await createUser()
+
+    const created = await sendRequest(requester.token, post.id, [{ date: futureDate(2), time: '10:00' }])
+    expect(created.status).toBe(201)
+    expect(created.body.data.ownerEmail).toBe('')
+    expect(created.body.data.requesterEmail).toBe('')
+
+    for (const viewer of [owner, requester]) {
+      const res = await api.get(`/api/meetings/${created.body.data.id}`).set('Authorization', `Bearer ${viewer.token}`)
+      expect(res.body.data.ownerEmail).toBe('')
+      expect(res.body.data.requesterEmail).toBe('')
+    }
+    const list = await api.get(`/api/meetings?postId=${post.id}`).set('Authorization', `Bearer ${owner.token}`)
+    expect(list.body.data[0].requesterEmail).toBe('')
+  })
+
+  it('shares both addresses once the owner accepts', async () => {
+    const { owner, post } = await publishedPostWithOwner()
+    const requester = await createUser()
+    const meeting = (await sendRequest(requester.token, post.id, [{ date: futureDate(2), time: '10:00' }])).body.data
+
+    const accepted = await api.post(`/api/meetings/${meeting.id}/accept`).set('Authorization', `Bearer ${owner.token}`)
+    expect(accepted.body.data.ownerEmail).toBe(owner.email.toLowerCase())
+    expect(accepted.body.data.requesterEmail).toBe(requester.email.toLowerCase())
+
+    const seen = await api.get(`/api/meetings/${meeting.id}`).set('Authorization', `Bearer ${requester.token}`)
+    expect(seen.body.data.ownerEmail).toBe(owner.email.toLowerCase())
+  })
+
+  it('never shares the addresses of a request the owner declined', async () => {
+    const { owner, post } = await publishedPostWithOwner()
+    const requester = await createUser()
+    const meeting = (await sendRequest(requester.token, post.id, [{ date: futureDate(2), time: '10:00' }])).body.data
+
+    await api.post(`/api/meetings/${meeting.id}/decline`).set('Authorization', `Bearer ${owner.token}`).send({})
+    const res = await api.get(`/api/meetings/${meeting.id}`).set('Authorization', `Bearer ${requester.token}`)
+    expect(res.body.data.status).toBe('declined')
+    expect(res.body.data.ownerEmail).toBe('')
+  })
+
+  it('leaves the other side\'s address out of a data export until the request is accepted', async () => {
+    const { owner, post } = await publishedPostWithOwner()
+    const requester = await createUser()
+    await sendRequest(requester.token, post.id, [{ date: futureDate(2), time: '10:00' }])
+
+    const res = await api.get('/api/auth/me/export').set('Authorization', `Bearer ${requester.token}`)
+    expect(res.status).toBe(200)
+    expect(JSON.stringify(res.body)).not.toContain(owner.email.toLowerCase())
+  })
+})

@@ -13,6 +13,7 @@ export type NotificationType =
   | 'account_activity'
   | 'new_message'
   | 'new_comment'
+  | 'feedback_reminder'
 
 export interface INotification extends Document {
   userId: Types.ObjectId
@@ -45,6 +46,7 @@ const NotificationSchema = new Schema<INotification>(
         'account_activity',
         'new_message',
         'new_comment',
+        'feedback_reminder',
       ],
       required: true,
     },
