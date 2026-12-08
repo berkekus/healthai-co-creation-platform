@@ -11,8 +11,9 @@ import { renderWithQuery } from './renderWithQuery'
 vi.mock('../lib/api', () => ({ default: { get: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn() } }))
 vi.mock('../lib/socket', () => ({ connectSocket: vi.fn(), disconnectSocket: vi.fn(), getSocket: vi.fn() }))
 
-type Config = { params?: Record<string, unknown> }
-const calls = (url: string) => vi.mocked(api.get).mock.calls.filter(c => c[0] === url).map(c => (c[1] as Config | undefined)?.params ?? {})
+type Config = { params?: unknown }
+const paramsOf = (config?: Config) => (config?.params ?? {}) as Record<string, unknown>
+const calls = (url: string) => vi.mocked(api.get).mock.calls.filter(c => c[0] === url).map(c => paramsOf(c[1]))
 
 describe('admin lists use the server', () => {
   beforeEach(() => {
@@ -20,7 +21,7 @@ describe('admin lists use the server', () => {
     vi.mocked(api.get).mockReset()
     vi.mocked(api.get).mockImplementation(async (url: string, config?: Config) => {
       if (url.startsWith('/posts?')) return { data: { success: true, data: { posts: [], total: 1234, page: 1, limit: 20, pages: 62 } } }
-      if (url === '/auth/users') return { data: { success: true, data: { users: [], total: config?.params?.search ? 3 : 900 } } }
+      if (url === '/auth/users') return { data: { success: true, data: { users: [], total: paramsOf(config).search ? 3 : 900 } } }
       if (url === '/logs') return { data: { success: true, data: { logs: [], total: 4321, page: 1, limit: 50 } } }
       return { data: { success: true, data: null } }
     })
@@ -82,8 +83,8 @@ describe('admin lists use the server', () => {
     })
     vi.mocked(api.get).mockImplementation(async (url: string, config?: Config) => {
       if (url !== '/logs') return { data: { success: true, data: null } }
-      const page = Number(config?.params?.page ?? 1)
-      const limit = Number(config?.params?.limit ?? 50)
+      const page = Number(paramsOf(config).page ?? 1)
+      const limit = Number(paramsOf(config).limit ?? 50)
       const logs = Array.from({ length: Math.max(0, Math.min(limit, total - (page - 1) * limit)) }, (_, i) => log((page - 1) * limit + i))
       return { data: { success: true, data: { logs, total, page, limit } } }
     })
@@ -136,8 +137,8 @@ describe('admin lists use the server', () => {
     const total = 1200
     vi.mocked(api.get).mockImplementation(async (url: string, config?: Config) => {
       if (url !== '/auth/users') return { data: { success: true, data: null } }
-      const page = Number(config?.params?.page ?? 1)
-      const limit = Number(config?.params?.limit ?? 20)
+      const page = Number(paramsOf(config).page ?? 1)
+      const limit = Number(paramsOf(config).limit ?? 20)
       const users = Array.from({ length: Math.max(0, Math.min(limit, total - (page - 1) * limit)) }, (_, i) => {
         const n = (page - 1) * limit + i
         return { _id: `u${n}`, name: `Member ${n}`, email: `m${n}@example.test`, role: 'engineer', createdAt: '2026-09-01T00:00:00.000Z' }
@@ -165,8 +166,8 @@ describe('admin lists use the server', () => {
   it('says so when the export stops at the newest 5000 entries', async () => {
     vi.mocked(api.get).mockImplementation(async (url: string, config?: Config) => {
       if (url !== '/logs') return { data: { success: true, data: null } }
-      const limit = Number(config?.params?.limit ?? 50)
-      const page = Number(config?.params?.page ?? 1)
+      const limit = Number(paramsOf(config).limit ?? 50)
+      const page = Number(paramsOf(config).page ?? 1)
       const logs = Array.from({ length: limit }, (_, i) => ({ _id: `l${page}-${i}`, action: 'login', result: 'success' }))
       return { data: { success: true, data: { logs, total: 6000, page, limit } } }
     })

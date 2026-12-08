@@ -28,11 +28,12 @@ const rows = () => within(screen.getByRole('table')).getAllByText(/^Member \d\d$
 describe('admin users list', () => {
   beforeEach(() => {
     localStorage.clear()
-    vi.mocked(api.get).mockImplementation(async (url: string, config?: { params?: { page?: number; limit?: number } }) => {
+    vi.mocked(api.get).mockImplementation(async (url: string, config?: { params?: unknown }) => {
       // Like the server: one page of members for the requested page and size, plus the full count.
       if (url === '/auth/users') {
-        const page = config?.params?.page ?? 1
-        const limit = config?.params?.limit ?? 500
+        const params = (config?.params ?? {}) as { page?: number; limit?: number }
+        const page = params.page ?? 1
+        const limit = params.limit ?? 500
         return { data: { success: true, data: { users: users.slice((page - 1) * limit, page * limit), total: users.length } } }
       }
       if (url === '/logs') return { data: { success: true, data: { logs: [], total: 0 } } }
