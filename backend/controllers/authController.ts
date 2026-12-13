@@ -54,7 +54,7 @@ export const register = asyncHandler(async (req, res) => {
     if ('pendingVerification' in result) {
       res.status(200).json({
         success: true,
-        message: 'This email already has a registration waiting for verification. A new verification link has been sent.',
+        message: 'This email already has a registration waiting for verification. A new verification link was requested.',
         data: result,
       })
       return
@@ -245,7 +245,7 @@ export const resendVerification = asyncHandler(async (req, res) => {
     return
   }
   await authService.resendVerification(email)
-  res.json({ success: true, message: 'If the email is registered and unverified, a new link has been sent.' })
+  res.json({ success: true, message: 'If the email is registered and unverified, a new link will be sent.' })
 })
 
 export const forgotPassword = asyncHandler(async (req, res) => {
@@ -268,7 +268,7 @@ export const forgotPassword = asyncHandler(async (req, res) => {
     result: 'success',
     ipAddress: req.ip,
   }).catch(() => {})
-  res.json({ success: true, message: 'If the email is registered, a reset link has been sent.' })
+  res.json({ success: true, message: 'If the email is registered, a reset link will be sent.' })
 })
 
 export const resetPassword = asyncHandler(async (req, res) => {

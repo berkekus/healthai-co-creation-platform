@@ -40,6 +40,8 @@ Canlı yapı:
 | `SERVER_BASE_URL` | `https://healthai-co-creation-platform.onrender.com` (OAuth callback) |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile gerçek secret |
 | `RESEND_API_KEY` | Resend API anahtarı |
+| `EMAIL_QUEUE_KEY` | Resend kullanılıyorsa zorunlu. Dağıtımdan önce bir kez `openssl rand -hex 32` ile üretin. 64 onaltılık karakteri yalnızca backend ortamına ve parola yöneticisine kaydedin. |
+| `RESEND_REQUESTS_PER_SECOND` | İsteğe bağlı, varsayılan 8. Takım limitine göre 1–10 arasında tam sayı seçin. |
 | `SMTP_FROM` | `"HEALTH AI" <noreply@healthcocreate.com>` — Resend'de **doğrulanmış domain** olmalı, yoksa hiçbir mail gitmez |
 | `GEMINI_API_KEY` | Google AI Studio anahtarı |
 | `GEMINI_MODEL` | AI Studio'da çalıştığı doğrulanmış güncel model (bkz. `backend/.env.example`) |
@@ -50,9 +52,19 @@ Canlı yapı:
 
 ### 2. Resend (mail)
 
-- [ ] **Pro plan** ($20/ay). Free plan günde 100 mail gönderiyor; 100'ü aşan kayıtlar doğrulama maili alamaz ve **hiç giriş yapamaz**.
+- [ ] Render → Environment altında `EMAIL_QUEUE_KEY` tanımlayın. Anahtarı Vercel'e, repoya veya sohbete koymayın. Eksik ya da hatalı biçimdeyse Resend kullanan API başlamaz. Yeniden dağıtımlarda aynı değeri koruyun. Anahtarı değiştirmek bekleyen e-postaların okunmasını engeller.
+- [ ] [Resend kullanım sınırlarını](https://resend.com/docs/api-reference/rate-limit) kontrol edin. Ücretsiz planda günlük 100 gönderim, aynı gün 200 yeni kayda yetmez. Davetleri günlere yayın veya doğrulama, tekrar gönderim, parola sıfırlama ve özetler için yeterli kotayı önceden alın. Takımın diğer uygulamalarına da hız payı bırakın.
 - [ ] Domains → `healthcocreate.com` **Verified** (SPF + DKIM).
 - [ ] Kendi adresinizle bir test kaydı yapın; mail gelene kadar açılışa geçmeyin.
+- [ ] Şifre sıfırlamayı da deneyin. Resend panelinden teslim durumunu doğrulayın. API'nin kabul ettiği iş, sağlayıcının veya alıcının mesajı teslim aldığı anlamına gelmez.
+
+Kuyruk Resend için API sürecinde çalışır. MongoDB'de `emailjobs` ve `emailgates` koleksiyonları ile indeksleri otomatik oluşur. Ayrı servis gerekmez. Uyuyan sunucu uyanana kadar gönderim ve yeniden deneme bekler. SMTP yolunda kalıcı kuyruk yoktur.
+
+Öncelik sırası şifre sıfırlama, doğrulama, hesap silme bildirimi ve haftalık özettir. Geçici hatalarda toplam altı deneme yapılır. Günlük kota dolduğunda UTC gece yarısına kadar, aylık kota dolduğunda en az bir saat beklenir. Bekleme bağlantının ömrünü uzatmaz. Süre dolmuşsa kullanıcı yeni bağlantı istemelidir.
+
+Atlas'ta `state` alanını kontrol edin. `pending` işlenmeyi bekler, `accepted` Resend tarafından kabul edilmiştir, `obsolete` artık geçerli olmayan mesajdır, `failed` için `lastError` alanına bakın. Sonlanmış işlerin şifreli gövdesi silinir ve durum kayıtları yedi gün sonra TTL temizliğine girer. `decryption` görülürse önceki anahtarı geri yükleyin. Gönderim sırasında kesinti olursa iş 60 saniye sonra aynı [Resend idempotency anahtarıyla](https://resend.com/docs/dashboard/emails/idempotency-keys) yeniden alınabilir.
+
+Yerel 200 e-posta provası için `backend` içinde `npm run build && node dist/scripts/email-capacity.js` çalıştırın. Geçici MongoDB ve 200 ms gecikmeli sahte sağlayıcı kullanır. Gerçek e-posta göndermez.
 
 ### 3. Gemini (AI)
 
@@ -85,7 +97,7 @@ Canlı yapı:
 
 - [ ] UptimeRobot (ücretsiz) ile `/api/health`'i 5 dakikada bir izleyin; düşerse mail gelsin.
 - [ ] Render → Metrics'te CPU'yu izleyin. Kalabalıkta kayıt/giriş 10-30 sn sürebilir; 30 sn'den uzun bekleyen istek "Sunucu şu anda çok yoğun" mesajıyla (503) döner, kullanıcı tekrar dener.
-- [ ] Sorun olursa önce Render loglarına bakın: `Gemini quota exceeded`, `Resend API send failed`, `The server is busy` satırları en olası üç sebep.
+- [ ] Sorun olursa önce Render loglarına bakın: `Gemini quota exceeded`, `Email delivery stopped`, `Email queue unavailable`, `The server is busy` satırları en olası üç sebep.
 
 ---
 

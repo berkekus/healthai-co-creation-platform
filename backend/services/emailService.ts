@@ -1,5 +1,7 @@
 import nodemailer, { Transporter } from 'nodemailer'
 import logger from '../src/logger'
+import { enqueueEmail } from './emailQueue'
+import type { EmailKind } from '../models/EmailJob'
 import { escapeHtml } from '../utils/escapeHtml'
 
 let transporter: Transporter | null = null
@@ -40,43 +42,12 @@ function getAppUrl(): string {
 
 export const APP_URL = getAppUrl()
 
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
-
-// Resend accepts about two requests per second per account. When a class
-// registers together, mails go out one by one with a gap, and a 429 is retried:
-// a student whose verification mail is lost cannot sign in at all.
-const SEND_GAP_MS = 600
-const MAX_SEND_ATTEMPTS = 4
-let previousSend: Promise<unknown> = Promise.resolve()
-
-function inTurn<T>(task: () => Promise<T>): Promise<T> {
-  const run = previousSend.then(task, task)
-  previousSend = run.then(() => sleep(SEND_GAP_MS), () => sleep(SEND_GAP_MS))
-  return run
-}
-
-async function sendViaResendApi(to: string, subject: string, html: string): Promise<void> {
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ from: FROM, to, subject, html }),
-    })
-    if (res.ok) return
-
-    const retryable = res.status === 429 || res.status >= 500
-    if (!retryable || attempt === MAX_SEND_ATTEMPTS) {
-      throw new Error(`Resend API error ${res.status}: ${await res.text()}`)
-    }
-    const retryAfterSeconds = Number(res.headers.get('retry-after'))
-    await sleep(retryAfterSeconds > 0 ? retryAfterSeconds * 1000 : 1000 * attempt)
+async function send(kind: EmailKind, to: string, subject: string, html: string, eventId: string): Promise<void> {
+  if (process.env.RESEND_API_KEY) {
+    await enqueueEmail(kind, { from: FROM, to, subject, html }, eventId)
+    return
   }
-}
 
-async function send(to: string, subject: string, html: string): Promise<void> {
   // Always extract and log links in dev so they're visible even if sending fails
   if (process.env.NODE_ENV !== 'production') {
     const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(u => u.startsWith('http'))
@@ -85,29 +56,16 @@ async function send(to: string, subject: string, html: string): Promise<void> {
     }
   }
 
-  // Prefer Resend's HTTPS API — many PaaS hosts (e.g. Render) block outbound SMTP ports entirely
-  if (process.env.RESEND_API_KEY) {
-    try {
-      await inTurn(() => sendViaResendApi(to, subject, html))
-      logger.info({ to, subject }, '[EMAIL] Sent successfully (Resend API)')
-    } catch (err) {
-      logger.error({ err, to, subject }, '[EMAIL] Resend API send failed — link still logged to console above')
-    }
+  const smtp = getTransporter()
+  if (!smtp) {
+    if (process.env.NODE_ENV === 'production') throw new Error('No email provider configured')
     return
   }
-
-  const t = getTransporter()
-  if (!t) {
-    logger.warn({ to, subject }, '[EMAIL] No email provider configured — link logged to console above')
-    return
-  }
-
+  // Keep SMTP-only development setups independent of the Resend worker.
   try {
-    await inTurn(() => t.sendMail({ from: FROM, to, subject, html }))
-    logger.info({ to, subject }, '[EMAIL] Sent successfully (SMTP)')
-  } catch (err) {
-    logger.error({ err, to, subject }, '[EMAIL] SMTP send failed — link still logged to console above')
-    // Do NOT re-throw: registration/password-reset must succeed even if email fails
+    await smtp.sendMail({ from: FROM, to, subject, html })
+  } catch {
+    logger.error({ kind }, 'SMTP delivery failed')
   }
 }
 
@@ -128,7 +86,7 @@ export async function sendVerificationEmail(to: string, token: string, name: str
       <p style="color: #999; font-size: 12px;">If you did not register on HEALTH AI, please ignore this email.</p>
     </div>
   `
-  await send(to, 'Verify your HEALTH AI account', html)
+  await send('verification', to, 'Verify your HEALTH AI account', html, token)
 }
 
 export async function sendPasswordResetEmail(to: string, token: string, name: string): Promise<void> {
@@ -148,10 +106,10 @@ export async function sendPasswordResetEmail(to: string, token: string, name: st
       <p style="color: #999; font-size: 12px;">If you did not request a password reset, you can safely ignore this email. Your password will not change.</p>
     </div>
   `
-  await send(to, 'Reset your HEALTH AI password', html)
+  await send('reset', to, 'Reset your HEALTH AI password', html, token)
 }
 
-export async function sendAccountDeletedEmail(to: string, name: string): Promise<void> {
+export async function sendAccountDeletedEmail(to: string, name: string, userId: string): Promise<void> {
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px;">
       <h1 style="color: #36213E;">Account deleted</h1>
@@ -161,9 +119,9 @@ export async function sendAccountDeletedEmail(to: string, name: string): Promise
       <p style="color: #999; font-size: 12px; margin-top: 32px;">— The HEALTH AI team</p>
     </div>
   `
-  await send(to, 'Your HEALTH AI account has been deleted', html)
+  await send('deletion', to, 'Your HEALTH AI account has been deleted', html, userId)
 }
 
 export async function sendWeeklyDigestEmail(to: string, html: string): Promise<void> {
-  await send(to, 'Your HEALTH AI Weekly Digest', html)
+  await send('digest', to, 'Your HEALTH AI Weekly Digest', html, new Date().toISOString().slice(0, 10))
 }

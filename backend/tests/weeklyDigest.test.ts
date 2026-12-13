@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { prepareEmailQueue, processEmail } from '../services/emailQueue'
 import User from '../models/User'
 import Post from '../models/Post'
 import Meeting from '../models/Meeting'
@@ -61,7 +62,9 @@ const meeting = (requester: Person, owner: Person, overrides: Record<string, unk
 })
 
 describe('weekly digest', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    vi.stubEnv('EMAIL_QUEUE_KEY', 'ab'.repeat(32))
+    await prepareEmailQueue()
     sent = []
     process.env.RESEND_API_KEY = 're_test_key'
     vi.stubGlobal('fetch', vi.fn(async (_url: string, init: { body: string }) => {
@@ -72,6 +75,7 @@ describe('weekly digest', () => {
   afterEach(() => {
     delete process.env.RESEND_API_KEY
     vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
   })
 
   it('mails an opted-in user their open meeting and the new posts that match them', async () => {
@@ -82,6 +86,7 @@ describe('weekly digest', () => {
     await meeting(reader, author, { postId: theirs._id })
 
     await sendWeeklyDigests()
+    await processEmail()
 
     expect(sent.map(mail => mail.to)).toEqual([reader.email])
     expect(sent[0].html).toContain('Meeting about ECG alerts')
@@ -95,6 +100,7 @@ describe('weekly digest', () => {
     await post(author._id, { title: '<a href="https://evil.test">Claim your prize</a>' })
 
     await sendWeeklyDigests()
+    await processEmail()
 
     expect(sent).toHaveLength(1)
     expect(sent[0].html).not.toContain('<img src=x>')
@@ -108,6 +114,7 @@ describe('weekly digest', () => {
     await post(author._id, { title: 'Signal processing in C++', expertiseRequired: 'Embedded C++' })
 
     await sendWeeklyDigests()
+    await processEmail()
 
     expect(sent).toHaveLength(1)
     expect(sent[0].html).toContain('Signal processing in C++')
@@ -125,6 +132,7 @@ describe('weekly digest', () => {
     await confirmed('Planned for next week', 7)
 
     await sendWeeklyDigests()
+    await processEmail()
 
     expect(sent).toHaveLength(1)
     expect(sent[0].html).toContain('Planned for next week')
@@ -135,6 +143,7 @@ describe('weekly digest', () => {
     await person()
 
     await sendWeeklyDigests()
+    await processEmail()
 
     expect(sent).toEqual([])
   })

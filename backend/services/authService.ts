@@ -129,9 +129,7 @@ export async function registerUser(data: {
     // stranger plant a password on someone else's pending account.
     const rawToken = issueVerifyToken(existing)
     await existing.save()
-    sendVerificationEmail(existing.email, rawToken, existing.name).catch((err) => {
-      logger.error({ err }, 'Failed to re-send verification email')
-    })
+    await sendVerificationEmail(existing.email, rawToken, existing.name)
     return { email: existing.email, requiresVerification: true, pendingVerification: true }
   }
 
@@ -144,10 +142,7 @@ export async function registerUser(data: {
   const rawToken = issueVerifyToken(user)
   await user.save()
 
-  // Send verification email asynchronously — don't block registration response
-  sendVerificationEmail(user.email, rawToken, user.name).catch((err) => {
-    logger.error({ err }, 'Failed to send verification email')
-  })
+  await sendVerificationEmail(user.email, rawToken, user.name)
 
   return { user: sanitize(user), requiresVerification: true }
 }
@@ -191,9 +186,7 @@ export async function resendVerification(email: string) {
   const rawToken = issueVerifyToken(user)
   await user.save()
 
-  sendVerificationEmail(user.email, rawToken, user.name).catch((err) => {
-    logger.error({ err }, 'Failed to resend verification email')
-  })
+  await sendVerificationEmail(user.email, rawToken, user.name)
 }
 
 export async function loginUser(email: string, password: string) {
@@ -457,7 +450,7 @@ export async function deleteAccount(userId: string, password: string) {
 
   if (avatarUrl?.startsWith('/uploads/')) deleteAvatarFile(avatarUrl)
 
-  sendAccountDeletedEmail(userEmail, userName).catch((err) => {
+  await sendAccountDeletedEmail(userEmail, userName, userId).catch((err) => {
     logger.error({ err }, 'Failed to send account deletion email')
   })
 
@@ -517,7 +510,7 @@ export async function forgotPassword(email: string) {
   user.resetTokenExpires = new Date(Date.now() + RESET_TOKEN_TTL_MS)
   await user.save()
 
-  sendPasswordResetEmail(user.email, rawToken, user.name).catch((err) => {
+  await sendPasswordResetEmail(user.email, rawToken, user.name).catch((err) => {
     logger.error({ err }, 'Failed to send password reset email')
   })
 }
