@@ -27,16 +27,10 @@ export default function App() {
     return () => stopPolling()
   }, [isAuthenticated, startPolling, stopPolling])
 
-  // Subscribe to real-time messages when authenticated
+  const userId = useAuthStore(s => s.user?.id)
   useEffect(() => {
-    if (!isAuthenticated) return
-    // Small delay to ensure socket is connected after login/hydrate
-    const t = setTimeout(() => {
-      const unsubscribe = subscribeToSocketMessages()
-      return unsubscribe
-    }, 500)
-    return () => clearTimeout(t)
-  }, [isAuthenticated])
+    if (isAuthenticated) return subscribeToSocketMessages()
+  }, [isAuthenticated, userId])
 
   return <AppRouter />
 }

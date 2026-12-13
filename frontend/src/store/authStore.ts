@@ -34,7 +34,7 @@ interface AuthState {
   login: (credentials: LoginCredentials) => Promise<void>
   logout: () => void
   register: (data: RegisterData) => Promise<{ requiresVerification: boolean }>
-  verifyEmail: (token: string) => Promise<void>
+  verifyEmail: (token: string, password: string) => Promise<void>
   /** Resolves true when the link was sent; on failure the reason is left in `error`. */
   resendVerification: (email: string) => Promise<boolean>
   updateProfile: (data: ProfileUpdate) => Promise<void>
@@ -139,14 +139,16 @@ export const useAuthStore = create<AuthState>()((set) => ({
     }
   },
 
-  verifyEmail: async (token: string) => {
+  verifyEmail: async (token: string, password: string) => {
     set({ isLoading: true, error: null, errorStatus: null })
     try {
       const { data: res } = await api.post<{ success: boolean; data: { user: User; token: string } }>(
         '/auth/verify-email',
-        { token }
+        { token, password }
       )
       localStorage.setItem('token', res.data.token)
+      sessionStorage.removeItem('token')
+      connectSocket(res.data.token)
       set({ user: res.data.user, isAuthenticated: true, isLoading: false, pendingVerificationEmail: null, registrationDraft: null })
     } catch (err) {
       set({ isLoading: false, error: (err as Error).message, errorStatus: (err as { status?: number }).status ?? null })

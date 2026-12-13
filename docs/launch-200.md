@@ -2,7 +2,33 @@
 
 **Karar — toplu açılışı bekletin.** İncelenen sürüm `6b764e3`. Ana sayfa HTTP 200 döndü. Render sağlık yanıtında sürüm eşleşti ve MongoDB bağlantısı açıktı. Bu tekil kontroller kapasiteyi ölçmez. İki derleme, 257 backend ve 378 frontend testi ile 11 HTTP akış kontrolü geçti.
 
-## Hazırlık dalının sonuçları
+## Son yerel prova ve güvenlik değişiklikleri
+
+**Toplu açılış için henüz onay yok.** Aşağıdaki ölçümler aynı bilgisayarda geçici veritabanıyla alındı. Her satır tek koşudur. Başarısız girişler süre hesabının dışındadır. Bağımsız panel dalgası beş koşuda da 200/200 tamamlandı.
+
+| Parola işçisi | Giriş düzeni | Başarılı giriş | Giriş p95 | Giriş sonrası panel |
+| --- | --- | --- | --- | --- |
+| 2 | Bir saniyeye yayılmış | 200/200 | 5.452 ms | 200/200 |
+| 2 | Aynı anda | 158/200 | 5.045 ms | 158/158 |
+| 4 | Bir saniyeye yayılmış | 200/200 | 2.968 ms | 200/200 |
+| 4 | Aynı anda | 155/200 | 2.673 ms | 155/155 |
+| 4 | Aynı anda, bağımsız panelden önce | 129/200 | 2.431 ms | 129/129 |
+
+Ani girişlerde bağlantı kurulurken `ECONNRESET` alındı. Deneme sırasının etkisini ve işletim sistemi bağlantı kuyruğunu ayrı bir istemci ile üretime eşdeğer ortamda inceleyin. Dört işçiyi yalnızca yeterli CPU ile deneyin. Bu seçenek `BCRYPT_CONCURRENCY=4` ve `UV_THREADPOOL_SIZE=6` gerektirir. Varsayılan değer bir işçidir.
+
+```sh
+cd backend
+npm run smoke -- --chat
+npm run smoke -- --capacity --four-workers --one-second
+npm run smoke -- --capacity --four-workers
+npm run smoke -- --capacity --four-workers --login-first
+```
+
+Sohbet kontrolü frontend dizininde kurulu Socket.IO istemcisini kullanır. İki test hesabı yerel API üzerinden kayıt, bağlantı ve parola doğrulaması, giriş, ilan, toplantı kabulü ve karşılıklı mesajlaşma adımlarından geçer. Bağlantı kodu test için oluşturulur. Gerçek e-posta teslimi, Turnstile ve mobil görünüm ayrıca sınanmalıdır.
+
+**Dağıtım sırası.** API ve arayüzü aynı sürümden, önce API olacak şekilde arka arkaya dağıtın. Eski arayüz doğrulama parolasını göndermediği için geçiş sırasında açık sayfaları yenileyin. Yönetici paneli de artık kullanıcıya doğrulama bağlantısı gönderir. Önceden doğrulanmış hesaplara bu değişiklik geriye dönük uygulanmaz. Gizli ilan açıklamaları yazar ve yönetici dışında boş döner. Tarayıcıda yeni kayıt, tekrar kayıt, parola sıfırlama, gizli ilan ve iki ayrı hesapla mesajlaşmayı kontrol edin.
+
+## Önceki hazırlık dalı sonuçları
 
 İki derleme, 262 backend testi, 378 frontend testi ve 11 HTTP kontrolü geçti. İlk test turunda bir yorum yanıtı beklenen veriyi içermedi. Yanıt kodu için ayrı doğrulama eklendi. Son tam koşuda tekrarlanmadı, nedeni kesinleşmedi. İki dizinde de geliştirme paketleri dahil `npm audit` sıfır bulgu bildirdi. Bu sonuç yalnızca bağımlılık taramasını kapsar.
 

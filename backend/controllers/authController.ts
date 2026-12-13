@@ -226,7 +226,7 @@ export const verifyEmail = asyncHandler(async (req, res) => {
     res.status(400).json({ success: false, message: 'Verification token is required' })
     return
   }
-  const result = await authService.verifyEmail(token)
+  const result = await authService.verifyEmail(token, req.body.password)
   createLog({
     userId: result.user.id,
     userEmail: result.user.email,

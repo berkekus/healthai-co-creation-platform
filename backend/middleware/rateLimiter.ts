@@ -1,3 +1,4 @@
+import { createHash } from 'crypto'
 import type { Request } from 'express'
 import { rateLimit, ipKeyGenerator, type Options } from 'express-rate-limit'
 
@@ -47,6 +48,14 @@ export const loginLimiter = limiter({
   limit: 10,
   skipSuccessfulRequests: true,
   keyGenerator: req => `${ipKey(req)}|${emailOf(req)}`,
+})
+
+// A classroom can share one IP. Count failures separately for each email link.
+export const verificationLimiter = limiter({
+  windowMs: 15 * MINUTE,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  keyGenerator: req => createHash('sha256').update(typeof req.body?.token === 'string' ? req.body.token : '').digest('hex'),
 })
 
 /**

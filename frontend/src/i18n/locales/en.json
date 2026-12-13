@@ -828,6 +828,8 @@
     },
     "verify": {
       "verifying": "Verifying your email…",
+      "confirmRegistration": "Enter the password you used to register. If you did not request this account, close this page.",
+      "mismatch": "The password does not match. Try again or reset it by email.",
       "verifyingWait": "Please wait a moment.",
       "successTitle": "Email verified!",
       "successDesc": "Welcome aboard. Your email is confirmed and your account is ready.",
@@ -1201,7 +1203,7 @@
     "allOperational": "All systems operational",
     "verification": {
       "title": "Verification Queue",
-      "pending": "users awaiting manual verification",
+      "pending": "users awaiting email verification",
       "verify": "Verify",
       "noPending": "No users pending verification",
       "loading": "Loading…",

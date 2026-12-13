@@ -29,6 +29,20 @@ describe('admin lists use the server', () => {
     useMeetingStore.setState({ meetings: [], fetchByUser: vi.fn() })
   })
 
+  it('sends a link and keeps the user in the queue until they verify', async () => {
+    const user = { id: 'pending', email: 'pending@example.edu', name: 'Pending', role: 'engineer', createdAt: '2026-01-01' }
+    vi.mocked(api.get).mockImplementation(async (url: string) => ({
+      data: { success: true, data: url === '/auth/users' ? { users: [user], total: 1 } : null },
+    }))
+    vi.mocked(api.post).mockResolvedValue({ data: { success: true } })
+    renderWithQuery(<MemoryRouter><AdminPage /></MemoryRouter>)
+    fireEvent.click(screen.getAllByRole('button', { name: 'Verification Queue' })[0])
+    fireEvent.click(await screen.findByRole('button', { name: /Resend verification/ }))
+    expect(await screen.findByRole('button', { name: /Link sent/ })).toBeDisabled()
+    expect(api.post).toHaveBeenCalledWith('/auth/resend-verification', { email: user.email })
+    expect(screen.getByText(user.email)).toBeVisible()
+  })
+
   it('does not load the posts list until the Posts tab is opened', async () => {
     renderWithQuery(<MemoryRouter><AdminPage /></MemoryRouter>)
     await waitFor(() => expect(api.get).toHaveBeenCalledWith('/auth/stats', expect.anything()))

@@ -5,6 +5,7 @@
  * registration, posting and a meeting request over HTTP, then removes everything.
  * It never talks to a server or database you already have.
  */
+import { createHash, randomBytes } from 'crypto'
 import { ChildProcess, spawn } from 'child_process'
 import { mkdtempSync, rmSync } from 'fs'
 import { createServer } from 'net'
@@ -77,8 +78,14 @@ async function journey() {
     expectStatus(await signIn(engineer.email), 403)
   })
 
-  // The verification link goes out by mail, and no mail is configured here.
-  await User.updateMany({}, { $set: { isVerified: true } })
+  await step('both confirm their registration password with a verification link', async () => {
+    for (const { email } of [engineer, doctor]) {
+      // Supply a test link in place of delivery to an external mailbox.
+      const token = randomBytes(32).toString('hex')
+      await User.updateOne({ email }, { $set: { verifyToken: createHash('sha256').update(token).digest('hex') } })
+      expectStatus(await call('POST', '/api/auth/verify-email', { body: { token, password: PASSWORD } }), 200)
+    }
+  })
 
   await step('both sign in once verified', async () => {
     for (const person of [engineer, doctor]) {
@@ -148,6 +155,43 @@ async function journey() {
     expect(res.body.data.status === 'time_proposed', `meeting status is ${res.body.data.status}`)
   })
 
+  if (process.argv.includes('--chat')) {
+    await step('two participants exchange live messages after meeting acceptance', async () => {
+      // Optional full-stack check using the exact client installed for the frontend.
+      const { io } = require(require.resolve('socket.io-client', {
+        paths: [path.resolve(__dirname, '../../../frontend')],
+      }))
+      const chat = await call('GET', '/api/conversations/by-meeting/' + meetingId, { token: doctor.token })
+      expectStatus(chat, 200)
+      const id = chat.body.data.id ?? chat.body.data._id
+      for (const [sender, recipient] of [[doctor, engineer], [engineer, doctor]]) {
+        const socket = io(base, { auth: { token: recipient.token }, transports: ['websocket'], reconnection: false })
+        let timer: ReturnType<typeof setTimeout> | undefined
+        try {
+          const content = 'Meeting follow-up from ' + sender.name
+          const received = new Promise<void>((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error('Chat delivery timeout')), 5000)
+            socket.once('connect_error', reject)
+            socket.once('new_message', (event: { conversationId: string; message: { content: string } }) => {
+              if (event.conversationId === id && event.message.content === content) resolve()
+              else reject(new Error('Unexpected chat message'))
+            })
+          })
+          const sent = new Promise<void>((resolve, reject) => {
+            socket.once('connect', () => {
+              call('POST', '/api/conversations/' + id + '/messages', { token: sender.token, body: { content } })
+                .then(response => expectStatus(response, 201)).then(resolve, reject)
+            })
+          })
+          await Promise.all([sent, received])
+        } finally {
+          clearTimeout(timer)
+          socket.disconnect()
+        }
+      }
+    })
+  }
+
   await step('the doctor is notified', async () => {
     // The notice is written just after the response, so give it a moment.
     for (let attempt = 0; attempt < 20; attempt++) {
@@ -216,7 +260,9 @@ async function main() {
       SystemRoot: process.env.SystemRoot, // Windows needs it for networking
       NODE_ENV: 'test',
       RATE_LIMIT_ENABLED: String(capacity),
-      BCRYPT_CONCURRENCY: capacity && process.argv.includes('--two-workers') ? '2' : '1',
+      ...(capacity && process.argv.includes('--four-workers')
+        ? { BCRYPT_CONCURRENCY: '4', UV_THREADPOOL_SIZE: '6' }
+        : { BCRYPT_CONCURRENCY: capacity && process.argv.includes('--two-workers') ? '2' : '1' }),
       PORT: String(port),
       MONGO_URI: db.getUri(),
       JWT_SECRET: testSecret,
@@ -296,12 +342,14 @@ async function measureCapacity() {
     for (const result of results) if (result.status === 'rejected') throw result.reason
   }
   // Use separate sessions so a login failure cannot shrink the panel workload.
-  await Promise.all(users.map(async (user, i) => {
+  const panelBurst = () => Promise.all(users.map(async (user, i) => {
     await sleep(i * 5)
     const token = jwt.sign({ id: user.id, role: user.role, tokenVersion: user.tokenVersion }, testSecret, { expiresIn: '5m' })
     await timed('dashboard burst', () => dashboard(token))
   }))
-  console.log('Login interval (ms)', loginInterval)
+  const loginFirst = process.argv.includes('--login-first')
+  if (!loginFirst) await panelBurst()
+  console.log('Login interval (ms)', loginInterval, 'login first', loginFirst)
   await Promise.all(users.map(async (user, i) => {
     if (loginInterval) await sleep(i * loginInterval)
     const token = await timed('login', async () => {
@@ -314,6 +362,7 @@ async function measureCapacity() {
       await timed('dashboard after login', () => dashboard(token))
     }
   }))
+  if (loginFirst) await panelBurst()
   for (const [name, values] of samples) {
     values.sort((a, b) => a - b)
     const ms = (p: number) => Math.round(values[Math.ceil(values.length * p) - 1])

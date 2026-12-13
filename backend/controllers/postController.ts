@@ -76,6 +76,7 @@ export const listPosts = asyncHandler<AuthenticatedRequest>(async (req, res) => 
     : undefined
 
   const result = await postService.listPosts(
+    req.userId, isAdmin,
     {
       domain: text(q.domain),
       expertise: text(q.expertise),

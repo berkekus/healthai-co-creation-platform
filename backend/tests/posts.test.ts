@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { api, createUser, createPost, futureDate } from './helpers'
+import { api, createUser, createPost, createPublishedPost, futureDate } from './helpers'
 import Meeting from '../models/Meeting'
 import Post from '../models/Post'
 
@@ -306,4 +306,26 @@ describe('Post domains', () => {
       .set('Authorization', `Bearer ${owner.token}`)
     expect(res.body.data.posts.map((p: { id: string }) => p.id)).toContain(post.id)
   })
+})
+
+it('keeps meeting-only details with the author across lists, search, detail and interest', async () => {
+  const owner = await createUser()
+  const reader = await createUser()
+  const description = 'Private details for the meeting only: confidentialphrase'
+  const post = await createPublishedPost(owner.token, { confidentiality: 'meeting_only', description })
+  const url = '/api/posts/' + post.id
+  const auth = 'Bearer ' + reader.token
+  expect((await api.get(url).set('Authorization', 'Bearer ' + owner.token)).body.data.description).toBe(description)
+  for (const path of ['/api/posts', '/api/posts?sort=relevance', url]) {
+    const res = await api.get(path).set('Authorization', auth)
+    expect(res.status).toBe(200)
+    expect((res.body.data.posts?.[0] ?? res.body.data).description).toBe('')
+  }
+  const search = await api.get('/api/posts?search=confidentialphrase').set('Authorization', auth)
+  expect(search.body.data.total).toBe(0)
+  for (let i = 0; i < 2; i++) {
+    const res = await api.post(url + '/interest').set('Authorization', auth)
+    expect(res.status).toBe(200)
+    expect(res.body.data.description).toBe('')
+  }
 })

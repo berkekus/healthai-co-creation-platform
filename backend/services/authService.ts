@@ -152,7 +152,7 @@ export async function registerUser(data: {
   return { user: sanitize(user), requiresVerification: true }
 }
 
-export async function verifyEmail(token: string) {
+export async function verifyEmail(token: string, password: unknown) {
   const hash = hashToken(token)
   const now = new Date()
   const user = await User.findOne({
@@ -160,18 +160,24 @@ export async function verifyEmail(token: string) {
       { verifyToken: hash, verifyTokenExpires: { $gt: now } },
       { previousVerifyTokens: { $elemMatch: { hash, expires: { $gt: now } } } },
     ],
-  })
+  }).select('+password')
   if (!user) throw makeError('This verification link is invalid or has expired', 400)
   // The links are kept until they expire, so opening one again (a second click,
   // a mail scanner that got there first) explains itself instead of failing.
   // It does not sign anyone in a second time.
   if (user.isVerified) throw makeError('This email address is already verified', 409)
 
-  user.isVerified = true
-  await user.save()
-
-  const jwtToken = signToken(user)
-  return { user: sanitize(user), token: jwtToken }
+  // The inbox owner must also know the password set during registration.
+  if (typeof password !== 'string' || !password || !await verifyPassword(password, user.password)) {
+    throw makeError('Confirm the registration password or reset it by email', 422)
+  }
+  const verified = await User.findOneAndUpdate(
+    { _id: user._id, isVerified: false, password: user.password },
+    { $set: { isVerified: true } },
+    { returnDocument: 'after' },
+  )
+  if (!verified) throw makeError('This email address is already verified', 409)
+  return { user: sanitize(verified), token: signToken(verified) }
 }
 
 export async function resendVerification(email: string) {

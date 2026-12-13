@@ -828,6 +828,8 @@
     },
     "verify": {
       "verifying": "Verificando tu correo electrónico…",
+      "confirmRegistration": "Introduce la contraseña del registro. Si no solicitaste esta cuenta, cierra esta página.",
+      "mismatch": "La contraseña no coincide. Inténtalo de nuevo o restablécela por correo.",
       "verifyingWait": "Espera un momento.",
       "successTitle": "¡Correo verificado!",
       "successDesc": "Bienvenido a bordo. Tu correo está confirmado y tu cuenta está lista.",
@@ -1201,7 +1203,7 @@
     "allOperational": "Todos los sistemas operativos",
     "verification": {
       "title": "Cola de verificación",
-      "pending": "usuarios a la espera de verificación manual",
+      "pending": "usuarios pendientes de verificación por correo",
       "verify": "Verificar",
       "noPending": "No hay usuarios pendientes de verificación",
       "loading": "Cargando…",

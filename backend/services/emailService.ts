@@ -116,7 +116,7 @@ export async function sendVerificationEmail(to: string, token: string, name: str
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px;">
       <h1 style="color: #36213E;">Welcome to HEALTH AI, ${escapeHtml(name)}!</h1>
-      <p>Click the button below to verify your account. This link will expire in 24 hours.</p>
+      <p>Open the link and enter the password you used to register. This link will expire in 24 hours.</p>
       <p style="margin: 32px 0;">
         <a href="${verifyUrl}" style="background: #36213E; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">
           Verify my email

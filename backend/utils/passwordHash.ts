@@ -32,7 +32,8 @@ export function createPasswordQueue(concurrency: number) {
   }
 }
 
-const run = createPasswordQueue(process.env.BCRYPT_CONCURRENCY === '2' ? 2 : 1)
+const workers = process.env.BCRYPT_CONCURRENCY
+const run = createPasswordQueue(workers === '4' && Number(process.env.UV_THREADPOOL_SIZE) >= 6 ? 4 : workers === '2' ? 2 : 1)
 
 export function hashPassword(password: string): Promise<string> {
   return run(() => bcrypt.hash(password, SALT_ROUNDS))

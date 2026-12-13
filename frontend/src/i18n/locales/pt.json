@@ -828,6 +828,8 @@
     },
     "verify": {
       "verifying": "A verificar o seu email…",
+      "confirmRegistration": "Introduza a palavra-passe usada no registo. Se não pediu esta conta, feche a página.",
+      "mismatch": "A palavra-passe não corresponde. Tente novamente ou redefina-a por e-mail.",
       "verifyingWait": "Por favor, aguarde um momento.",
       "successTitle": "Email verificado!",
       "successDesc": "Bem-vindo a bordo. O seu e-mail foi confirmado e a sua conta está pronta.",
@@ -1201,7 +1203,7 @@
     "allOperational": "Todos os sistemas operacionais",
     "verification": {
       "title": "Fila de verificação",
-      "pending": "utilizadores à espera de verificação manual",
+      "pending": "utilizadores a aguardar confirmação por e-mail",
       "verify": "Verificar",
       "noPending": "Não há utilizadores pendentes de verificação",
       "loading": "A carregar…",

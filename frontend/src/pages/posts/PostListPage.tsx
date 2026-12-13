@@ -1071,7 +1071,7 @@ function toDirectoryPost(
     initials: initials(post.authorName),
     tags,
     title: post.title,
-    description: post.description,
+    description: post.confidentiality === 'meeting_only' ? t('posts.detail.ndaNotice') : post.description,
     author: post.authorName,
     location: `${post.city}, ${formatCountry(post.country)}`,
     daysLeft: days > 0 && post.status === 'active' ? t('posts.daysLeft', { count: days }) : undefined,

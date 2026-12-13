@@ -278,7 +278,7 @@ describe('POST /api/auth/verify-email', () => {
       { verifyToken: hashedToken, verifyTokenExpires: new Date(Date.now() + 86400_000) }
     )
 
-    const res = await api.post('/api/auth/verify-email').send({ token: rawToken })
+    const res = await api.post('/api/auth/verify-email').send({ token: rawToken, password: 'password123' })
     expect(res.status).toBe(200)
     expect(res.body.data.token).toBeTruthy()
     expect(res.body.data.user.isVerified).toBe(true)
@@ -308,11 +308,21 @@ describe('POST /api/auth/verify-email', () => {
     return { email, rawToken }
   }
 
+  it('requires the registration password and consumes verification only once', async () => {
+    const { email, rawToken: token } = await registerWithKnownToken()
+    const verify = (password?: string) => api.post('/api/auth/verify-email').send({ token, password })
+    expect((await verify()).status).toBe(422)
+    expect((await verify('another-password')).status).toBe(422)
+    expect((await User.findOne({ email }))?.isVerified).toBe(false)
+    const results = await Promise.all([verify('password123'), verify('password123')])
+    expect(results.map(r => r.status).sort()).toEqual([200, 409])
+  })
+
   it('keeps an earlier link working after a new one is sent', async () => {
     const { email, rawToken } = await registerWithKnownToken()
     expect((await api.post('/api/auth/resend-verification').send({ email })).status).toBe(200)
 
-    const res = await api.post('/api/auth/verify-email').send({ token: rawToken })
+    const res = await api.post('/api/auth/verify-email').send({ token: rawToken, password: 'password123' })
     expect(res.status).toBe(200)
     expect(res.body.data.user.isVerified).toBe(true)
   })
@@ -322,14 +332,14 @@ describe('POST /api/auth/verify-email', () => {
     await User.updateOne({ email: email.toLowerCase() }, { verifyTokenExpires: new Date(Date.now() - 1000) })
     await api.post('/api/auth/resend-verification').send({ email })
 
-    expect((await api.post('/api/auth/verify-email').send({ token: rawToken })).status).toBe(400)
+    expect((await api.post('/api/auth/verify-email').send({ token: rawToken, password: 'password123' })).status).toBe(400)
   })
 
   it('answers 409 without signing in again when a used link is opened a second time', async () => {
     const { rawToken } = await registerWithKnownToken()
-    expect((await api.post('/api/auth/verify-email').send({ token: rawToken })).status).toBe(200)
+    expect((await api.post('/api/auth/verify-email').send({ token: rawToken, password: 'password123' })).status).toBe(200)
 
-    const again = await api.post('/api/auth/verify-email').send({ token: rawToken })
+    const again = await api.post('/api/auth/verify-email').send({ token: rawToken, password: 'password123' })
     expect(again.status).toBe(409)
     expect(again.body.data?.token).toBeUndefined()
   })

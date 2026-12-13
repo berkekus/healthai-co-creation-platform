@@ -828,6 +828,8 @@
     },
     "verify": {
       "verifying": "E-postanız doğrulanıyor…",
+      "confirmRegistration": "Kayıt sırasında kullandığınız şifreyi girin. Bu hesabı siz açmadıysanız sayfayı kapatın.",
+      "mismatch": "Şifre eşleşmiyor. Tekrar deneyin veya e-posta ile sıfırlayın.",
       "verifyingWait": "Lütfen bir saniye bekleyin.",
       "successTitle": "E-posta doğrulandı!",
       "successDesc": "Aramıza hoş geldiniz. E-posta adresiniz doğrulandı ve hesabınız hazır.",
@@ -1201,7 +1203,7 @@
     "allOperational": "Tüm sistemler çalışıyor",
     "verification": {
       "title": "Doğrulama Kuyruğu",
-      "pending": "kullanıcı manuel doğrulama bekliyor",
+      "pending": "kullanıcı e-posta doğrulaması bekliyor",
       "verify": "Doğrula",
       "noPending": "Doğrulama bekleyen kullanıcı yok",
       "loading": "Yükleniyor…",

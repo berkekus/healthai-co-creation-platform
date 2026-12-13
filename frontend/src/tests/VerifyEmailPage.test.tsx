@@ -20,12 +20,28 @@ describe('VerifyEmailPage', () => {
     useAuthStore.setState({ error: null, errorStatus: null, pendingVerificationEmail: null, verificationResent: false, registrationDraft: null })
   })
 
+  function confirm() {
+    expect(api.post).not.toHaveBeenCalled()
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'registration-password' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Verify your email' }))
+  }
+
+  it('keeps the account pending on a password mismatch and offers recovery', async () => {
+    vi.mocked(api.post).mockRejectedValue(apiError('mismatch', 422))
+    render(<MemoryRouter initialEntries={['/verify-email?token=test']}><VerifyEmailPage /></MemoryRouter>)
+    confirm()
+    expect(await screen.findByRole('alert')).toHaveTextContent('does not match')
+    expect(api.post).toHaveBeenCalledWith('/auth/verify-email', { token: 'test', password: 'registration-password' })
+    expect(screen.getByRole('link', { name: /reset/i })).toHaveAttribute('href', '/forgot-password')
+  })
+
   const apiError = (message: string, status: number) => Object.assign(new Error(message), { status })
 
   it('explains a dead link in plain words instead of the server message', async () => {
     vi.mocked(api.post).mockRejectedValue(apiError('This verification link is invalid or has expired', 400))
     render(<MemoryRouter initialEntries={['/verify-email?token=expired']}><VerifyEmailPage /></MemoryRouter>)
 
+    confirm()
     expect(await screen.findByText(/Verification links work for 24 hours/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /resend verification/i })).toBeInTheDocument()
   })
@@ -34,6 +50,7 @@ describe('VerifyEmailPage', () => {
     vi.mocked(api.post).mockRejectedValue(apiError('This email address is already verified', 409))
     render(<MemoryRouter initialEntries={['/verify-email?token=used']}><VerifyEmailPage /></MemoryRouter>)
 
+    confirm()
     expect(await screen.findByRole('heading', { name: 'Already verified' })).toHaveFocus()
     expect(screen.getByRole('link', { name: /sign in/i })).toHaveAttribute('href', '/login')
     expect(screen.queryByText('Verification failed.')).not.toBeInTheDocument()
@@ -78,6 +95,7 @@ describe('VerifyEmailPage', () => {
     vi.mocked(api.post).mockRejectedValue(new Error('Invalid or expired verification token'))
     render(<MemoryRouter initialEntries={['/verify-email?token=expired-title']}><VerifyEmailPage /></MemoryRouter>)
 
+    confirm()
     expect(await screen.findByRole('heading', { name: 'Verification failed.' })).toBeInTheDocument()
   })
 
@@ -92,6 +110,7 @@ describe('VerifyEmailPage', () => {
       </MemoryRouter>,
     )
 
+    confirm()
     const heading = await screen.findByRole('heading', { name: 'Email verified!' })
     expect(heading).toHaveFocus()
     await new Promise(resolve => setTimeout(resolve, 2000))
@@ -103,6 +122,7 @@ describe('VerifyEmailPage', () => {
     vi.mocked(api.post).mockResolvedValue({ data: { success: true, data: { user: { id: 'alice', name: 'Alice' }, token: 'jwt' } } })
     render(<StrictMode><MemoryRouter initialEntries={['/verify-email?token=strict-mode']}><VerifyEmailPage /></MemoryRouter></StrictMode>)
 
+    confirm()
     expect(await screen.findByRole('heading', { name: 'Email verified!' })).toBeInTheDocument()
     expect(vi.mocked(api.post).mock.calls.filter(([url]) => url === '/auth/verify-email')).toHaveLength(1)
   })
