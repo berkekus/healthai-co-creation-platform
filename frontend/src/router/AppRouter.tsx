@@ -48,7 +48,7 @@ function PageLoader() {
 
 export default function AppRouter() {
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <ScrollToTop />
       {/* Last line of defence: layouts have their own boundary around the page. */}
       <ErrorBoundary>

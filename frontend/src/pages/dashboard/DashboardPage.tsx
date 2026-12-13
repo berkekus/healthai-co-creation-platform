@@ -10,7 +10,9 @@ import { ROUTES } from '../../constants/routes'
 import { Badge, ButtonLink, Card, IconButton } from '../../components/ui'
 import { useAuthStore } from '../../store/authStore'
 import { useMeetingStore } from '../../store/meetingStore'
-import { usePostList } from '../../hooks/usePostList'
+import { useQuery } from '@tanstack/react-query'
+import { postKeys } from '../../lib/queryClient'
+import { normalisePost } from '../../lib/postsApi'
 import type { Meeting } from '../../types/meeting.types'
 import type { Post } from '../../types/post.types'
 import { postDomains } from '../../constants/domains'
@@ -18,11 +20,16 @@ import { postDomains } from '../../constants/domains'
 export default function DashboardPage() {
   const { user } = useAuthStore()
   const { getByUser, fetchByUser } = useMeetingStore()
-  // Counts come from the server totals, so they stay right however many posts the user has.
-  const mine = usePostList({ page: 1, limit: 5, mine: true, sort: 'newest' })
-  const activeMine = usePostList({ page: 1, limit: 1, mine: true, status: 'active' })
-  const scheduledMine = usePostList({ page: 1, limit: 1, mine: true, status: 'meeting_scheduled' })
-  const draftsMine = usePostList({ page: 1, limit: 1, mine: true, status: 'draft' })
+  const mine = useQuery({
+    queryKey: [...postKeys.all, 'dashboard', user?.id],
+    enabled: Boolean(user?.id),
+    queryFn: async ({ signal }) => {
+      const { data } = await api.get<{ data: { posts: Post[]; total: number; open: number; drafts: number } }>(
+        '/posts/dashboard', { signal },
+      )
+      return { ...data.data, posts: data.data.posts.map(normalisePost) }
+    },
+  })
   const recentPosts = mine.data?.posts ?? []
   const myPostCount = mine.data?.total ?? 0
 
@@ -34,7 +41,7 @@ export default function DashboardPage() {
   const upcomingMeetings = myMeetings.filter(meeting =>
     meeting.status === 'confirmed' || meeting.status === 'pending'
   )
-  const activeListings = (activeMine.data?.total ?? 0) + (scheduledMine.data?.total ?? 0)
+  const activeListings = mine.data?.open ?? 0
   const isNewUser = mine.isSuccess && myPostCount === 0 && myMeetings.length === 0
 
   // overflow-x-clip: the weekly summary's backdrop reaches past the right edge and scrolled the page sideways.
@@ -52,7 +59,7 @@ export default function DashboardPage() {
           <OnboardingPanel />
         ) : (
           <section className="mt-10 grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,680px)_minmax(0,700px)] xl:gap-28">
-            <RecentPosts posts={recentPosts} draftCount={draftsMine.data?.total ?? 0} />
+            <RecentPosts posts={recentPosts} draftCount={mine.data?.drafts ?? 0} />
             <UpcomingMeetings meetings={upcomingMeetings} userId={user?.id ?? ''} />
           </section>
         )}

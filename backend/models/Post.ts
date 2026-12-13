@@ -8,6 +8,7 @@ export type ConfidentialityLevel = 'public_pitch' | 'meeting_only'
 export type PostAuthorRole = 'engineer' | 'healthcare_professional'
 
 export interface IPost extends Document {
+  readonly id: string
   title: string
   authorId: Types.ObjectId
   authorName: string

@@ -4,28 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ROUTES } from '../../constants/routes'
 import { useAuthStore } from '../../store/authStore'
 
-type Status = 'idle' | 'verifying' | 'success' | 'already' | 'error'
-
-type Outcome = { error: string | null; errorStatus: number | null }
-
-/**
- * One request per link. The effect runs again under StrictMode and whenever the
- * language changes; a second POST of the same token answers 409, so the person who
- * had just verified saw "Already verified" instead of the confirmation.
- */
-const verifications = new Map<string, Promise<Outcome>>()
-
-function verifyOnce(token: string, verify: (token: string) => Promise<void>): Promise<Outcome> {
-  let pending = verifications.get(token)
-  if (!pending) {
-    pending = verify(token).then(() => {
-      const { error, errorStatus } = useAuthStore.getState()
-      return { error, errorStatus }
-    })
-    verifications.set(token, pending)
-  }
-  return pending
-}
+type Status = 'idle' | 'confirm' | 'verifying' | 'success' | 'already' | 'error'
 
 export default function VerifyEmailPage() {
   const { t } = useTranslation()
@@ -34,33 +13,30 @@ export default function VerifyEmailPage() {
   const successHeading = useRef<HTMLHeadingElement>(null)
   const token = searchParams.get('token')
 
-  const [status, setStatus] = useState<Status>(token ? 'verifying' : 'idle')
+  const [status, setStatus] = useState<Status>(token ? 'confirm' : 'idle')
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [resendEmail, setResendEmail] = useState(pendingVerificationEmail ?? '')
   const [resendSent, setResendSent] = useState(false)
   const [resendError, setResendError] = useState<string | null>(null)
   const [resending, setResending] = useState(false)
 
-  useEffect(() => {
-    if (!token) return
-    let mounted = true
-    ;(async () => {
-      try {
-        const { error: err, errorStatus } = await verifyOnce(token, verifyEmail)
-        if (!mounted) return
-        if (errorStatus === 409) setStatus('already')
-        // 400 is a dead link; the server's wording is technical and not translated.
-        else if (errorStatus === 400) { setStatus('error'); setErrorMsg(t('authPage.verify.linkInvalid')) }
-        else if (err) { setStatus('error'); setErrorMsg(err) }
-        // No automatic redirect: the user reads the confirmation and continues when ready.
-        else setStatus('success')
-      } catch (e) {
-        if (!mounted) return
-        setStatus('error'); setErrorMsg((e as Error).message)
-      }
-    })()
-    return () => { mounted = false }
-  }, [token, verifyEmail, t])
+  const confirm = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!token || status !== 'confirm') return
+    const password = String(new FormData(event.currentTarget).get('password') ?? '')
+    setStatus('verifying')
+    setErrorMsg(null)
+    await verifyEmail(token, password)
+    const { error, errorStatus } = useAuthStore.getState()
+    if (errorStatus === 409) setStatus('already')
+    else if (errorStatus === 400) {
+      setErrorMsg(t('authPage.verify.linkInvalid'))
+      setStatus('error')
+    } else if (error) {
+      setErrorMsg(errorStatus === 422 ? t('authPage.verify.mismatch') : error)
+      setStatus(errorStatus === 422 || errorStatus === 429 ? 'confirm' : 'error')
+    } else setStatus('success')
+  }
 
   // The result replaces the page without user action, so move focus there for screen readers.
   useEffect(() => {
@@ -75,6 +51,27 @@ export default function VerifyEmailPage() {
     setResending(false)
     if (sent) setResendSent(true)
     else setResendError(useAuthStore.getState().error ?? t('authPage.verify.resendFailed'))
+  }
+
+  if (status === 'confirm') {
+    return (
+      <PageShell>
+        <form onSubmit={confirm} className="mx-auto max-w-md space-y-5 py-12">
+          <h1 className="text-3xl font-black text-hai-plum">{t('auth.verify.title')}</h1>
+          <p>{t('authPage.verify.confirmRegistration')}</p>
+          <label className="block font-semibold">
+            {t('auth.login.password')}
+            <input name="password" type="password" autoComplete="current-password" required autoFocus
+              className="mt-2 block w-full rounded-xl border border-line px-4 py-3" />
+          </label>
+          {errorMsg && <p role="alert" className="text-red-700">{errorMsg}</p>}
+          <button type="submit" className="w-full rounded-full bg-hai-plum px-5 py-3 font-bold text-white">
+            {t('auth.verify.title')}
+          </button>
+          <Link className="block underline" to={ROUTES.FORGOT_PASSWORD}>{t('authPage.verify.pendingResetLink')}</Link>
+        </form>
+      </PageShell>
+    )
   }
 
   if (status === 'verifying') {

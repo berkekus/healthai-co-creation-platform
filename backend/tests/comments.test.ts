@@ -58,6 +58,7 @@ describe('POST /api/posts/:id/comments — notifications', () => {
     const visitor = await createUser()
     const ownerComment = await comment(owner.token, post.id, 'We are looking for a signal-processing engineer.')
 
+    expect(ownerComment.status, ownerComment.body.message).toBe(201)
     await comment(visitor.token, post.id, 'I have worked on ECG denoising for five years.', ownerComment.body.data.id)
 
     expect(await Notification.countDocuments({ userId: owner.user.id })).toBe(1)

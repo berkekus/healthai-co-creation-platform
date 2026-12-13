@@ -166,7 +166,7 @@ export async function acceptMeeting(id: string, ownerId: string) {
   const meeting = await Meeting.findOneAndUpdate(
     { _id: id, ownerId, status: 'pending' },
     { $set: { status: 'time_proposed' } },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (!meeting) return await resolveUpdateFailure(id, ownerId, 'ownerId', 'accept')
 
@@ -241,7 +241,7 @@ export async function declineMeeting(id: string, ownerId: string, reason?: strin
   const meeting = await Meeting.findOneAndUpdate(
     { _id: id, ownerId, status: { $in: ['pending', 'time_proposed'] } },
     { $set: update },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (!meeting) await resolveUpdateFailure(id, ownerId, 'ownerId', 'decline')
 
@@ -269,7 +269,7 @@ export async function cancelMeeting(id: string, userId: string, reason?: string)
       status: { $nin: ['declined', 'cancelled'] },
     },
     { $set: update },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (!meeting) await resolveUpdateFailure(id, userId, null, 'cancel')
 
@@ -296,7 +296,7 @@ export async function rescheduleMeeting(id: string, requesterId: string, slots: 
   const meeting = await Meeting.findOneAndUpdate(
     { _id: id, requesterId, status: { $in: ['time_proposed', 'confirmed'] } },
     { $set: { status: 'time_proposed', proposedSlots }, $unset: { confirmedSlot: 1 } },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (!meeting) await resolveUpdateFailure(id, requesterId, 'requesterId', 'reschedule')
 
@@ -322,7 +322,7 @@ export async function completeMeeting(id: string, userId: string) {
       status: 'confirmed',
     },
     { $set: { status: 'completed' } },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (!meeting) await resolveUpdateFailure(id, userId, null, 'complete')
 

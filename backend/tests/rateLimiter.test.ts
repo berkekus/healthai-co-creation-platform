@@ -18,6 +18,13 @@ describe('rate limits', () => {
       expect((await wrongLogin(uniqueEmail())).status).toBe(401)
     })
 
+    it('limits repeated failures on one verification link independently of other links', async () => {
+      const verify = (token: string) => api.post('/api/auth/verify-email').send({ token })
+      for (let i = 0; i < 10; i++) expect((await verify('expired')).status).toBe(400)
+      expect((await verify('expired')).status).toBe(429)
+      expect((await verify('different')).status).toBe(400)
+    })
+
     it('does not count successful sign-ins', async () => {
       const { email, password } = await createUser()
       for (let i = 0; i < 12; i++) {

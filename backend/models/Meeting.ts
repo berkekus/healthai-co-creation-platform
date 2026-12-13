@@ -23,6 +23,7 @@ export interface IAiSummary {
 }
 
 export interface IMeeting extends Document {
+  readonly id: string
   postId: Types.ObjectId
   postTitle: string
   requesterId: Types.ObjectId

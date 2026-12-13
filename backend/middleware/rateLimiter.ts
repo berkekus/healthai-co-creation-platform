@@ -1,18 +1,16 @@
+import { createHash } from 'crypto'
 import type { Request } from 'express'
 import { rateLimit, ipKeyGenerator, type Options } from 'express-rate-limit'
 
 /**
- * On in production, off elsewhere; RATE_LIMIT_ENABLED=true|false overrides either way.
+ * Always on in production. Other environments can opt in.
  *
  * The October usability session had a whole classroom behind one university IP, and
  * per-IP limits locked them out together. So limits that matter are now counted per
  * account (or per email address), and the per-IP limit is only a high ceiling.
  */
 function limitsEnabled(): boolean {
-  const flag = process.env.RATE_LIMIT_ENABLED
-  if (flag === 'true') return true
-  if (flag === 'false') return false
-  return process.env.NODE_ENV === 'production'
+  return process.env.NODE_ENV === 'production' || process.env.RATE_LIMIT_ENABLED === 'true'
 }
 
 const ipKey = (req: Request) => ipKeyGenerator(req.ip ?? '')
@@ -52,6 +50,14 @@ export const loginLimiter = limiter({
   keyGenerator: req => `${ipKey(req)}|${emailOf(req)}`,
 })
 
+// A classroom can share one IP. Count failures separately for each email link.
+export const verificationLimiter = limiter({
+  windowMs: 15 * MINUTE,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  keyGenerator: req => createHash('sha256').update(typeof req.body?.token === 'string' ? req.body.token : '').digest('hex'),
+})
+
 /**
  * Requests that send an email (sign-up link, reset link, re-sent link), per recipient.
  * A rejected request (typo'd domain, address already registered) sends nothing,
@@ -69,6 +75,10 @@ export const emailActionLimiter = limiter({
  * so one person clicking through every page cannot spend it for the rest.
  */
 export const aiLimiter = limiter({ windowMs: HOUR, limit: 100, keyGenerator: userKey })
+
+// Bound authentication work before protect, then isolate each member's query budget.
+export const dashboardIpLimiter = limiter({ windowMs: MINUTE, limit: 1200, keyGenerator: ipKey })
+export const dashboardUserLimiter = limiter({ windowMs: MINUTE, limit: 60, keyGenerator: userKey })
 
 /** POST /api/posts — new posts per member per day. */
 export const postCreateLimiter = limiter({ windowMs: 24 * HOUR, limit: 30, keyGenerator: userKey })

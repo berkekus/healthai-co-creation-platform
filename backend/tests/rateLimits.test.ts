@@ -40,6 +40,20 @@ async function student(role: 'engineer' | 'healthcare_professional' = 'engineer'
 }
 
 describe('rate limits for a class sharing one IP', () => {
+  it('limits dashboard traffic before authentication and separately for each member', async () => {
+    const path = '/api/posts/dashboard'
+    const anonymous = await api.get(path)
+    expect(anonymous.status).toBe(401)
+    expect(anonymous.headers['ratelimit-limit']).toBe('1200')
+
+    const first = await student()
+    const second = await student()
+    const dashboard = (token: string) => api.get(path).set('Authorization', `Bearer ${token}`)
+    for (let i = 0; i < 60; i++) expect((await dashboard(first.token)).status).toBe(200)
+    expect((await dashboard(first.token)).status).toBe(429)
+    expect((await dashboard(second.token)).status).toBe(200)
+  })
+
   it('lets 60 students sign in from the same network', async () => {
     const students = await Promise.all(Array.from({ length: 60 }, () => student()))
 

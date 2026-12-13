@@ -34,15 +34,15 @@ Rate limits (`429` when exceeded). They are on in production and off elsewhere; 
 
 | Endpoints | Limit |
 |---|---|
-| `register`, `login`, `forgot-password`, `resend-verification`, `reset-password` | 3000 requests / 15 min per IP, shared |
+| `register`, `login`, `verify-email`, `forgot-password`, `resend-verification`, `reset-password` | 3000 requests / 15 min per IP, shared |
 | `login` | 10 failed attempts / 15 min per email and IP |
 | `register`, `forgot-password`, `resend-verification` | 5 mails / hour per email address |
 
-Password checks run one at a time. During a burst of sign-ins, a request that waits more than 30 s for its turn gets `503` and can be retried.
+Password checks run one at a time by default. During a burst of sign-ins, a request that waits more than 30 s for its turn gets `503` and can be retried.
 
 ### POST `/api/auth/register`
 
-Create a new account. Returns token immediately (no email verification step).
+Start registration. Verification is required before sign-in. A repeated request for a pending address sends another link and preserves the original password.
 
 **Body**
 ```json
@@ -50,7 +50,7 @@ Create a new account. Returns token immediately (no email verification step).
   "name": "Dr. Jane Smith",
   "email": "jane@university.edu",
   "password": "password123",
-  "role": "engineer | healthcare_professional | admin",
+  "role": "engineer | healthcare_professional",
   "institution": "Charité Berlin",
   "city": "Berlin",
   "country": "Germany"
@@ -73,17 +73,29 @@ Create a new account. Returns token immediately (no email verification step).
       "bio": null,
       "avatarUrl": null,
       "expertiseTags": [],
-      "isVerified": true,
+      "isVerified": false,
       "isSuspended": false,
       "lastActive": "2024-01-01T00:00:00.000Z",
       "createdAt": "2024-01-01T00:00:00.000Z"
     },
-    "token": "eyJ..."
+    "requiresVerification": true
   }
 }
 ```
 
 **Errors** — `400` missing/invalid fields · `409` email already registered
+
+---
+
+### POST `/api/auth/verify-email`
+
+Send the link token and the original registration password together.
+
+```json
+{ "token": "<email link token>", "password": "<registration password>" }
+```
+
+A successful request returns `data.user` and `data.token`. Invalid links return 400, previously verified accounts return 409 and a missing or incorrect password returns 422. After 10 failed attempts per link in 15 minutes, the endpoint returns 429. The password reset flow can recover a pending account. Administrators can request another email via `/api/auth/resend-verification`.
 
 ---
 
@@ -94,7 +106,7 @@ Create a new account. Returns token immediately (no email verification step).
 { "email": "jane@university.edu", "password": "password123" }
 ```
 
-**Response 200** — same envelope as register (`user` + `token`)
+**Response 200** — same envelope as verification (`user` + `token`)
 
 **Errors** — `400` missing fields · `401` invalid credentials · `403` account suspended
 
@@ -240,6 +252,10 @@ Get a single user by ID (any authenticated user).
 ---
 
 ## Posts — `/api/posts`
+
+### GET `/api/posts/dashboard` 🔒
+
+Returns the signed-in member's post counts and five most recent posts. The endpoint allows 1,200 requests per minute per IP before authentication and 60 per minute per authenticated member. Exceeding either limit returns HTTP 429.
 
 All endpoints require authentication.
 

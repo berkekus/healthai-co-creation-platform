@@ -22,6 +22,7 @@ export type BadgeId =
   | 'early_adopter'
 
 export interface IUser extends Document {
+  readonly id: string
   name: string
   email: string
   password: string

@@ -7,8 +7,7 @@
  * with nothing on screen to explain why — which is how a single unset variable
  * once locked every visitor out of both signing in and signing up.
  *
- * Treat the captcha as a gate only when there is a captcha. The API applies the
- * same rule from its side: verifyTurnstile passes when no secret is set.
+ * Production requires matching real keys on the frontend and API.
  */
 const raw = import.meta.env.VITE_TURNSTILE_SITE_KEY
 

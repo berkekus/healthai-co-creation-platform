@@ -49,6 +49,7 @@ jobs:
           path: ~/.cache/mongodb-binaries
           key: mongodb-binaries-ubuntu-24.04-${{ hashFiles('backend/package-lock.json') }}
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run build # type-checks the code, tests and scripts, like the deploy does
       - run: npm test
       - run: npm run smoke # starts the built server and uses it over HTTP
@@ -68,5 +69,6 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm test
       - run: npm run build # the same command Vercel runs

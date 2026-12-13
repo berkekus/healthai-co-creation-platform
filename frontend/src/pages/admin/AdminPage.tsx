@@ -313,9 +313,15 @@ function VerificationQueueTab() {
 
   useEffect(() => { load() }, [])
 
-  const handleVerify = async (userId: string) => {
-    await api.patch(`/auth/users/${userId}/verify`)
-    setPending(prev => prev.filter(u => u.id !== userId))
+  const [delivery, setDelivery] = useState<Record<string, 'sending' | 'sent' | 'error'>>({})
+  const resend = async (user: User) => {
+    setDelivery(prev => ({ ...prev, [user.id]: 'sending' }))
+    try {
+      await api.post('/auth/resend-verification', { email: user.email })
+      setDelivery(prev => ({ ...prev, [user.id]: 'sent' }))
+    } catch {
+      setDelivery(prev => ({ ...prev, [user.id]: 'error' }))
+    }
   }
 
   return (
@@ -324,7 +330,7 @@ function VerificationQueueTab() {
         <h1 className="text-xl font-black text-ink">{t('admin.verification.title')}</h1>
         <p className="text-sm text-ink-muted mt-0.5">{loading ? '…' : pending.length} {t('admin.verification.pending')}</p>
       </div>
-      <div className="bg-white rounded-2xl border border-line overflow-hidden">
+      <div className="bg-white rounded-2xl border border-line overflow-x-auto">
         {loading ? (
           <div className="px-6 py-12 text-center text-sm text-ink-muted">{t('admin.verification.loading')}</div>
         ) : pending.length === 0 ? (
@@ -359,12 +365,14 @@ function VerificationQueueTab() {
                   <td className="px-6 py-3.5 text-ink-muted">{new Date(u.createdAt).toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short', year: 'numeric' })}</td>
                   <td className="px-6 py-3.5 text-right">
                     <button
-                      onClick={() => handleVerify(u.id)}
+                      disabled={delivery[u.id] === 'sending' || delivery[u.id] === 'sent'}
+                      onClick={() => resend(u)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink text-white text-xs font-bold hover:bg-black transition-colors"
                     >
                       <UserCheck size={13} />
-                      {t('admin.verification.verify')}
+                      {delivery[u.id] === 'sent' ? t('authPage.verify.sent') : t('authPage.verify.resend')}
                     </button>
+                    {delivery[u.id] === 'error' && <p role="alert">{t('authPage.verify.resendFailed')}</p>}
                   </td>
                 </tr>
               ))}

@@ -152,7 +152,7 @@ export async function registerUser(data: {
   return { user: sanitize(user), requiresVerification: true }
 }
 
-export async function verifyEmail(token: string) {
+export async function verifyEmail(token: string, password: unknown) {
   const hash = hashToken(token)
   const now = new Date()
   const user = await User.findOne({
@@ -160,18 +160,24 @@ export async function verifyEmail(token: string) {
       { verifyToken: hash, verifyTokenExpires: { $gt: now } },
       { previousVerifyTokens: { $elemMatch: { hash, expires: { $gt: now } } } },
     ],
-  })
+  }).select('+password')
   if (!user) throw makeError('This verification link is invalid or has expired', 400)
   // The links are kept until they expire, so opening one again (a second click,
   // a mail scanner that got there first) explains itself instead of failing.
   // It does not sign anyone in a second time.
   if (user.isVerified) throw makeError('This email address is already verified', 409)
 
-  user.isVerified = true
-  await user.save()
-
-  const jwtToken = signToken(user)
-  return { user: sanitize(user), token: jwtToken }
+  // The inbox owner must also know the password set during registration.
+  if (typeof password !== 'string' || !password || !await verifyPassword(password, user.password)) {
+    throw makeError('Confirm the registration password or reset it by email', 422)
+  }
+  const verified = await User.findOneAndUpdate(
+    { _id: user._id, isVerified: false, password: user.password },
+    { $set: { isVerified: true } },
+    { returnDocument: 'after' },
+  )
+  if (!verified) throw makeError('This email address is already verified', 409)
+  return { user: sanitize(verified), token: signToken(verified) }
 }
 
 export async function resendVerification(email: string) {
@@ -218,7 +224,7 @@ export async function acceptTerms(userId: string, version: unknown) {
   const updated = await User.findOneAndUpdate(
     { _id: userId, termsAcceptedVersion: { $ne: TERMS_VERSION } },
     { $set: { termsAcceptedVersion: TERMS_VERSION, termsAcceptedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (updated) return { user: sanitize(updated), recorded: true }
   return { user: await getUserById(userId), recorded: false }
@@ -233,7 +239,7 @@ export async function updateNotifPrefs(
   for (const key of allowed) {
     if (typeof prefs[key] === 'boolean') update[`notifPrefs.${key}`] = prefs[key]
   }
-  const user = await User.findByIdAndUpdate(userId, { $set: update }, { new: true })
+  const user = await User.findByIdAndUpdate(userId, { $set: update }, { returnDocument: 'after' })
   if (!user) throw makeError('User not found', 404)
   return sanitize(user)
 }
@@ -250,7 +256,7 @@ export async function updateUserProfile(
   const user = await User.findByIdAndUpdate(
     userId,
     update,
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   )
   if (!user) throw makeError('User not found', 404)
   return sanitize(user)
@@ -338,7 +344,10 @@ export async function exportUserData(userId: string) {
   ])
   if (!user) throw makeError('User not found', 404)
 
-  const { password: _pw, verifyToken: _vt, verifyTokenExpires: _vte, ...safeUser } = user as Record<string, unknown>
+  const {
+    password: _pw, verifyToken: _vt, verifyTokenExpires: _vte,
+    resetToken: _rt, resetTokenExpires: _rte, previousVerifyTokens: _prior, ...safeUser
+  } = user
   return {
     exportedAt: new Date().toISOString(),
     gdprNote: 'Exported per GDPR Article 20 — Right to Data Portability.',
@@ -488,7 +497,7 @@ export async function setSuspended(userId: string, isSuspended: boolean) {
   const user = await User.findByIdAndUpdate(
     userId,
     { $set: { isSuspended } },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!user) throw makeError('User not found', 404)
   return sanitize(user)

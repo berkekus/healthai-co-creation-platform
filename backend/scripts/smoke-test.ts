@@ -5,6 +5,7 @@
  * registration, posting and a meeting request over HTTP, then removes everything.
  * It never talks to a server or database you already have.
  */
+import { createHash, randomBytes } from 'crypto'
 import { ChildProcess, spawn } from 'child_process'
 import { mkdtempSync, rmSync } from 'fs'
 import { createServer } from 'net'
@@ -13,6 +14,12 @@ import path from 'path'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
 import mongoose from 'mongoose'
 import User from '../models/User'
+import Post from '../models/Post'
+import jwt from 'jsonwebtoken'
+import { hashPassword } from '../utils/passwordHash'
+
+const testSecret = 'smoke-test-secret-that-is-long-enough'
+const capacity = process.argv.includes('--capacity')
 
 const SERVER_ENTRY = path.join(__dirname, '..', 'src', 'index.js')
 const PASSWORD = 'smoke-password-1'
@@ -34,6 +41,7 @@ async function step(label: string, check: () => Promise<void>) {
 
 async function call(method: string, route: string, options: { token?: string; body?: unknown } = {}) {
   const res = await fetch(`${base}${route}`, {
+    signal: AbortSignal.timeout(45_000),
     method,
     headers: {
       'Content-Type': 'application/json',
@@ -70,8 +78,14 @@ async function journey() {
     expectStatus(await signIn(engineer.email), 403)
   })
 
-  // The verification link goes out by mail, and no mail is configured here.
-  await User.updateMany({}, { $set: { isVerified: true } })
+  await step('both confirm their registration password with a verification link', async () => {
+    for (const { email } of [engineer, doctor]) {
+      // Supply a test link in place of delivery to an external mailbox.
+      const token = randomBytes(32).toString('hex')
+      await User.updateOne({ email }, { $set: { verifyToken: createHash('sha256').update(token).digest('hex') } })
+      expectStatus(await call('POST', '/api/auth/verify-email', { body: { token, password: PASSWORD } }), 200)
+    }
+  })
 
   await step('both sign in once verified', async () => {
     for (const person of [engineer, doctor]) {
@@ -141,6 +155,43 @@ async function journey() {
     expect(res.body.data.status === 'time_proposed', `meeting status is ${res.body.data.status}`)
   })
 
+  if (process.argv.includes('--chat')) {
+    await step('two participants exchange live messages after meeting acceptance', async () => {
+      // Optional full-stack check using the exact client installed for the frontend.
+      const { io } = require(require.resolve('socket.io-client', {
+        paths: [path.resolve(__dirname, '../../../frontend')],
+      }))
+      const chat = await call('GET', '/api/conversations/by-meeting/' + meetingId, { token: doctor.token })
+      expectStatus(chat, 200)
+      const id = chat.body.data.id ?? chat.body.data._id
+      for (const [sender, recipient] of [[doctor, engineer], [engineer, doctor]]) {
+        const socket = io(base, { auth: { token: recipient.token }, transports: ['websocket'], reconnection: false })
+        let timer: ReturnType<typeof setTimeout> | undefined
+        try {
+          const content = 'Meeting follow-up from ' + sender.name
+          const received = new Promise<void>((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error('Chat delivery timeout')), 5000)
+            socket.once('connect_error', reject)
+            socket.once('new_message', (event: { conversationId: string; message: { content: string } }) => {
+              if (event.conversationId === id && event.message.content === content) resolve()
+              else reject(new Error('Unexpected chat message'))
+            })
+          })
+          const sent = new Promise<void>((resolve, reject) => {
+            socket.once('connect', () => {
+              call('POST', '/api/conversations/' + id + '/messages', { token: sender.token, body: { content } })
+                .then(response => expectStatus(response, 201)).then(resolve, reject)
+            })
+          })
+          await Promise.all([sent, received])
+        } finally {
+          clearTimeout(timer)
+          socket.disconnect()
+        }
+      }
+    })
+  }
+
   await step('the doctor is notified', async () => {
     // The notice is written just after the response, so give it a moment.
     for (let attempt = 0; attempt < 20; attempt++) {
@@ -208,9 +259,13 @@ async function main() {
       PATH: process.env.PATH,
       SystemRoot: process.env.SystemRoot, // Windows needs it for networking
       NODE_ENV: 'test',
+      RATE_LIMIT_ENABLED: String(capacity),
+      ...(capacity && process.argv.includes('--four-workers')
+        ? { BCRYPT_CONCURRENCY: '4', UV_THREADPOOL_SIZE: '6' }
+        : { BCRYPT_CONCURRENCY: capacity && process.argv.includes('--two-workers') ? '2' : '1' }),
       PORT: String(port),
       MONGO_URI: db.getUri(),
-      JWT_SECRET: 'smoke-test-secret-that-is-long-enough',
+      JWT_SECRET: testSecret,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
@@ -218,11 +273,12 @@ async function main() {
   server.stdout.on('data', chunk => { output += chunk })
   server.stderr.on('data', chunk => { output += chunk })
 
-  console.log(`\nSmoke test of the built server on ${base}\n`)
+  console.log(`\n${capacity ? 'Capacity' : 'Smoke'} test of the built server on ${base}\n`)
   try {
     await mongoose.connect(db.getUri())
     await waitUntilHealthy(server)
-    await journey()
+    if (capacity) await measureCapacity()
+    else await journey()
   } catch (err) {
     failures++
     console.log(`  FAIL  ${(err as Error).message}`)
@@ -244,3 +300,72 @@ main().catch(err => {
   console.error(err)
   process.exit(1)
 })
+
+// Only runs against the temporary replica set and child server created above.
+async function measureCapacity() {
+  const password = await hashPassword(PASSWORD)
+  const users = await User.insertMany(Array.from({ length: 200 }, (_, i) => ({
+    name: 'Test User ' + i, email: 'test' + i + '@example.org', password,
+    role: 'engineer', isVerified: true, institution: 'Test', city: 'Ankara', country: 'Turkey',
+  })))
+  await Post.insertMany(users.map(user => ({
+    authorId: user._id, authorName: user.name, authorRole: user.role, title: 'Test project',
+    domain: 'cardiology', expertiseRequired: 'Cardiology', description: 'Synthetic project',
+    projectStage: 'idea', collaborationType: 'research_partner', confidentiality: 'public_pitch',
+    city: user.city, country: user.country, status: 'active', expiryDate: new Date(Date.now() + 86400000),
+  })))
+  await Promise.all([Post.init(), User.init()])
+  const routes = [
+    '/api/posts/dashboard',
+    '/api/meetings', '/api/notifications/unread-count', '/api/conversations/unread',
+  ]
+  const loginInterval = process.argv.includes('--spread') ? 150 : process.argv.includes('--one-second') ? 5 : 0
+  const samples = new Map<string, number[]>()
+  async function timed<T>(name: string, operation: () => Promise<T>) {
+    const start = performance.now()
+    try {
+      const result = await operation()
+      const values = samples.get(name) ?? []
+      values.push(performance.now() - start)
+      samples.set(name, values)
+      return result
+    } catch (error) {
+      failures++
+      if (failures <= 5) console.error(name, (error as Error).message, (error as { cause?: Error }).cause?.message)
+    }
+  }
+  async function dashboard(token: string) {
+    const results = await Promise.allSettled(routes.map(async route => {
+      const response = await call('GET', route, { token })
+      expect(response.status === 200 && response.body?.success, route + ' HTTP ' + response.status)
+    }))
+    for (const result of results) if (result.status === 'rejected') throw result.reason
+  }
+  // Use separate sessions so a login failure cannot shrink the panel workload.
+  const panelBurst = () => Promise.all(users.map(async (user, i) => {
+    await sleep(i * 5)
+    const token = jwt.sign({ id: user.id, role: user.role, tokenVersion: user.tokenVersion }, testSecret, { expiresIn: '5m' })
+    await timed('dashboard burst', () => dashboard(token))
+  }))
+  const loginFirst = process.argv.includes('--login-first')
+  if (!loginFirst) await panelBurst()
+  console.log('Login interval (ms)', loginInterval, 'login first', loginFirst)
+  await Promise.all(users.map(async (user, i) => {
+    if (loginInterval) await sleep(i * loginInterval)
+    const token = await timed('login', async () => {
+      const response = await call('POST', '/api/auth/login', { body: { email: user.email, password: PASSWORD } })
+      expect(response.status === 200 && response.body?.data?.token && response.body.data.user.email === user.email,
+        'login HTTP ' + response.status)
+      return response.body.data.token as string
+    })
+    if (token) {
+      await timed('dashboard after login', () => dashboard(token))
+    }
+  }))
+  if (loginFirst) await panelBurst()
+  for (const [name, values] of samples) {
+    values.sort((a, b) => a - b)
+    const ms = (p: number) => Math.round(values[Math.ceil(values.length * p) - 1])
+    console.log(name, { passed: values.length, p50ms: ms(.5), p95ms: ms(.95), maxMs: ms(1) })
+  }
+}

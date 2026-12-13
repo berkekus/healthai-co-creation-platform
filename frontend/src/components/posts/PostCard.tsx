@@ -80,7 +80,7 @@ export default function PostCard({ post, matchReasons, featured = false }: Props
 
       {/* Description */}
       <p className="text-sm text-neutral-600 leading-relaxed line-clamp-2 flex-1 break-words overflow-hidden">
-        {post.description}
+        {post.confidentiality === 'meeting_only' ? t('posts.detail.ndaNotice') : post.description}
       </p>
 
       {/* Tags */}

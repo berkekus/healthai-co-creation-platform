@@ -59,7 +59,7 @@ export async function markRead(id: string, userId: string) {
   const notification = await Notification.findOneAndUpdate(
     { _id: id, userId },
     { isRead: true },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!notification) throw makeError('Notification not found', 404)
   return notification

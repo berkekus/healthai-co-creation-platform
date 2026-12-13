@@ -50,6 +50,11 @@ export const getPost = asyncHandler<AuthenticatedRequest>(async (req, res) => {
   res.json({ success: true, data: post })
 })
 
+export const dashboardPosts = asyncHandler<AuthenticatedRequest>(async (req, res) => {
+  const data = await postService.dashboardPosts(req.userId)
+  res.json({ success: true, data })
+})
+
 export const listPosts = asyncHandler<AuthenticatedRequest>(async (req, res) => {
   // qs turns ?status[$exists]=true into an object; only plain strings may reach the query.
   const text = (value: unknown) => (typeof value === 'string' ? value : undefined)
@@ -71,6 +76,7 @@ export const listPosts = asyncHandler<AuthenticatedRequest>(async (req, res) => 
     : undefined
 
   const result = await postService.listPosts(
+    req.userId, isAdmin,
     {
       domain: text(q.domain),
       expertise: text(q.expertise),

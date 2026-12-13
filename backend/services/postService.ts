@@ -1,5 +1,5 @@
 import Post, { IPost } from '../models/Post'
-import { FilterQuery, Types } from 'mongoose'
+import { QueryFilter, Types } from 'mongoose'
 import Meeting from '../models/Meeting'
 import SavedSearch from '../models/SavedSearch'
 import CollaborationFeedback from '../models/CollaborationFeedback'
@@ -84,6 +84,15 @@ export async function createPost(data: {
   return post
 }
 
+// Serialize before redacting so an edit can never persist the blank description.
+function visiblePost(post: IPost, readerId: string, isAdmin = false) {
+  const result = post.toJSON()
+  if (post.confidentiality !== 'public_pitch' && !isAdmin && String(post.authorId) !== readerId) {
+    result.description = ''
+  }
+  return result
+}
+
 export async function getPostById(id: string, requesterId: string, isAdmin: boolean) {
   await expireDuePostsIfStale()
   const post = await Post.findById(id)
@@ -91,20 +100,25 @@ export async function getPostById(id: string, requesterId: string, isAdmin: bool
   if (post.status === 'draft' && !isAdmin && post.authorId.toString() !== requesterId) {
     throw makeError('Forbidden', 403)
   }
-  return post
+  return visiblePost(post, requesterId, isAdmin)
 }
 
 /** Statuses in which a post still looks for a partner; `status=open` lists these. */
 export const OPEN_STATUSES: IPost['status'][] = ['active', 'meeting_scheduled']
 
-function statusCondition(status: string) {
-  return status === 'open' ? { $in: OPEN_STATUSES } : status
+function enumFilter<K extends 'status' | 'authorRole' | 'projectStage'>(field: K, value: string): IPost[K] {
+  if (!Post.schema.path(field).options.enum.includes(value)) throw makeError('Invalid ' + field, 400)
+  return value as IPost[K]
 }
 
-function buildListQuery(filters: PostFilters): FilterQuery<IPost> {
-  const query: FilterQuery<IPost> = {}
+function statusCondition(status: string) {
+  return status === 'open' ? { $in: OPEN_STATUSES } : enumFilter('status', status)
+}
+
+function buildListQuery(filters: PostFilters, readerId: string, isAdmin: boolean): QueryFilter<IPost> {
+  const query: QueryFilter<IPost> = {}
   // Domain, location and search each need an $or; collecting them under $and keeps them from overwriting each other.
-  const and: FilterQuery<IPost>[] = []
+  const and: QueryFilter<IPost>[] = []
 
   if (filters.authorId) {
     query.authorId = filters.authorId
@@ -130,13 +144,19 @@ function buildListQuery(filters: PostFilters): FilterQuery<IPost> {
     // Partial, case-insensitive match (what users had with in-browser filtering). $text only
     // matches whole words; move to Atlas Search if the collection grows past ~50k posts.
     const text = new RegExp(escapeRegex(filters.search.trim()), 'i')
-    and.push({ $or: [{ title: text }, { description: text }, { expertiseRequired: text }, { authorName: text }, { domains: text }, { domain: text }] })
+    const descriptionMatch: QueryFilter<IPost> = isAdmin
+      ? { description: text }
+      : { description: text, $or: [{ confidentiality: 'public_pitch' }, { authorId: readerId }] }
+    and.push({ $or: [
+      { title: text }, descriptionMatch, { expertiseRequired: text },
+      { authorName: text }, { domains: text }, { domain: text },
+    ] })
   }
   if (filters.expertise) query.expertiseRequired = { $regex: escapeRegex(filters.expertise), $options: 'i' }
   if (filters.city) query.city = { $regex: `^${escapeRegex(filters.city)}$`, $options: 'i' }
   if (filters.country) query.country = { $regex: `^${escapeRegex(filters.country)}$`, $options: 'i' }
-  if (filters.projectStage) query.projectStage = filters.projectStage
-  if (filters.authorRole) query.authorRole = filters.authorRole
+  if (filters.projectStage) query.projectStage = enumFilter('projectStage', filters.projectStage)
+  if (filters.authorRole) query.authorRole = enumFilter('authorRole', filters.authorRole)
 
   if (and.length) query.$and = and
   return query
@@ -174,11 +194,28 @@ export async function expireDuePostsIfStale(): Promise<void> {
   }
 }
 
+export async function dashboardPosts(userId: string) {
+  await expireDuePostsIfStale()
+  const authorId = new Types.ObjectId(userId)
+  const [posts, counts] = await Promise.all([
+    Post.find({ authorId }).sort(SORT_SPECS.newest).limit(5),
+    Post.aggregate<{ _id: IPost['status']; count: number }>([
+      { $match: { authorId } },
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ]),
+  ])
+  const count = (status: IPost['status']) => counts.find(row => row._id === status)?.count ?? 0
+  return {
+    posts, total: counts.reduce((sum, row) => sum + row.count, 0),
+    open: count('active') + count('meeting_scheduled'), drafts: count('draft'),
+  }
+}
+
 export async function listPosts(
-  filters: PostFilters, page = 1, limit = 20, sort: PostSort = 'newest', viewer?: MatchViewer,
+  readerId: string, isAdmin: boolean, filters: PostFilters, page = 1, limit = 20, sort: PostSort = 'newest', viewer?: MatchViewer,
 ): Promise<PostListResult> {
   await expireDuePostsIfStale()
-  const query = buildListQuery(filters)
+  const query = buildListQuery(filters, readerId, isAdmin)
   const skip = (page - 1) * limit
   const hasProfile = Boolean(viewer && (viewer.expertiseTags?.length || viewer.city || viewer.country))
 
@@ -186,10 +223,11 @@ export async function listPosts(
   if (sort === 'relevance' && viewer && hasProfile) {
     const candidates = await Post.find(query).sort(SORT_SPECS.newest).limit(RELEVANCE_CANDIDATES)
     const ranked = candidates
-      .map(doc => ({ doc, score: matchScore(doc.toObject() as unknown as MatchablePost, viewer) }))
+      .map(doc => visiblePost(doc, readerId, isAdmin))
+      .map(doc => ({ doc, score: matchScore(doc as unknown as MatchablePost, viewer) }))
       .sort((a, b) => b.score - a.score) // stable: equal scores keep newest-first
     const total = ranked.length
-    const posts = ranked.slice(skip, skip + limit).map(({ doc, score }) => ({ ...doc.toJSON(), matchScore: score }))
+    const posts = ranked.slice(skip, skip + limit).map(({ doc, score }) => ({ ...doc, matchScore: score }))
     return { posts, total, page, limit, pages: Math.ceil(total / limit) }
   }
 
@@ -199,7 +237,7 @@ export async function listPosts(
     Post.find(query).sort(spec).skip(skip).limit(limit),
     Post.countDocuments(query),
   ])
-  return { posts, total, page, limit, pages: Math.ceil(total / limit) }
+  return { posts: posts.map(doc => visiblePost(doc, readerId, isAdmin)), total, page, limit, pages: Math.ceil(total / limit) }
 }
 
 const UPDATABLE_FIELDS = [
@@ -242,7 +280,7 @@ async function notifySavedSearchSubscribers(post: IPost) {
     if (f.country && post.country.toLowerCase() !== f.country.toLowerCase()) return
     if (f.expertise && !post.expertiseRequired.toLowerCase().includes(f.expertise.toLowerCase())) return
     if (f.search) {
-      const hay = [post.title, post.description, post.expertiseRequired, ...domains].join(' ').toLowerCase()
+      const hay = [post.title, post.confidentiality === 'public_pitch' ? post.description : '', post.expertiseRequired, ...domains].join(' ').toLowerCase()
       if (!hay.includes(f.search.toLowerCase())) return
     }
     pushNotification({
@@ -408,11 +446,11 @@ export async function expressInterest(id: string, requesterId: string, requester
   const updated = await Post.findOneAndUpdate(
     { _id: id, interestedUserIds: { $ne: new Types.ObjectId(requesterId) } },
     { $addToSet: { interestedUserIds: requesterId }, $inc: { interestCount: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   )
 
   // null means user already expressed interest — return unchanged post
-  if (!updated) return post
+  if (!updated) return visiblePost(post, requesterId)
 
   pushNotification({
     userId: post.authorId.toString(),
@@ -424,7 +462,7 @@ export async function expressInterest(id: string, requesterId: string, requester
     linkTo: `/posts/${id}`,
   }).catch(() => {})
 
-  return updated
+  return visiblePost(updated, requesterId)
 }
 
 export async function deletePost(id: string, requesterId: string, isAdmin: boolean) {

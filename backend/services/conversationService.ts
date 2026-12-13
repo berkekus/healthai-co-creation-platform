@@ -36,7 +36,7 @@ export async function createConversation(data: {
         lastMessagePreview: '',
       },
     },
-    { upsert: true, new: true },
+    { upsert: true, returnDocument: 'after' },
   )
 }
 

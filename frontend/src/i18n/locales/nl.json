@@ -828,6 +828,8 @@
     },
     "verify": {
       "verifying": "Je e-mailadres wordt geverifieerd…",
+      "confirmRegistration": "Voer het wachtwoord in waarmee je je hebt geregistreerd. Sluit deze pagina als je dit account niet hebt aangevraagd.",
+      "mismatch": "Het wachtwoord komt niet overeen. Probeer het opnieuw of stel het opnieuw in via e-mail.",
       "verifyingWait": "Een moment geduld.",
       "successTitle": "E-mailadres geverifieerd!",
       "successDesc": "Welkom aan boord. Je e-mailadres is bevestigd en je account is klaar.",
@@ -1201,7 +1203,7 @@
     "allOperational": "Alle systemen operationeel",
     "verification": {
       "title": "Verificatiewachtrij",
-      "pending": "gebruikers wachten op handmatige verificatie",
+      "pending": "gebruikers wachten op e-mailverificatie",
       "verify": "Verifiëren",
       "noPending": "Geen gebruikers wachtend op verificatie",
       "loading": "Laden…",

@@ -14,7 +14,9 @@ Canlı yapı:
 
 ## Açılış öncesi kontrol listesi
 
-Her madde bir panelde yapılacak iş; kodda karşılığı hazır.
+200 kullanıcı için [son ölçümler ve kabul koşulları](docs/launch-200.md) geçerlidir. Aşağıdaki Kasım ölçümleri eski sürüme aittir.
+
+Önce API’yi Node 22 ile dağıtın. Yeni panel `GET /api/posts/dashboard` uç noktasını kullanıyor. Ön yüz dağıtımından önce bu isteği doğrulanmış bir test hesabıyla kontrol edin. Geri dönüşte önce eski ön yüze dönün. Üretimde API yalnızca ayarlanan tarayıcı adreslerine izin verir. Gerekli ek adresleri `CLIENT_ORIGIN_EXTRA` içine yazın. Gerçek Turnstile anahtarlarını iki tarafta da dağıtımdan önce tanımlayın. Örnek JWT ve Turnstile değerleri, eksik Turnstile anahtarı veya boş `CLIENT_ORIGIN` API başlangıcını durdurur.
 
 ### 1. Render (API)
 
@@ -41,7 +43,8 @@ Her madde bir panelde yapılacak iş; kodda karşılığı hazır.
 | `SMTP_FROM` | `"HEALTH AI" <noreply@healthcocreate.com>` — Resend'de **doğrulanmış domain** olmalı, yoksa hiçbir mail gitmez |
 | `GEMINI_API_KEY` | Google AI Studio anahtarı |
 | `GEMINI_MODEL` | AI Studio'da çalıştığı doğrulanmış güncel model (bkz. `backend/.env.example`) |
-| `RATE_LIMIT_ENABLED` | **Tanımlamayın.** Production'da limitler zaten açık; `false` yazarsanız kapanır |
+| `RATE_LIMIT_ENABLED` | Üretimde limitler her zaman açık |
+| `BCRYPT_CONCURRENCY` | Varsayılan 1. Çok çekirdekli ortamda 2 değerini önce provada ölçün |
 
 - [ ] Deploy sonrası: `curl https://healthai-co-creation-platform.onrender.com/api/health` → `"version"` alanı son `main` commit'inin ilk 7 karakteri olmalı.
 
@@ -116,4 +119,4 @@ cp backend/.env.example .env.prod   # değerleri doldurun
 docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
 ```
 
-Gerekli değişkenler: `MONGO_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, `APP_BASE_URL`, `TURNSTILE_SECRET_KEY`.
+Gerekli değişkenler: `MONGO_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, `APP_BASE_URL`, `TURNSTILE_SECRET_KEY`, `VITE_TURNSTILE_SITE_KEY`. Compose kullanımında sadece nginx portu yayınlanır. TLS sonlandırmasını dış katmanda yapılandırın.

@@ -1,8 +1,23 @@
 import supertest from 'supertest'
+import { createServer } from 'node:http'
+import { once } from 'node:events'
+import { beforeAll, afterAll } from 'vitest'
 import app from '../src/app'
 import User from '../models/User'
 
-export const api = supertest(app)
+// Keep a single loopback port for this suite, including concurrent requests.
+const server = createServer(app)
+beforeAll(async () => {
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+})
+afterAll(async () => {
+  if (!server.listening) return
+  await new Promise<void>((resolve, reject) => {
+    server.close(err => err ? reject(err) : resolve())
+  })
+})
+export const api = supertest(server)
 
 let _counter = 0
 export function uniqueEmail() {

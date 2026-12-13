@@ -1,15 +1,16 @@
 import { Router } from 'express'
 import {
-  createPost, getPost, listPosts, updatePost,
+  createPost, dashboardPosts, getPost, listPosts, updatePost,
   publishPost, markPartnerFound, reopenPost, deletePost, expressInterest, getPartnerCandidates,
 } from '../controllers/postController'
 import { protect } from '../middleware/authMiddleware'
-import { postCreateLimiter } from '../middleware/rateLimiter'
+import { dashboardIpLimiter, dashboardUserLimiter, postCreateLimiter } from '../middleware/rateLimiter'
 
 const router = Router()
 
 router.get('/', protect, listPosts)
 router.post('/', protect, postCreateLimiter, createPost)
+router.get('/dashboard', dashboardIpLimiter, protect, dashboardUserLimiter, dashboardPosts)
 router.get('/:id', protect, getPost)
 router.put('/:id', protect, updatePost)
 router.post('/:id/publish', protect, publishPost)
