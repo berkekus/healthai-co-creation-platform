@@ -10,16 +10,14 @@ import { renderWithQuery } from './renderWithQuery'
 
 vi.mock('../lib/api', () => ({ default: { get: vi.fn(), post: vi.fn() } }))
 
-const page = (total: number) => ({ data: { success: true, data: { posts: [], total, page: 1, limit: 5, pages: Math.ceil(total / 5) } } })
+const page = (total: number) => ({ data: { success: true, data: { posts: [], total, open: 42, drafts: 6 } } })
 
 describe('Dashboard counts', () => {
   beforeEach(() => {
     localStorage.clear()
     vi.mocked(api.get).mockReset()
     vi.mocked(api.get).mockImplementation(async (url: string) => {
-      if (url.includes('status=active')) return page(40)
-      if (url.includes('status=meeting_scheduled')) return page(2)
-      if (url.startsWith('/posts?')) return page(142)
+      if (url === '/posts/dashboard') return page(142)
       return { data: { success: true, data: null } }
     })
     useAuthStore.setState({ user: { id: 'me', name: 'Me', role: 'engineer', expertiseTags: [] } as never, isAuthenticated: true })
@@ -29,6 +27,7 @@ describe('Dashboard counts', () => {
   it('shows the real number of my posts from the server total, not the length of a capped list', async () => {
     renderWithQuery(<MemoryRouter><DashboardPage /></MemoryRouter>)
     expect(await screen.findByText('142')).toBeInTheDocument()
+    expect(vi.mocked(api.get).mock.calls.filter(([url]) => url.startsWith('/posts'))).toHaveLength(1)
   })
 
   it('counts open listings as active plus meeting-scheduled, from the server', async () => {

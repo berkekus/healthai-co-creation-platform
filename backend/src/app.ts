@@ -1,3 +1,4 @@
+import { allowedOrigin } from '../config/origins'
 import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
@@ -24,28 +25,12 @@ initPassport()
 const app = express()
 app.set('trust proxy', 1)
 
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
-  'http://localhost:4173',
-  'http://127.0.0.1:4173',
-  process.env.CLIENT_ORIGIN,
-  // Support extra production origins (e.g. a custom domain's apex + www, or a
-  // second team member's Vercel), comma-separated
-  ...(process.env.CLIENT_ORIGIN_EXTRA?.split(',').map(s => s.trim()) ?? []),
-].filter(Boolean) as string[]
-
-// Allow any Vercel preview/production URL for this project
-const vercelPreviewRe = /^https:\/\/healthai-co-creation-platform(-[a-z0-9]+)?(-[a-z0-9]+-[a-z0-9]+-projects)?\.vercel\.app$/
-
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
 }))
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin) return cb(null, true)
-    if (allowedOrigins.includes(origin) || vercelPreviewRe.test(origin)) return cb(null, true)
-    cb(new Error(`CORS: origin ${origin} not allowed`))
+    cb(null, allowedOrigin(origin))
   },
   credentials: true,
 }))

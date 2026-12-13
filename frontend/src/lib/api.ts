@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './apiBase'
 import axios from 'axios'
 import { useNetworkStore } from '../store/networkStore'
 import { translateApiMessage } from '../i18n/apiErrors'
@@ -9,7 +10,7 @@ declare module 'axios' {
   }
 }
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api'
+export { API_BASE_URL }
 
 const api = axios.create({
   baseURL: API_BASE_URL,

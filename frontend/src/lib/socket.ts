@@ -1,6 +1,7 @@
 import { io, Socket } from 'socket.io-client'
+import { API_BASE_URL } from './apiBase'
 
-const SOCKET_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:5001/api').replace(/\/api$/, '')
+const SOCKET_URL = API_BASE_URL.replace(/\/api$/, '') || undefined
 
 let socket: Socket | null = null
 

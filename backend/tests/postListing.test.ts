@@ -160,3 +160,21 @@ describe('GET /api/posts — open posts and expiry', () => {
     expect(titles(res)).toEqual(['Mine, live'])
   })
 })
+
+describe('dashboard post summary', () => {
+  it('requires authentication', async () => {
+    await api.get('/api/posts/dashboard').expect(401)
+  })
+
+  it('counts all own posts and returns only the five most recent ones', async () => {
+    const owner = await createUser()
+    const other = await createUser()
+    await createPublishedPost(other.token, { title: 'Other author' })
+    await createPublishedPost(owner.token, { title: 'Oldest' })
+    for (let i = 0; i < 5; i++) await createPost(owner.token, { title: 'Draft ' + i })
+    await Post.updateOne({ title: 'Draft 0' }, { status: 'meeting_scheduled' })
+    const res = await api.get('/api/posts/dashboard').set('Authorization', 'Bearer ' + owner.token).expect(200)
+    expect(res.body.data).toMatchObject({ total: 6, open: 2, drafts: 4 })
+    expect(titles(res)).toEqual(['Draft 4', 'Draft 3', 'Draft 2', 'Draft 1', 'Draft 0'])
+  })
+})

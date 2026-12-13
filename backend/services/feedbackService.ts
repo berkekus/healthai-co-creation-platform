@@ -217,7 +217,7 @@ export async function adminList(page: number, limit: number) {
  */
 async function storyTagsFor(post: Pick<IPost, 'domain' | 'domains' | 'authorId' | 'partnerId'>) {
   const domains = post.domains?.length ? post.domains : [post.domain]
-  const people = await User.find({ _id: { $in: [post.authorId, post.partnerId].filter(Boolean) } })
+  const people = await User.find({ _id: { $in: post.partnerId ? [post.authorId, post.partnerId] : [post.authorId] } })
     .select('role expertiseTags').lean()
   const engineerTag = people.find(p => p.role === 'engineer')?.expertiseTags?.[0]
   const tags = [domains[0], engineerTag ?? domains[1]].filter((t): t is string => Boolean(t && t.trim()))

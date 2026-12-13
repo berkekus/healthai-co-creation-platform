@@ -2,6 +2,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 import http from 'http'
+import { validTurnstileSecret } from '../utils/verifyTurnstile'
 import logger from './logger'
 import connectDB from '../config/db'
 import app from './app'
@@ -20,6 +21,21 @@ for (const key of REQUIRED_ENV) {
 if ((process.env.JWT_SECRET as string).length < 32) {
   logger.fatal('Fatal: JWT_SECRET must be at least 32 characters')
   process.exit(1)
+}
+
+if (process.env.NODE_ENV === 'production') {
+  if (process.env.JWT_SECRET === 'replace_with_64_char_random_hex_string') {
+    logger.fatal('Replace the example JWT_SECRET before deployment')
+    process.exit(1)
+  }
+  if (!validTurnstileSecret(process.env.TURNSTILE_SECRET_KEY)) {
+    logger.fatal('Production requires a non-test TURNSTILE_SECRET_KEY')
+    process.exit(1)
+  }
+  if (!process.env.CLIENT_ORIGIN?.trim()) {
+    logger.fatal('Production requires CLIENT_ORIGIN')
+    process.exit(1)
+  }
 }
 
 const PORT = process.env.PORT || 5000

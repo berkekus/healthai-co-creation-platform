@@ -4,21 +4,22 @@
   "description": "HEALTH AI Co-Creation Platform — Backend API",
   "main": "dist/src/index.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node --single-threaded-gc dist/src/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "smoke": "tsc && node dist/scripts/smoke-test.js",
-    "remove:demo-accounts": "ts-node-dev --transpile-only scripts/remove-demo-accounts.ts",
-    "seed:realistic-posts": "ts-node-dev --transpile-only scripts/seed-realistic-posts.ts",
-    "seed:realistic-meetings": "ts-node-dev --transpile-only scripts/seed-realistic-meetings.ts",
-    "seed:demo-messages": "ts-node-dev --transpile-only scripts/seed-demo-messages.ts",
-    "reset-password": "ts-node-dev --transpile-only scripts/reset-admin-password.ts",
-    "migrate:domains": "ts-node-dev --transpile-only scripts/migrate-domains.ts"
+    "remove:demo-accounts": "tsx scripts/remove-demo-accounts.ts",
+    "seed:realistic-posts": "tsx scripts/seed-realistic-posts.ts",
+    "seed:realistic-meetings": "tsx scripts/seed-realistic-meetings.ts",
+    "seed:demo-messages": "tsx scripts/seed-demo-messages.ts",
+    "reset-password": "tsx scripts/reset-admin-password.ts",
+    "migrate:domains": "tsx scripts/migrate-domains.ts"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
@@ -27,10 +28,10 @@
     "express-rate-limit": "^8.4.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.4.1",
+    "mongoose": "^9.13.4",
     "multer": "^2.1.1",
     "node-cron": "^4.2.1",
-    "nodemailer": "^8.0.7",
+    "nodemailer": "^10.6.6",
     "passport": "^0.7.0",
     "passport-github2": "^0.1.12",
     "passport-linkedin-oauth2": "^2.0.0",
@@ -39,6 +40,7 @@
     "socket.io": "^4.8.3"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
@@ -52,12 +54,11 @@
     "@types/passport-github2": "^1.2.9",
     "@types/passport-linkedin-oauth2": "^1.5.6",
     "@types/supertest": "^7.2.0",
-    "@vitest/coverage-v8": "^4.1.5",
+    "@vitest/coverage-v8": "^4.1.12",
     "mongodb-memory-server": "^11.0.1",
     "supertest": "^7.2.2",
-    "ts-node-dev": "^2.0.0",
     "tsx": "^4.22.3",
     "typescript": "^5.4.5",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.12"
   }
 }

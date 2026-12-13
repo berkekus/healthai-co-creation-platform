@@ -2,17 +2,14 @@ import type { Request } from 'express'
 import { rateLimit, ipKeyGenerator, type Options } from 'express-rate-limit'
 
 /**
- * On in production, off elsewhere; RATE_LIMIT_ENABLED=true|false overrides either way.
+ * Always on in production. Other environments can opt in.
  *
  * The October usability session had a whole classroom behind one university IP, and
  * per-IP limits locked them out together. So limits that matter are now counted per
  * account (or per email address), and the per-IP limit is only a high ceiling.
  */
 function limitsEnabled(): boolean {
-  const flag = process.env.RATE_LIMIT_ENABLED
-  if (flag === 'true') return true
-  if (flag === 'false') return false
-  return process.env.NODE_ENV === 'production'
+  return process.env.NODE_ENV === 'production' || process.env.RATE_LIMIT_ENABLED === 'true'
 }
 
 const ipKey = (req: Request) => ipKeyGenerator(req.ip ?? '')

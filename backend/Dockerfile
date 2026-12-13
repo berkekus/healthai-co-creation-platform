@@ -1,5 +1,5 @@
 # ─── Development ─────────────────────────────────────────────────────────────
-FROM node:20-alpine AS dev
+FROM node:22-alpine AS dev
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
@@ -8,7 +8,7 @@ EXPOSE 5000
 CMD ["npm", "run", "dev"]
 
 # ─── Builder (TypeScript derleme) ────────────────────────────────────────────
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -16,7 +16,7 @@ COPY . .
 RUN npm run build
 
 # ─── Production ──────────────────────────────────────────────────────────────
-FROM node:20-alpine AS prod
+FROM node:22-alpine AS prod
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev

@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import bcrypt from 'bcryptjs'
-import { hashPassword, verifyPassword, runExclusive } from '../utils/passwordHash'
+import { hashPassword, verifyPassword, createPasswordQueue } from '../utils/passwordHash'
 import { api, uniqueEmail } from './helpers'
 import User from '../models/User'
 
+const runExclusive = createPasswordQueue(1)
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 describe('password hashing', () => {
@@ -31,6 +32,18 @@ describe('password hashing', () => {
     const legacyHash = await bcrypt.hash('registered-last-month', 12)
 
     expect(await verifyPassword('registered-last-month', legacyHash)).toBe(true)
+  })
+
+  it('limits parallel work to two slots when enabled', async () => {
+    const run = createPasswordQueue(2)
+    let running = 0
+    let peak = 0
+    await Promise.all(Array.from({ length: 6 }, () => run(async () => {
+      peak = Math.max(peak, ++running)
+      await sleep(10)
+      running--
+    })))
+    expect(peak).toBe(2)
   })
 
   it('runs one hash at a time, in arrival order', async () => {

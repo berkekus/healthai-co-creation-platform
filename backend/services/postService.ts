@@ -1,5 +1,5 @@
 import Post, { IPost } from '../models/Post'
-import { FilterQuery, Types } from 'mongoose'
+import { QueryFilter, Types } from 'mongoose'
 import Meeting from '../models/Meeting'
 import SavedSearch from '../models/SavedSearch'
 import CollaborationFeedback from '../models/CollaborationFeedback'
@@ -97,14 +97,19 @@ export async function getPostById(id: string, requesterId: string, isAdmin: bool
 /** Statuses in which a post still looks for a partner; `status=open` lists these. */
 export const OPEN_STATUSES: IPost['status'][] = ['active', 'meeting_scheduled']
 
-function statusCondition(status: string) {
-  return status === 'open' ? { $in: OPEN_STATUSES } : status
+function enumFilter<K extends 'status' | 'authorRole' | 'projectStage'>(field: K, value: string): IPost[K] {
+  if (!Post.schema.path(field).options.enum.includes(value)) throw makeError('Invalid ' + field, 400)
+  return value as IPost[K]
 }
 
-function buildListQuery(filters: PostFilters): FilterQuery<IPost> {
-  const query: FilterQuery<IPost> = {}
+function statusCondition(status: string) {
+  return status === 'open' ? { $in: OPEN_STATUSES } : enumFilter('status', status)
+}
+
+function buildListQuery(filters: PostFilters): QueryFilter<IPost> {
+  const query: QueryFilter<IPost> = {}
   // Domain, location and search each need an $or; collecting them under $and keeps them from overwriting each other.
-  const and: FilterQuery<IPost>[] = []
+  const and: QueryFilter<IPost>[] = []
 
   if (filters.authorId) {
     query.authorId = filters.authorId
@@ -135,8 +140,8 @@ function buildListQuery(filters: PostFilters): FilterQuery<IPost> {
   if (filters.expertise) query.expertiseRequired = { $regex: escapeRegex(filters.expertise), $options: 'i' }
   if (filters.city) query.city = { $regex: `^${escapeRegex(filters.city)}$`, $options: 'i' }
   if (filters.country) query.country = { $regex: `^${escapeRegex(filters.country)}$`, $options: 'i' }
-  if (filters.projectStage) query.projectStage = filters.projectStage
-  if (filters.authorRole) query.authorRole = filters.authorRole
+  if (filters.projectStage) query.projectStage = enumFilter('projectStage', filters.projectStage)
+  if (filters.authorRole) query.authorRole = enumFilter('authorRole', filters.authorRole)
 
   if (and.length) query.$and = and
   return query
@@ -171,6 +176,23 @@ export async function expireDuePostsIfStale(): Promise<void> {
   } catch {
     // A failed catch-up must not fail the read; the next one, or the cron, retries.
     lastExpiryCheck = 0
+  }
+}
+
+export async function dashboardPosts(userId: string) {
+  await expireDuePostsIfStale()
+  const authorId = new Types.ObjectId(userId)
+  const [posts, counts] = await Promise.all([
+    Post.find({ authorId }).sort(SORT_SPECS.newest).limit(5),
+    Post.aggregate<{ _id: IPost['status']; count: number }>([
+      { $match: { authorId } },
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ]),
+  ])
+  const count = (status: IPost['status']) => counts.find(row => row._id === status)?.count ?? 0
+  return {
+    posts, total: counts.reduce((sum, row) => sum + row.count, 0),
+    open: count('active') + count('meeting_scheduled'), drafts: count('draft'),
   }
 }
 
@@ -408,7 +430,7 @@ export async function expressInterest(id: string, requesterId: string, requester
   const updated = await Post.findOneAndUpdate(
     { _id: id, interestedUserIds: { $ne: new Types.ObjectId(requesterId) } },
     { $addToSet: { interestedUserIds: requesterId }, $inc: { interestCount: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   )
 
   // null means user already expressed interest — return unchanged post

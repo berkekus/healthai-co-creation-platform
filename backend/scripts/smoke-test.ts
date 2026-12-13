@@ -13,6 +13,12 @@ import path from 'path'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
 import mongoose from 'mongoose'
 import User from '../models/User'
+import Post from '../models/Post'
+import jwt from 'jsonwebtoken'
+import { hashPassword } from '../utils/passwordHash'
+
+const testSecret = 'smoke-test-secret-that-is-long-enough'
+const capacity = process.argv.includes('--capacity')
 
 const SERVER_ENTRY = path.join(__dirname, '..', 'src', 'index.js')
 const PASSWORD = 'smoke-password-1'
@@ -34,6 +40,7 @@ async function step(label: string, check: () => Promise<void>) {
 
 async function call(method: string, route: string, options: { token?: string; body?: unknown } = {}) {
   const res = await fetch(`${base}${route}`, {
+    signal: AbortSignal.timeout(45_000),
     method,
     headers: {
       'Content-Type': 'application/json',
@@ -208,9 +215,11 @@ async function main() {
       PATH: process.env.PATH,
       SystemRoot: process.env.SystemRoot, // Windows needs it for networking
       NODE_ENV: 'test',
+      RATE_LIMIT_ENABLED: String(capacity),
+      BCRYPT_CONCURRENCY: capacity && process.argv.includes('--two-workers') ? '2' : '1',
       PORT: String(port),
       MONGO_URI: db.getUri(),
-      JWT_SECRET: 'smoke-test-secret-that-is-long-enough',
+      JWT_SECRET: testSecret,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   })
@@ -218,11 +227,12 @@ async function main() {
   server.stdout.on('data', chunk => { output += chunk })
   server.stderr.on('data', chunk => { output += chunk })
 
-  console.log(`\nSmoke test of the built server on ${base}\n`)
+  console.log(`\n${capacity ? 'Capacity' : 'Smoke'} test of the built server on ${base}\n`)
   try {
     await mongoose.connect(db.getUri())
     await waitUntilHealthy(server)
-    await journey()
+    if (capacity) await measureCapacity()
+    else await journey()
   } catch (err) {
     failures++
     console.log(`  FAIL  ${(err as Error).message}`)
@@ -244,3 +254,69 @@ main().catch(err => {
   console.error(err)
   process.exit(1)
 })
+
+// Only runs against the temporary replica set and child server created above.
+async function measureCapacity() {
+  const password = await hashPassword(PASSWORD)
+  const users = await User.insertMany(Array.from({ length: 200 }, (_, i) => ({
+    name: 'Test User ' + i, email: 'test' + i + '@example.org', password,
+    role: 'engineer', isVerified: true, institution: 'Test', city: 'Ankara', country: 'Turkey',
+  })))
+  await Post.insertMany(users.map(user => ({
+    authorId: user._id, authorName: user.name, authorRole: user.role, title: 'Test project',
+    domain: 'cardiology', expertiseRequired: 'Cardiology', description: 'Synthetic project',
+    projectStage: 'idea', collaborationType: 'research_partner', confidentiality: 'public_pitch',
+    city: user.city, country: user.country, status: 'active', expiryDate: new Date(Date.now() + 86400000),
+  })))
+  await Promise.all([Post.init(), User.init()])
+  const routes = [
+    '/api/posts/dashboard',
+    '/api/meetings', '/api/notifications/unread-count', '/api/conversations/unread',
+  ]
+  const loginInterval = process.argv.includes('--spread') ? 150 : process.argv.includes('--one-second') ? 5 : 0
+  const samples = new Map<string, number[]>()
+  async function timed<T>(name: string, operation: () => Promise<T>) {
+    const start = performance.now()
+    try {
+      const result = await operation()
+      const values = samples.get(name) ?? []
+      values.push(performance.now() - start)
+      samples.set(name, values)
+      return result
+    } catch (error) {
+      failures++
+      if (failures <= 5) console.error(name, (error as Error).message, (error as { cause?: Error }).cause?.message)
+    }
+  }
+  async function dashboard(token: string) {
+    const results = await Promise.allSettled(routes.map(async route => {
+      const response = await call('GET', route, { token })
+      expect(response.status === 200 && response.body?.success, route + ' HTTP ' + response.status)
+    }))
+    for (const result of results) if (result.status === 'rejected') throw result.reason
+  }
+  // Use separate sessions so a login failure cannot shrink the panel workload.
+  await Promise.all(users.map(async (user, i) => {
+    await sleep(i * 5)
+    const token = jwt.sign({ id: user.id, role: user.role, tokenVersion: user.tokenVersion }, testSecret, { expiresIn: '5m' })
+    await timed('dashboard burst', () => dashboard(token))
+  }))
+  console.log('Login interval (ms)', loginInterval)
+  await Promise.all(users.map(async (user, i) => {
+    if (loginInterval) await sleep(i * loginInterval)
+    const token = await timed('login', async () => {
+      const response = await call('POST', '/api/auth/login', { body: { email: user.email, password: PASSWORD } })
+      expect(response.status === 200 && response.body?.data?.token && response.body.data.user.email === user.email,
+        'login HTTP ' + response.status)
+      return response.body.data.token as string
+    })
+    if (token) {
+      await timed('dashboard after login', () => dashboard(token))
+    }
+  }))
+  for (const [name, values] of samples) {
+    values.sort((a, b) => a - b)
+    const ms = (p: number) => Math.round(values[Math.ceil(values.length * p) - 1])
+    console.log(name, { passed: values.length, p50ms: ms(.5), p95ms: ms(.95), maxMs: ms(1) })
+  }
+}

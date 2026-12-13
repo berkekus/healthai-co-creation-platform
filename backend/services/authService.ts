@@ -218,7 +218,7 @@ export async function acceptTerms(userId: string, version: unknown) {
   const updated = await User.findOneAndUpdate(
     { _id: userId, termsAcceptedVersion: { $ne: TERMS_VERSION } },
     { $set: { termsAcceptedVersion: TERMS_VERSION, termsAcceptedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (updated) return { user: sanitize(updated), recorded: true }
   return { user: await getUserById(userId), recorded: false }
@@ -233,7 +233,7 @@ export async function updateNotifPrefs(
   for (const key of allowed) {
     if (typeof prefs[key] === 'boolean') update[`notifPrefs.${key}`] = prefs[key]
   }
-  const user = await User.findByIdAndUpdate(userId, { $set: update }, { new: true })
+  const user = await User.findByIdAndUpdate(userId, { $set: update }, { returnDocument: 'after' })
   if (!user) throw makeError('User not found', 404)
   return sanitize(user)
 }
@@ -250,7 +250,7 @@ export async function updateUserProfile(
   const user = await User.findByIdAndUpdate(
     userId,
     update,
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   )
   if (!user) throw makeError('User not found', 404)
   return sanitize(user)
@@ -338,7 +338,10 @@ export async function exportUserData(userId: string) {
   ])
   if (!user) throw makeError('User not found', 404)
 
-  const { password: _pw, verifyToken: _vt, verifyTokenExpires: _vte, ...safeUser } = user as Record<string, unknown>
+  const {
+    password: _pw, verifyToken: _vt, verifyTokenExpires: _vte,
+    resetToken: _rt, resetTokenExpires: _rte, previousVerifyTokens: _prior, ...safeUser
+  } = user
   return {
     exportedAt: new Date().toISOString(),
     gdprNote: 'Exported per GDPR Article 20 — Right to Data Portability.',
@@ -488,7 +491,7 @@ export async function setSuspended(userId: string, isSuspended: boolean) {
   const user = await User.findByIdAndUpdate(
     userId,
     { $set: { isSuspended } },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!user) throw makeError('User not found', 404)
   return sanitize(user)

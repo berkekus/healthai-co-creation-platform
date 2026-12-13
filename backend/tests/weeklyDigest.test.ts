@@ -23,7 +23,7 @@ const person = (overrides: Record<string, unknown> = {}) => User.create({
   ...overrides,
 })
 
-const post = (authorId: unknown, overrides: Record<string, unknown> = {}) => Post.create({
+const post = (authorId: import('mongoose').Types.ObjectId, overrides: Record<string, unknown> = {}) => Post.create({
   title: 'Chest X-ray triage',
   authorId,
   authorName: 'Someone Else',
