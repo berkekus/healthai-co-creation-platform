@@ -119,10 +119,10 @@ export async function sendWeeklyDigests(): Promise<void> {
         expertiseTags: user.expertiseTags ?? [],
       })
       if (html) await sendWeeklyDigestEmail(user.email, html)
-    } catch (err) {
-      logger.warn({ email: user.email, err }, 'Weekly digest send failed')
+    } catch {
+      logger.warn({ userId: user._id }, 'Weekly digest preparation failed')
     }
   }
 
-  logger.info('Weekly digest send complete')
+  logger.info('Weekly digest preparation complete')
 }

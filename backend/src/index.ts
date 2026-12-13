@@ -6,6 +6,7 @@ import { validTurnstileSecret } from '../utils/verifyTurnstile'
 import logger from './logger'
 import connectDB from '../config/db'
 import app from './app'
+import { startEmailWorker } from '../services/emailQueue'
 import { startCronJobs } from './cron'
 import { initSocket } from './socket'
 import { clearMissingDiskAvatars } from '../services/avatarService'
@@ -43,10 +44,14 @@ const PORT = process.env.PORT || 5000
 const httpServer = http.createServer(app)
 initSocket(httpServer)
 
-connectDB().then(() => {
+connectDB().then(async () => {
+  await startEmailWorker()
   startCronJobs()
   clearMissingDiskAvatars().catch(err => logger.error({ err }, 'Failed to clear lost profile photos'))
   httpServer.listen(PORT, () => {
     logger.info({ port: PORT }, 'Server running')
   })
+}).catch((error: Error) => {
+  logger.fatal({ message: error.message }, 'API startup failed')
+  process.exit(1)
 })
