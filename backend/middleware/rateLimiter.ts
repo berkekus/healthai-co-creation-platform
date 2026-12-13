@@ -76,6 +76,10 @@ export const emailActionLimiter = limiter({
  */
 export const aiLimiter = limiter({ windowMs: HOUR, limit: 100, keyGenerator: userKey })
 
+// Bound authentication work before protect, then isolate each member's query budget.
+export const dashboardIpLimiter = limiter({ windowMs: MINUTE, limit: 1200, keyGenerator: ipKey })
+export const dashboardUserLimiter = limiter({ windowMs: MINUTE, limit: 60, keyGenerator: userKey })
+
 /** POST /api/posts — new posts per member per day. */
 export const postCreateLimiter = limiter({ windowMs: 24 * HOUR, limit: 30, keyGenerator: userKey })
 

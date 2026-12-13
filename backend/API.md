@@ -253,6 +253,10 @@ Get a single user by ID (any authenticated user).
 
 ## Posts — `/api/posts`
 
+### GET `/api/posts/dashboard` 🔒
+
+Returns the signed-in member's post counts and five most recent posts. The endpoint allows 1,200 requests per minute per IP before authentication and 60 per minute per authenticated member. Exceeding either limit returns HTTP 429.
+
 All endpoints require authentication.
 
 ### GET `/api/posts` 🔒

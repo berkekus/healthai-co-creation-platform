@@ -73,7 +73,9 @@ describe('admin lists use the server', () => {
       if (url.startsWith('/posts?')) {
         const page = Number(new URLSearchParams(url.split('?')[1]).get('page'))
         const pages = Math.ceil(total / 20)
-        return { data: { success: true, data: { posts: page === 3 && total === 41 ? [post] : [], total, page, limit: 20, pages } } }
+        const posts = page === 2 ? [{ ...post, _id: 'p40', title: 'Remaining post on page 2' }]
+          : page === 3 && total === 41 ? [post] : []
+        return { data: { success: true, data: { posts, total, page, limit: 20, pages } } }
       }
       return { data: { success: true, data: null } }
     })
@@ -85,7 +87,9 @@ describe('admin lists use the server', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Remove/ }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }))
 
-    await waitFor(() => expect(screen.getByRole('button', { name: '2' })).toHaveAttribute('aria-current', 'page'))
+    // The page indicator clamps before the effect requests the replacement page.
+    expect(await screen.findByText('Remaining post on page 2')).toBeVisible()
+    expect(screen.getByRole('button', { name: '2' })).toHaveAttribute('aria-current', 'page')
     expect(vi.mocked(api.get).mock.calls.map(c => c[0] as string)).toContainEqual(expect.stringContaining('page=2&'))
   })
 
