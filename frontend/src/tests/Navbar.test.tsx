@@ -79,6 +79,18 @@ describe('Navbar', () => {
     expect(screen.getAllByRole('link', { name: i18n.t('nav.about') })).toHaveLength(2)
   })
 
+  it('defers the guest inline link row until lg so tablet widths (768–900px) use the drawer instead of overlapping', () => {
+    useAuthStore.setState({ user: null, isAuthenticated: false })
+    renderNavbar()
+    const nav = screen.getByRole('navigation')
+    const menuBtn = screen.getByRole('button', { name: i18n.t('nav.toggleMenu') })
+
+    expect(nav.className).toContain('lg:flex')
+    expect(nav.className).not.toContain('md:flex')
+    expect(menuBtn.className).toContain('lg:hidden')
+    expect(menuBtn.className).not.toContain('md:hidden')
+  })
+
   it('keeps the account menu, and with it sign out, on the landing page', () => {
     render(<MemoryRouter initialEntries={['/']}><Navbar variant="landing" /></MemoryRouter>)
     fireEvent.click(screen.getByRole('button', { name: 'Hesap menüsü' }))

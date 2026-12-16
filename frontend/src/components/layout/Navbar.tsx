@@ -224,7 +224,7 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
         : location.pathname === to || location.pathname.startsWith(to + '/')
 
   const linkClass = (to: string) =>
-    `px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-colors duration-200 ease-in-out ${
+    `px-3 xl:px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-colors duration-200 ease-in-out ${
       isActive(to)
         ? 'bg-hai-mint/55 text-hai-plum'
         : 'text-neutral-600 hover:text-neutral-900 hover:bg-black/5'
@@ -242,7 +242,7 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
 
   return (
     <header className={headerClass} data-scrolled={isLanding ? String(scrolled) : undefined}>
-      <div className="max-w-[1640px] mx-auto h-full px-4 sm:px-6 md:px-10 2xl:px-0 flex items-center justify-between gap-2 sm:gap-8">
+      <div className="max-w-[1640px] mx-auto h-full px-4 sm:px-6 xl:px-10 2xl:px-0 flex items-center justify-between gap-2 sm:gap-4 xl:gap-8">
 
         {/* Brand — Erasmus+ funding mark sits left of the HealthAI lockup.
             Signed in, the right-hand cluster runs to ~242px, so under sm the
@@ -255,10 +255,11 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
           <img src="/images/healthailogo.svg" alt="HealthAI" className="h-5 sm:h-6 md:h-7 w-auto" />
         </Link>
 
-        {/* Links sit beside the logo: what the platform is (How it works, Trust, About), then,
-            signed in, where you work. Signed in that is six or seven labels plus the right-hand
-            cluster, which in Turkish only fits from xl; below that the drawer carries them. */}
-        <nav className={`hidden ${user ? 'xl:flex' : 'md:flex'} min-w-0 flex-1 items-center gap-1`}>
+        {/* Links sit beside the logo: what the platform is (How it works, Trust, Stories, About), then,
+            signed in, where you work. For guests, the four info links plus the two auth buttons and
+            language toggle overlap at 768–900px (tablet), so they join the row from lg (1024px).
+            Signed in, seven labels plus the right-hand cluster only fit from xl; below that the drawer carries them. */}
+        <nav className={`hidden ${user ? 'xl:flex' : 'lg:flex'} min-w-0 flex-1 items-center gap-0.5 xl:gap-1`}>
           {infoLinks.map(({ to, label }) => (
             <Link key={to} to={to} className={linkClass(to)}>{label}</Link>
           ))}
@@ -378,26 +379,26 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
             <>
               <Link
                 to={ROUTES.LOGIN}
-                className="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-bold text-neutral-800 border border-neutral-300 hover:bg-neutral-100 transition-colors"
+                className="hidden sm:inline-flex items-center px-3.5 xl:px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap text-neutral-800 border border-neutral-300 hover:bg-neutral-100 transition-colors"
               >
                 {t('nav.signIn')}
               </Link>
               <Link
                 to={ROUTES.REGISTER}
-                className="inline-flex items-center bg-hai-plum text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-black transition-colors"
+                className="inline-flex items-center bg-hai-plum text-white px-3.5 xl:px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap hover:bg-black transition-colors"
               >
                 {t('nav.signUp')}
               </Link>
             </>
           )}
 
-          {/* Menu button wherever the link row is hidden — for guests too, so About stays reachable on a phone */}
+          {/* Menu button wherever the link row is hidden — for guests too, so tablet and phone viewports never overlap */}
           <IconButton
             onClick={() => setMenuOpen(o => !o)}
             label={t('nav.toggleMenu')}
             aria-expanded={menuOpen}
             icon={menuOpen ? <X size={17} /> : <Menu size={17} />}
-            className={user ? 'xl:hidden' : 'md:hidden'}
+            className={user ? 'xl:hidden' : 'lg:hidden'}
           />
 
           {/* Language toggle — always far right */}
@@ -407,7 +408,7 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className={`${user ? 'xl:hidden' : 'md:hidden'} absolute top-[76px] inset-x-0 z-40 bg-white border-b border-neutral-200 shadow-lg py-2 font-body`}>
+        <div className={`${user ? 'xl:hidden' : 'lg:hidden'} absolute top-[76px] inset-x-0 z-40 bg-white border-b border-neutral-200 shadow-lg py-2 font-body`}>
           {drawerLinks.map(({ to, label }) => {
             const active = isActive(to)
             return (
