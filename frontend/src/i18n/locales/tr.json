@@ -561,7 +561,7 @@
       "city": "Şehir",
       "country": "Ülke",
       "bio": "Biyografi",
-      "bioHint": "İsteğe bağlı - maks. 400 karakter",
+      "bioHint": "İsteğe bağlı - maks. 1500 karakter",
       "bioPlaceholder": "Geçmişinizi ve ilgi alanlarınızı kısaca açıklayın…",
       "regionVisibility": "Bölge görünürlüğü",
       "visibleToMembers": "Üyelere görünür"
@@ -1401,7 +1401,7 @@
       "firstNameMin": "Ad en az 2 karakter olmalı",
       "lastNameMin": "Soyad en az 2 karakter olmalı",
       "institutionRequired": "Kurum zorunludur",
-      "bioMax": "Biyografi 400 karakterden az olmalı",
+      "bioMax": "Biyografi 1500 karakterden az olmalı",
       "detailTooLong": "Bu alan çok uzun",
       "orcidInvalid": "ORCID iD'nizi 0000-0002-1825-0097 biçiminde girin",
       "websiteInvalid": "https:// ile başlayan bir web adresi girin",
@@ -1987,5 +1987,13 @@
       }
     },
     "lastUpdated": "Son güncelleme · 8 Ara 2026"
+  },
+  "datePicker": {
+    "placeholder": "Bir tarih seçin",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "month": "Ay",
+    "year": "Yıl",
+    "calendarLabel": "Takvim"
   }
 }

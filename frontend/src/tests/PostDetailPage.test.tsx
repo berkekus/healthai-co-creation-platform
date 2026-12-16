@@ -212,11 +212,16 @@ describe('PostDetailPage', () => {
     const confirm = within(dialog).getByRole('button', { name: 'Reopen post' })
     expect(confirm).toBeDisabled()
 
-    fireEvent.change(within(dialog).getByLabelText('New expiry date'), { target: { value: '2031-05-01' } })
+    const targetYear = new Date().getFullYear() + 2
+    fireEvent.click(within(dialog).getByLabelText('New expiry date'))
+    fireEvent.change(within(dialog).getByLabelText('Year'), { target: { value: String(targetYear) } })
+    fireEvent.change(within(dialog).getByLabelText('Month'), { target: { value: '4' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: new RegExp(`May 1, ${targetYear}|1 May ${targetYear}`, 'i') }))
+    expect(confirm).toBeEnabled()
     fireEvent.click(confirm)
 
     await waitFor(() => expect(reopen).toHaveBeenCalledOnce())
-    expect(reopen.mock.calls[0][1]).toMatch(/^2031-05-01/)
+    expect(reopen.mock.calls[0][1]).toBe(`${targetYear}-05-01`)
   })
 
   it('still takes meeting requests while a meeting is scheduled', async () => {

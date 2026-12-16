@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -14,6 +14,12 @@ export function useFocusTrap(
   active: boolean,
   onEscape?: () => void,
 ) {
+  const onEscapeRef = useRef(onEscape)
+
+  useEffect(() => {
+    onEscapeRef.current = onEscape
+  }, [onEscape])
+
   useEffect(() => {
     if (!active) return
 
@@ -30,7 +36,7 @@ export function useFocusTrap(
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onEscape?.()
+        onEscapeRef.current?.()
         return
       }
       if (event.key !== 'Tab') return
@@ -59,5 +65,5 @@ export function useFocusTrap(
       document.removeEventListener('keydown', onKeyDown)
       previousFocus?.focus()
     }
-  }, [active, containerRef, onEscape])
+  }, [active, containerRef])
 }

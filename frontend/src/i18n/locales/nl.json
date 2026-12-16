@@ -561,7 +561,7 @@
       "city": "Stad",
       "country": "Land",
       "bio": "Bio",
-      "bioHint": "Optioneel - max. 400 tekens",
+      "bioHint": "Optioneel - max. 1500 tekens",
       "bioPlaceholder": "Beschrijf kort je achtergrond en interesses…",
       "regionVisibility": "Regiozichtbaarheid",
       "visibleToMembers": "Zichtbaar voor leden"
@@ -1401,7 +1401,7 @@
       "firstNameMin": "Voornaam moet minstens 2 tekens bevatten",
       "lastNameMin": "Achternaam moet minstens 2 tekens bevatten",
       "institutionRequired": "Instelling is verplicht",
-      "bioMax": "Bio moet minder dan 400 tekens bevatten",
+      "bioMax": "Bio moet minder dan 1500 tekens bevatten",
       "detailTooLong": "Dit is te lang",
       "orcidInvalid": "Voer een ORCID iD in zoals 0000-0002-1825-0097",
       "websiteInvalid": "Voer een webadres in dat begint met https://",
@@ -1987,5 +1987,13 @@
       }
     },
     "lastUpdated": "Laatst bijgewerkt · 8 dec 2026"
+  },
+  "datePicker": {
+    "placeholder": "Kies een datum",
+    "prevMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "month": "Maand",
+    "year": "Jaar",
+    "calendarLabel": "Kalender"
   }
 }

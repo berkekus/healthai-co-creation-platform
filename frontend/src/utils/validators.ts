@@ -50,7 +50,7 @@ export function createProfileSchema(t: TFunction) {
     institution: z.string().min(2, t('validators.profile.institutionRequired')),
     city:        z.string().min(1, t('validators.cityRequired')),
     country:     z.string().min(1, t('validators.countryRequired')),
-    bio:         z.string().max(400, t('validators.profile.bioMax')).optional(),
+    bio:         z.string().max(1500, t('validators.profile.bioMax')).optional(),
     position:    z.string().max(100, t('validators.profile.detailTooLong')).optional(),
     department:  z.string().max(120, t('validators.profile.detailTooLong')).optional(),
     orcid:       optionalDetail(value => ORCID_INPUT_RE.test(value), t('validators.profile.orcidInvalid')),

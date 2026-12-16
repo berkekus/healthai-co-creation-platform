@@ -35,6 +35,7 @@ function renderProfile(user: User = baseUser) {
 describe('ProfilePage', () => {
   beforeEach(() => {
     updateProfile.mockReset().mockResolvedValue(undefined)
+    vi.mocked(api.get).mockReset()
     mockApi()
   })
 
@@ -92,15 +93,15 @@ describe('ProfilePage', () => {
     expect(updateProfile.mock.calls[0][0]).toMatchObject({ orcid: '0000-0002-1825-0097', contactEmail: 'midwifery@ul.pt' })
   })
 
-  it('does not offer to connect a provider the server has not set up', async () => {
-    renderProfile()
+  it('does not render the connected accounts section or request OAuth providers', () => {
+    const { container } = renderProfile()
 
-    const linkedin = (await screen.findByText('LinkedIn')).closest('div[data-provider]') as HTMLElement
-    expect(within(linkedin).getByText('Not available yet')).toBeInTheDocument()
-    expect(within(linkedin).getByRole('button')).toBeDisabled()
-
-    const github = screen.getByText('GitHub').closest('div[data-provider]') as HTMLElement
-    await waitFor(() => expect(within(github).getByRole('button', { name: 'Connect' })).toBeEnabled())
+    expect(screen.queryByRole('heading', { name: 'Connected accounts' })).not.toBeInTheDocument()
+    expect(container.querySelector('[data-provider="github"]')).not.toBeInTheDocument()
+    expect(container.querySelector('[data-provider="linkedin"]')).not.toBeInTheDocument()
+    expect(screen.queryByText('GitHub')).not.toBeInTheDocument()
+    expect(screen.queryByText('LinkedIn')).not.toBeInTheDocument()
+    expect(api.get).not.toHaveBeenCalledWith('/auth/providers')
   })
 
   it('shows the institutional email badge only for institutional addresses', () => {
