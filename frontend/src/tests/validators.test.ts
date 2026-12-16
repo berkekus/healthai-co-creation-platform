@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { afterEach, describe, it, expect } from 'vitest'
 import i18n from '../i18n'
 import { createRegisterSchema, createLoginSchema, createPostCreateSchema, createProfileSchema } from '../utils/validators'
 
@@ -210,5 +210,63 @@ describe('profileSchema', () => {
     ['a malformed contact email', { contactEmail: 'office-at-ul.pt' }],
   ])('rejects %s', (_label, details) => {
     expect(profileSchema.safeParse({ ...valid, ...details }).success).toBe(false)
+  })
+})
+
+// ─── translated validation errors (no raw Zod developer text) ────────────────
+
+describe('translated validation messages', () => {
+  const RAW_ZOD_RE = /Invalid option|Invalid input|expected one of|received undefined/i
+
+  afterEach(async () => {
+    await i18n.changeLanguage('en')
+  })
+
+  it('returns translated Turkish errors when required fields or enums are missing', async () => {
+    await i18n.changeLanguage('tr')
+    const schemas = [
+      createRegisterSchema(i18n.t),
+      createLoginSchema(i18n.t),
+      createPostCreateSchema(i18n.t),
+      createProfileSchema(i18n.t),
+    ]
+
+    for (const schema of schemas) {
+      const result = schema.safeParse({})
+      expect(result.success).toBe(false)
+      if (!result.success) {
+        for (const issue of result.error.issues) {
+          expect(issue.message).not.toMatch(RAW_ZOD_RE)
+        }
+      }
+    }
+  })
+
+  it('uses the translated role error when registering without choosing a role', async () => {
+    await i18n.changeLanguage('tr')
+    const result = createRegisterSchema(i18n.t).safeParse({ role: undefined })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      const roleIssue = result.error.issues.find(i => i.path[0] === 'role')
+      expect(roleIssue?.message).toBe('Lütfen bir rol seçin')
+    }
+  })
+
+  it('uses translated errors for empty post enum selects', async () => {
+    await i18n.changeLanguage('tr')
+    const result = createPostCreateSchema(i18n.t).safeParse({
+      projectStage: '',
+      collaborationType: '',
+      levelOfCommitment: '',
+      confidentiality: '',
+    })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      const byField = Object.fromEntries(result.error.issues.map(i => [i.path[0], i.message]))
+      expect(byField.projectStage).toBe('Lütfen bir proje aşaması seçin')
+      expect(byField.collaborationType).toBe('Lütfen bir işbirliği türü seçin')
+      expect(byField.levelOfCommitment).toBe('Lütfen bir katılım düzeyi seçin')
+      expect(byField.confidentiality).toBe('Lütfen bir gizlilik düzeyi seçin')
+    }
   })
 })

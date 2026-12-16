@@ -1394,7 +1394,11 @@
       "descriptionMin": "Açıklama en az 50 karakter olmalı",
       "expiryRequired": "Bitiş tarihi zorunludur",
       "expiryFuture": "Bitiş tarihi gelecekte olmalı",
-      "domainsMax": "En fazla {{max}} alan seçebilirsiniz"
+      "domainsMax": "En fazla {{max}} alan seçebilirsiniz",
+      "stageRequired": "Lütfen bir proje aşaması seçin",
+      "collabRequired": "Lütfen bir işbirliği türü seçin",
+      "commitmentRequired": "Lütfen bir katılım düzeyi seçin",
+      "confidentialityRequired": "Lütfen bir gizlilik düzeyi seçin"
     },
     "profile": {
       "nameMin": "İsim en az 2 karakter olmalı",

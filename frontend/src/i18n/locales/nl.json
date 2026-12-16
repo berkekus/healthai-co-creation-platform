@@ -1394,7 +1394,11 @@
       "descriptionMin": "Omschrijving moet minstens 50 tekens bevatten",
       "expiryRequired": "Vervaldatum is verplicht",
       "expiryFuture": "Vervaldatum moet in de toekomst liggen",
-      "domainsMax": "Kies maximaal {{max}} domeinen"
+      "domainsMax": "Kies maximaal {{max}} domeinen",
+      "stageRequired": "Kies een projectfase",
+      "collabRequired": "Kies een type samenwerking",
+      "commitmentRequired": "Kies een mate van betrokkenheid",
+      "confidentialityRequired": "Kies een vertrouwelijkheidsniveau"
     },
     "profile": {
       "nameMin": "Naam moet minstens 2 tekens bevatten",

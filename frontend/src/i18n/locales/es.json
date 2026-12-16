@@ -1394,7 +1394,11 @@
       "descriptionMin": "La descripción debe tener al menos 50 caracteres",
       "expiryRequired": "La fecha de caducidad es obligatoria",
       "expiryFuture": "La fecha de caducidad debe ser futura",
-      "domainsMax": "Elige hasta {{max}} ámbitos"
+      "domainsMax": "Elige hasta {{max}} ámbitos",
+      "stageRequired": "Selecciona una etapa del proyecto",
+      "collabRequired": "Selecciona un tipo de colaboración",
+      "commitmentRequired": "Selecciona un nivel de compromiso",
+      "confidentialityRequired": "Selecciona un nivel de confidencialidad"
     },
     "profile": {
       "nameMin": "El nombre debe tener al menos 2 caracteres",
