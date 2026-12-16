@@ -154,10 +154,10 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
   }
 
   // What the platform is, for guests and members alike; the landing sections are reached by hash.
+  // Stories (/stories) stays wired and reachable directly, but is hidden from the main bar until stories are published.
   const infoLinks: { to: string; label: string }[] = [
     { to: '/#how',       label: t('landing.nav.how') },
     { to: '/#trust',     label: t('landing.nav.trust') },
-    { to: ROUTES.STORIES, label: t('nav.stories') },
     { to: ROUTES.ABOUT,  label: t('nav.about') },
   ]
 
@@ -255,10 +255,10 @@ export default function Navbar({ variant = 'app' }: { variant?: 'app' | 'landing
           <img src="/images/healthailogo.svg" alt="HealthAI" className="h-5 sm:h-6 md:h-7 w-auto" />
         </Link>
 
-        {/* Links sit beside the logo: what the platform is (How it works, Trust, Stories, About), then,
-            signed in, where you work. For guests, the four info links plus the two auth buttons and
+        {/* Links sit beside the logo: what the platform is (How it works, Trust, About), then,
+            signed in, where you work. For guests, the info links plus the two auth buttons and
             language toggle overlap at 768–900px (tablet), so they join the row from lg (1024px).
-            Signed in, seven labels plus the right-hand cluster only fit from xl; below that the drawer carries them. */}
+            Signed in, six labels plus the right-hand cluster only fit from xl; below that the drawer carries them. */}
         <nav className={`hidden ${user ? 'xl:flex' : 'lg:flex'} min-w-0 flex-1 items-center gap-0.5 xl:gap-1`}>
           {infoLinks.map(({ to, label }) => (
             <Link key={to} to={to} className={linkClass(to)}>{label}</Link>
