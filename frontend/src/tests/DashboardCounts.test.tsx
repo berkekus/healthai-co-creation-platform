@@ -43,4 +43,12 @@ describe('Dashboard counts', () => {
     expect(viewAll).toContain('/posts?by=me')
     expect(viewAll.some(href => href?.includes('mine='))).toBe(false)
   })
+
+  it('shows an error alert instead of "No posts yet" when loading dashboard posts fails', async () => {
+    vi.mocked(api.get).mockRejectedValue(new Error('Network error'))
+    renderWithQuery(<MemoryRouter><DashboardPage /></MemoryRouter>)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/could not be loaded/i)
+    expect(screen.queryByText(/No posts yet/i)).not.toBeInTheDocument()
+  })
 })

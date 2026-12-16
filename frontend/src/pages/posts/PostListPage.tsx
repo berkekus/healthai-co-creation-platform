@@ -358,6 +358,8 @@ export default function PostListPage() {
               totalPosts={totalPosts}
               mineOnly={mineOnly}
               isLoading={listQuery.isPending}
+              isError={listQuery.isError}
+              onRetry={() => { void listQuery.refetch() }}
               isMatching={isMatching}
               aiError={Boolean(user && !isMatching && pagePosts.length > 0 && suggestions.size === 0)}
               hasActiveFilters={hasActiveFilters}
@@ -673,6 +675,8 @@ function PostList({
   totalPosts,
   mineOnly,
   isLoading,
+  isError,
+  onRetry,
   isMatching,
   aiError,
   hasActiveFilters,
@@ -691,6 +695,8 @@ function PostList({
   totalPosts: number
   mineOnly: boolean
   isLoading: boolean
+  isError: boolean
+  onRetry: () => void
   isMatching: boolean
   aiError: boolean
   hasActiveFilters: boolean
@@ -769,6 +775,19 @@ function PostList({
 
       {isLoading ? (
         <PostListSkeleton />
+      ) : isError ? (
+        <div role="alert" className="flex flex-col items-center gap-4 px-7 py-16 text-center">
+          <p className="text-base font-bold text-red-700">{t('posts.loadError')}</p>
+          <Button
+            onClick={onRetry}
+            variant="outline"
+            size="sm"
+            icon={<RotateCcw size={14} />}
+            className="border-[var(--border)] text-[var(--primary)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+          >
+            {t('postDetail.tryAgain')}
+          </Button>
+        </div>
       ) : totalPosts === 0 && !hasActiveFilters ? (
         <DirectoryEmptyState mineOnly={mineOnly} />
       ) : totalPosts === 0 ? (

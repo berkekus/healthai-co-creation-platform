@@ -86,7 +86,7 @@ Rules:
 - topics: 2-4 main subjects discussed (short phrases, max 80 chars each)
 - nextSteps: concrete agreed actions (start with a verb, max 100 chars each)
 - openQuestions: unresolved points that need follow-up (max 100 chars each)
-- If transcript is empty, infer from the meeting context what would typically be discussed
+- Base every item strictly on the transcript; never invent or guess topics, next steps, or open questions. If the transcript is empty or has no substantive discussion, return empty arrays for all three fields.
 - Keep all arrays to 2-4 items maximum`
 
   const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.2)

@@ -209,4 +209,34 @@ describe('admin lists use the server', () => {
     fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'login_failed' } })
     await waitFor(() => expect(calls('/logs')).toContainEqual(expect.objectContaining({ action: 'login_failed' })))
   })
+
+  it('shows platform-wide meeting count from /auth/stats rather than the admin’s own meetings', async () => {
+    vi.mocked(api.get).mockImplementation(async (url: string) => {
+      if (url === '/auth/stats') {
+        return {
+          data: {
+            success: true,
+            data: {
+              usersByRole: { engineer: 10 },
+              postsByStatus: { active: 4 },
+              postsByDomain: [],
+              meetingsByStatus: { pending: 3, confirmed: 5, completed: 9, cancelled: 2 },
+              meetingCompletionRate: 47,
+              newUsersLast30: 2,
+              newPostsLast30: 1,
+            },
+          },
+        }
+      }
+      if (url === '/auth/users') return { data: { success: true, data: { users: [], total: 10 } } }
+      if (url === '/logs') return { data: { success: true, data: { logs: [], total: 0 } } }
+      return { data: { success: true, data: null } }
+    })
+    useMeetingStore.setState({ meetings: [], fetchByUser: vi.fn() })
+
+    renderWithQuery(<MemoryRouter><AdminPage /></MemoryRouter>)
+    expect(await screen.findByText(/47% done/)).toBeInTheDocument()
+    const meetingsCard = screen.getByText('Meetings', { selector: 'div' }).closest('div.bg-white') as HTMLElement
+    expect(within(meetingsCard).getByText('19')).toBeInTheDocument()
+  })
 })

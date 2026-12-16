@@ -58,17 +58,18 @@ describe('Navbar', () => {
     expect(link).toHaveTextContent('3')
   })
 
-  it('shows How it works, Trust, Stories and About before Dashboard for a signed-in user', () => {
+  it('shows How it works, Trust and About before Dashboard for a signed-in user (keeping Stories hidden for now)', () => {
     renderNavbar()
     const hrefs = within(screen.getByRole('navigation')).getAllByRole('link').map(a => a.getAttribute('href'))
-    expect(hrefs.slice(0, 5)).toEqual(['/#how', '/#trust', ROUTES.STORIES, ROUTES.ABOUT, ROUTES.DASHBOARD])
+    expect(hrefs.slice(0, 4)).toEqual(['/#how', '/#trust', ROUTES.ABOUT, ROUTES.DASHBOARD])
+    expect(hrefs).not.toContain(ROUTES.STORIES)
   })
 
   it('shows the same info links to guests, with sign in and sign up', () => {
     useAuthStore.setState({ user: null, isAuthenticated: false })
     renderNavbar()
     const hrefs = within(screen.getByRole('navigation')).getAllByRole('link').map(a => a.getAttribute('href'))
-    expect(hrefs).toEqual(['/#how', '/#trust', ROUTES.STORIES, ROUTES.ABOUT])
+    expect(hrefs).toEqual(['/#how', '/#trust', ROUTES.ABOUT])
     expect(screen.getByRole('link', { name: i18n.t('nav.signUp') })).toHaveAttribute('href', ROUTES.REGISTER)
   })
 
@@ -77,6 +78,18 @@ describe('Navbar', () => {
     renderNavbar()
     fireEvent.click(screen.getByRole('button', { name: i18n.t('nav.toggleMenu') }))
     expect(screen.getAllByRole('link', { name: i18n.t('nav.about') })).toHaveLength(2)
+  })
+
+  it('defers the guest inline link row until lg so tablet widths (768–900px) use the drawer instead of overlapping', () => {
+    useAuthStore.setState({ user: null, isAuthenticated: false })
+    renderNavbar()
+    const nav = screen.getByRole('navigation')
+    const menuBtn = screen.getByRole('button', { name: i18n.t('nav.toggleMenu') })
+
+    expect(nav.className).toContain('lg:flex')
+    expect(nav.className).not.toContain('md:flex')
+    expect(menuBtn.className).toContain('lg:hidden')
+    expect(menuBtn.className).not.toContain('md:hidden')
   })
 
   it('keeps the account menu, and with it sign out, on the landing page', () => {

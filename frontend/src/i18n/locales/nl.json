@@ -455,6 +455,7 @@
     "saveSearchSuccess": "Zoekopdracht \"{{name}}\" opgeslagen! Je krijgt een melding zodra nieuwe overeenkomende berichten worden gepubliceerd.",
     "saveSearchError": "Kan zoekopdracht niet opslaan. Probeer het opnieuw.",
     "deleteError": "Het bericht kon niet worden verwijderd. Probeer het opnieuw.",
+    "loadError": "Berichten konden nu niet worden geladen. Probeer het opnieuw.",
     "commitment": {
       "flexible": "Flexibel",
       "low": "Lichte advisering",
@@ -509,6 +510,7 @@
     "summaryNextSteps": "Volgende stappen",
     "summaryOpenQuestions": "Openstaande vragen",
     "summaryGenerated": "Gegenereerd",
+    "summaryEmpty": "Er zijn in deze vergadering niet genoeg berichten uitgewisseld om een samenvatting te maken.",
     "exportPdf": "PDF exporteren"
   },
   "comments": {
@@ -519,6 +521,9 @@
     "reply": "Reageren",
     "replyingTo": "Reageren op",
     "cancelReply": "Reactie annuleren",
+    "deleteConfirmTitle": "Deze reactie verwijderen?",
+    "deleteConfirmBody": "Deze reactie wordt definitief verwijderd.",
+    "deleteFailed": "De reactie kon niet worden verwijderd. Probeer het opnieuw.",
     "loadMore": "Meer reacties laden"
   },
   "profile": {
@@ -667,6 +672,7 @@
     "myPosts": "Mijn berichten",
     "totalCreated": "Totaal aangemaakt",
     "noPostsYet": "Nog geen berichten",
+    "postsLoadError": "Je berichten konden nu niet worden geladen.",
     "myMeetings": "Mijn vergaderingen",
     "pendingConfirmed": "In afwachting & bevestigd",
     "noneScheduled": "Geen gepland",
@@ -1394,7 +1400,11 @@
       "descriptionMin": "Omschrijving moet minstens 50 tekens bevatten",
       "expiryRequired": "Vervaldatum is verplicht",
       "expiryFuture": "Vervaldatum moet in de toekomst liggen",
-      "domainsMax": "Kies maximaal {{max}} domeinen"
+      "domainsMax": "Kies maximaal {{max}} domeinen",
+      "stageRequired": "Kies een projectfase",
+      "collabRequired": "Kies een type samenwerking",
+      "commitmentRequired": "Kies een mate van betrokkenheid",
+      "confidentialityRequired": "Kies een vertrouwelijkheidsniveau"
     },
     "profile": {
       "nameMin": "Naam moet minstens 2 tekens bevatten",
@@ -1727,7 +1737,7 @@
       "Transparant vergaderproces",
       "Duidelijke afsluiting van partnerverzoeken"
     ],
-    "objective": "Het doel is een veilig, AVG-conform webplatform te ontwikkelen waarmee zorgprofessionals en ingenieurs gestructureerd partners vinden, met gebruiksvriendelijkheid als hoogste prioriteit.",
+    "objective": "HealthAI is een veilig, AVG-conform platform waarmee zorgprofessionals en ingenieurs helder en eenvoudig de juiste samenwerkingspartners vinden.",
     "philosophyTitle": "Kernfilosofie van het platform",
     "notTitle": "Wat het niet is",
     "notItems": [
@@ -1743,13 +1753,24 @@
       "Een hulpmiddel om vergaderingen te starten",
       "Een interdisciplinaire brug gebouwd op vertrouwen"
     ],
-    "avoids": "Het systeem slaat bewust geen vertrouwelijk technisch materiaal, bestanden met intellectueel eigendom of patiëntgegevens op, om het risico op IE-diefstal, juridische aansprakelijkheid, AVG-risico en ethische complicaties te beperken.",
-    "ux": "HEALTH AI is in de kern een platform voor gebruikerservaring. Het systeem moet veilig, professioneel, eenvoudig, overzichtelijk en betrouwbaar aanvoelen.",
-    "usersMustTitle": "Gebruikers moeten:",
+    "avoids": "HealthAI slaat bewust geen vertrouwelijke technische documenten, bestanden met intellectueel eigendom of patiëntgegevens op—zo blijven je ideeën, privacy en naleving vanaf het eerste gesprek beschermd.",
+    "ux": "Alles op HealthAI is ontworpen om veilig, overzichtelijk en direct aan te voelen, zodat je je kunt richten op het vinden van de juiste partner.",
+    "usersMustTitle": "Ontworpen voor een heldere ervaring:",
     "usersMust": [
-      "Het doel van het platform binnen 20 seconden begrijpen",
-      "Zonder verwarring een bericht kunnen plaatsen"
-    ]
+      "Zie in één oogopslag hoe het platform werkt",
+      "Plaats binnen enkele minuten een samenwerkingsoproep zonder onnodige complexiteit"
+    ],
+    "workflow": {
+      "ariaLabel": "Hoe co-creatie werkt op HealthAI",
+      "registerTitle": "Registreren",
+      "registerDesc": "Meld je aan met je institutionele e-mailadres",
+      "createTitle": "Bericht plaatsen",
+      "createDesc": "Geef het domein en de gevraagde expertise op",
+      "browseTitle": "Verkennen",
+      "browseDesc": "Bekijk open samenwerkingsoproepen",
+      "meetingTitle": "Vergadering aanvragen",
+      "meetingDesc": "Stuur een vergaderverzoek (met NDA)"
+    }
   },
   "privacyPage": {
     "badge": "Privacybeleid",

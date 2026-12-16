@@ -455,6 +455,7 @@
     "saveSearchSuccess": "Pesquisa \"{{name}}\" guardada! Será notificado quando forem publicadas novas publicações correspondentes.",
     "saveSearchError": "Não foi possível guardar a pesquisa. Tente novamente.",
     "deleteError": "Não foi possível eliminar a publicação. Tente novamente.",
+    "loadError": "Não foi possível carregar as publicações neste momento. Tente novamente.",
     "commitment": {
       "flexible": "Flexível",
       "low": "Consultoria pontual",
@@ -509,6 +510,7 @@
     "summaryNextSteps": "Próximos passos",
     "summaryOpenQuestions": "Questões em aberto",
     "summaryGenerated": "Gerado",
+    "summaryEmpty": "Não foram trocadas mensagens suficientes nesta reunião para criar um resumo.",
     "exportPdf": "Exportar PDF"
   },
   "comments": {
@@ -519,6 +521,9 @@
     "reply": "Responder",
     "replyingTo": "A responder a",
     "cancelReply": "Cancelar resposta",
+    "deleteConfirmTitle": "Eliminar este comentário?",
+    "deleteConfirmBody": "Este comentário será removido permanentemente.",
+    "deleteFailed": "Não foi possível eliminar o comentário. Tente novamente.",
     "loadMore": "Carregar mais comentários"
   },
   "profile": {
@@ -667,6 +672,7 @@
     "myPosts": "As minhas publicações",
     "totalCreated": "Total criado",
     "noPostsYet": "Ainda não há publicações",
+    "postsLoadError": "Não foi possível carregar as suas publicações neste momento.",
     "myMeetings": "As minhas reuniões",
     "pendingConfirmed": "Pendentes e confirmadas",
     "noneScheduled": "Nenhuma agendada",
@@ -1394,7 +1400,11 @@
       "descriptionMin": "A descrição deve ter pelo menos 50 caracteres",
       "expiryRequired": "A data de expiração é obrigatória",
       "expiryFuture": "A data de expiração deve ser no futuro",
-      "domainsMax": "Escolha até {{max}} domínios"
+      "domainsMax": "Escolha até {{max}} domínios",
+      "stageRequired": "Por favor, selecione uma fase do projeto",
+      "collabRequired": "Por favor, selecione um tipo de colaboração",
+      "commitmentRequired": "Por favor, selecione um nível de compromisso",
+      "confidentialityRequired": "Por favor, selecione um nível de confidencialidade"
     },
     "profile": {
       "nameMin": "O nome deve ter pelo menos 2 caracteres",
@@ -1727,7 +1737,7 @@
       "Processo de reuniões transparente",
       "Encerramento claro das procuras de parceiros"
     ],
-    "objective": "O objetivo é desenvolver uma plataforma web segura e conforme o RGPD que permita uma procura estruturada de parceiros entre profissionais de saúde e engenheiros, tendo a usabilidade como requisito de máxima prioridade.",
+    "objective": "A HealthAI é uma plataforma segura e conforme o RGPD, criada para ajudar profissionais de saúde e engenheiros a encontrar os parceiros certos com clareza e simplicidade.",
     "philosophyTitle": "Filosofia da plataforma",
     "notTitle": "O que não é",
     "notItems": [
@@ -1743,13 +1753,24 @@
       "Um facilitador para iniciar reuniões",
       "Uma ponte interdisciplinar baseada na confiança"
     ],
-    "avoids": "O sistema evita deliberadamente guardar material técnico confidencial, ficheiros de propriedade intelectual ou dados de doentes, para reduzir o risco de roubo de propriedade intelectual, a exposição legal, o risco de RGPD e as complicações éticas.",
-    "ux": "A HEALTH AI é, antes de tudo, uma plataforma de experiência de utilizador. O sistema tem de transmitir segurança, profissionalismo, simplicidade, organização e confiança.",
-    "usersMustTitle": "Os utilizadores devem:",
+    "avoids": "A HealthAI evita deliberadamente guardar documentos técnicos confidenciais, ficheiros de propriedade intelectual ou dados de doentes—protegendo as suas ideias, a privacidade e a conformidade desde a primeira conversa.",
+    "ux": "Tudo na HealthAI foi concebido para transmitir segurança, clareza e simplicidade, para que se concentre em encontrar o parceiro certo sem ferramentas complexas.",
+    "usersMustTitle": "Concebida para uma experiência clara:",
     "usersMust": [
-      "Perceber o objetivo da plataforma em 20 segundos",
-      "Conseguir publicar um anúncio sem confusão"
-    ]
+      "Compreenda como funciona a plataforma num instante",
+      "Publique uma chamada de colaboração em minutos, sem complexidade desnecessária"
+    ],
+    "workflow": {
+      "ariaLabel": "Como funciona a cocriação na HealthAI",
+      "registerTitle": "Registar",
+      "registerDesc": "Registe-se com o seu e-mail institucional",
+      "createTitle": "Criar publicação",
+      "createDesc": "Indique o domínio e a especialidade necessária",
+      "browseTitle": "Explorar",
+      "browseDesc": "Veja chamadas abertas de colaboração",
+      "meetingTitle": "Pedir reunião",
+      "meetingDesc": "Envie um pedido de reunião (com NDA)"
+    }
   },
   "privacyPage": {
     "badge": "Política de privacidade",

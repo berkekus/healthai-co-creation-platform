@@ -19,7 +19,7 @@ import { postDomains } from '../../constants/domains'
 
 export default function DashboardPage() {
   const { user } = useAuthStore()
-  const { getByUser, fetchByUser } = useMeetingStore()
+  const { getByUser, fetchByUser, listStatus: meetingsStatus } = useMeetingStore()
   const mine = useQuery({
     queryKey: [...postKeys.all, 'dashboard', user?.id],
     enabled: Boolean(user?.id),
@@ -52,15 +52,31 @@ export default function DashboardPage() {
       <div className="mx-auto w-full max-w-[1640px] px-4 pb-12 pt-8 sm:px-8">
         <section className="grid grid-cols-1 items-start gap-10 xl:grid-cols-[420px_minmax(0,1fr)] xl:gap-28">
           <WelcomePanel user={user} />
-          <WeeklyBlob postCount={myPostCount} meetingCount={myMeetings.length} activeListings={activeListings} />
+          <WeeklyBlob
+            postCount={myPostCount}
+            meetingCount={myMeetings.length}
+            activeListings={activeListings}
+            postsError={mine.isError}
+            meetingsError={meetingsStatus === 'error'}
+          />
         </section>
 
         {isNewUser ? (
           <OnboardingPanel />
         ) : (
           <section className="mt-10 grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,680px)_minmax(0,700px)] xl:gap-28">
-            <RecentPosts posts={recentPosts} draftCount={mine.data?.drafts ?? 0} />
-            <UpcomingMeetings meetings={upcomingMeetings} userId={user?.id ?? ''} />
+            <RecentPosts
+              posts={recentPosts}
+              draftCount={mine.data?.drafts ?? 0}
+              isError={mine.isError}
+              onRetry={() => { void mine.refetch() }}
+            />
+            <UpcomingMeetings
+              meetings={upcomingMeetings}
+              userId={user?.id ?? ''}
+              isError={meetingsStatus === 'error'}
+              onRetry={() => { if (user) void fetchByUser(user.id) }}
+            />
           </section>
         )}
         <SavedPosts storePosts={recentPosts} />
@@ -215,10 +231,14 @@ function WeeklyBlob({
   postCount,
   meetingCount,
   activeListings,
+  postsError,
+  meetingsError,
 }: {
   postCount: number
   meetingCount: number
   activeListings: number
+  postsError: boolean
+  meetingsError: boolean
 }) {
   const { t } = useTranslation()
   return (
@@ -245,9 +265,27 @@ function WeeklyBlob({
         </div>
 
         <div className="grid grid-cols-3 gap-6 xl:gap-16">
-          <Metric icon={<FileText size={21} />} iconBg="#8AC6D0" value={postCount} label={t('dashboard.myPosts')} sub={postCount === 0 ? t('dashboard.noPostsYet') : t('dashboard.totalCreated')} />
-          <Metric icon={<Handshake size={21} />} iconBg="#D8EFF2" value={meetingCount} label={t('dashboard.myMeetings')} sub={meetingCount === 0 ? t('dashboard.noneScheduled') : t('dashboard.pendingConfirmed')} />
-          <Metric icon={<Eye size={21} />} iconBg="#E3DCD2" value={activeListings} label={t('dashboard.activeListings')} sub={activeListings === 0 ? t('dashboard.noneActive') : t('dashboard.openForInterest')} />
+          <Metric
+            icon={<FileText size={21} />}
+            iconBg="#8AC6D0"
+            value={postsError ? '—' : postCount}
+            label={t('dashboard.myPosts')}
+            sub={postsError ? t('dashboard.postsLoadError') : postCount === 0 ? t('dashboard.noPostsYet') : t('dashboard.totalCreated')}
+          />
+          <Metric
+            icon={<Handshake size={21} />}
+            iconBg="#D8EFF2"
+            value={meetingsError ? '—' : meetingCount}
+            label={t('dashboard.myMeetings')}
+            sub={meetingsError ? t('meetings.loadError') : meetingCount === 0 ? t('dashboard.noneScheduled') : t('dashboard.pendingConfirmed')}
+          />
+          <Metric
+            icon={<Eye size={21} />}
+            iconBg="#E3DCD2"
+            value={postsError ? '—' : activeListings}
+            label={t('dashboard.activeListings')}
+            sub={postsError ? t('dashboard.postsLoadError') : activeListings === 0 ? t('dashboard.noneActive') : t('dashboard.openForInterest')}
+          />
         </div>
       </div>
     </div>
@@ -263,7 +301,7 @@ function Metric({
 }: {
   icon: ReactNode
   iconBg: string
-  value: number
+  value: number | string
   label: string
   sub: string
 }) {
@@ -279,7 +317,17 @@ function Metric({
   )
 }
 
-function RecentPosts({ posts, draftCount }: { posts: Post[]; draftCount: number }) {
+function RecentPosts({
+  posts,
+  draftCount,
+  isError,
+  onRetry,
+}: {
+  posts: Post[]
+  draftCount: number
+  isError: boolean
+  onRetry: () => void
+}) {
   const { t } = useTranslation()
   const recentPosts = [...posts]
     .sort((a, b) => new Date(b.updatedAt || b.createdAt).getTime() - new Date(a.updatedAt || a.createdAt).getTime())
@@ -304,7 +352,18 @@ function RecentPosts({ posts, draftCount }: { posts: Post[]; draftCount: number 
       </div>
 
       <div className="flex flex-col gap-3">
-        {recentPosts.length > 0 ? (
+        {isError ? (
+          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">
+            <span>{t('dashboard.postsLoadError')}</span>
+            <button
+              type="button"
+              onClick={onRetry}
+              className="rounded-full border border-red-300 bg-white px-4 py-1.5 text-xs font-black text-red-700 transition hover:bg-red-100"
+            >
+              {t('postDetail.tryAgain')}
+            </button>
+          </div>
+        ) : recentPosts.length > 0 ? (
           recentPosts.map((post, index) => (
             <RecentPostCard key={post.id} post={post} index={index} timeLabel={formatPostAge(post.updatedAt || post.createdAt, t)} />
           ))
@@ -503,7 +562,17 @@ function StatusPill({ status }: { status: Post['status'] }) {
   )
 }
 
-function UpcomingMeetings({ meetings, userId }: { meetings: Meeting[]; userId: string }) {
+function UpcomingMeetings({
+  meetings,
+  userId,
+  isError,
+  onRetry,
+}: {
+  meetings: Meeting[]
+  userId: string
+  isError: boolean
+  onRetry: () => void
+}) {
   const { t } = useTranslation()
   const visibleMeetings = meetings.slice(0, 3)
   const positions = ['left-[312px] top-[76px]', 'left-[112px] top-[210px]', 'left-[334px] top-[270px]']
@@ -518,6 +587,19 @@ function UpcomingMeetings({ meetings, userId }: { meetings: Meeting[]; userId: s
         </Link>
       </div>
 
+      {isError && visibleMeetings.length === 0 ? (
+        <div role="alert" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">
+          <span>{t('meetings.loadError')}</span>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="rounded-full border border-red-300 bg-white px-4 py-1.5 text-xs font-black text-red-700 transition hover:bg-red-100"
+          >
+            {t('postDetail.tryAgain')}
+          </button>
+        </div>
+      ) : (
+      <>
       {/* Mobile: simple list */}
       <div className="mt-4 xl:hidden">
         {visibleMeetings.length === 0 ? (
@@ -585,6 +667,8 @@ function UpcomingMeetings({ meetings, userId }: { meetings: Meeting[]; userId: s
           )}
         </div>
       </div>
+      </>
+      )}
     </div>
   )
 }

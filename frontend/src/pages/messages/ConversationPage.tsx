@@ -85,7 +85,7 @@ export default function ConversationPage() {
   }, [msgs]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [allMsgs.length])
 
   const handleSend = async () => {
