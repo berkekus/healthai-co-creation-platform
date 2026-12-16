@@ -12,7 +12,6 @@ import { uiLocale } from '../../utils/formatDate'
 import type { TFunction } from 'i18next'
 import { usePostStore } from '../../store/postStore'
 import { useNotificationStore } from '../../store/notificationStore'
-import { useMeetingStore } from '../../store/meetingStore'
 import api from '../../lib/api'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
@@ -465,9 +464,9 @@ function AdminPager({ page, pageSize, total, onPage, children }: {
   )
 }
 
-function OverviewTab({ users, meetingCount, failedLogins, logs, stats, onNavigate, onExportUsers, exportState, navigateTo }: {
+function OverviewTab({ users, failedLogins, logs, stats, onNavigate, onExportUsers, exportState, navigateTo }: {
   users: User[]
-  meetingCount: number; failedLogins: number; logs: ActivityLog[]
+  failedLogins: number; logs: ActivityLog[]
   stats: PlatformStats | null
   onNavigate: (v: AdminView) => void
   onExportUsers: () => void
@@ -484,6 +483,9 @@ function OverviewTab({ users, meetingCount, failedLogins, logs, stats, onNavigat
   const totalUsers = users.filter(u => u.role !== 'admin').length
   // Platform totals come from /auth/stats; the users list below is only the newest 500, for the recent-members table.
   const activePosts = stats?.postsByStatus.active ?? 0
+  const totalMeetings = stats
+    ? Object.values(stats.meetingsByStatus ?? {}).reduce((sum, count) => sum + count, 0)
+    : 0
   const memberCount = stats
     ? Object.entries(stats.usersByRole).filter(([role]) => role !== 'admin').reduce((sum, [, count]) => sum + count, 0)
     : totalUsers
@@ -550,7 +552,7 @@ function OverviewTab({ users, meetingCount, failedLogins, logs, stats, onNavigat
       <div className="grid grid-cols-4 gap-4">
         <StatCard label={t('admin.stats.totalUsers')}     value={memberCount}  icon={<Users size={20} strokeWidth={1.8} />}    iconBg="#ede9fe" iconColor="#7c3aed" change={stats ? `+${stats.newUsersLast30} (30d)` : '…'}  up={true} vsLast7={t('admin.vsLast7Days')} />
         <StatCard label={t('admin.stats.activeListings')} value={activePosts}  icon={<FileText size={20} strokeWidth={1.8} />} iconBg="#dbeafe" iconColor="#2563eb" change={stats ? `+${stats.newPostsLast30} (30d)` : '…'}   up={true} vsLast7={t('admin.vsLast7Days')} />
-        <StatCard label={t('admin.stats.meetings')}        value={meetingCount} icon={<Calendar size={20} strokeWidth={1.8} />} iconBg="#fef3c7" iconColor="#d97706" change={stats ? `${stats.meetingCompletionRate}% done` : '…'}  up={true} vsLast7={t('admin.vsLast7Days')} />
+        <StatCard label={t('admin.stats.meetings')}        value={totalMeetings} icon={<Calendar size={20} strokeWidth={1.8} />} iconBg="#fef3c7" iconColor="#d97706" change={stats ? `${stats.meetingCompletionRate}% done` : '…'}  up={true} vsLast7={t('admin.vsLast7Days')} />
         <StatCard label={t('admin.stats.securityEvents')} value={failedLogins} icon={<Shield size={20} strokeWidth={1.8} />}   iconBg="#fee2e2" iconColor="#dc2626" change="last 200 logs"   up={null} vsLast7={t('admin.vsLast7Days')} />
       </div>
 
@@ -821,7 +823,6 @@ export default function AdminPage() {
 
   const { remove: removePost } = usePostStore()
   const { push } = useNotificationStore()
-  const { meetings, fetchByUser: fetchMeetings } = useMeetingStore()
 
   useEffect(() => {
     api.get<{ success: boolean; data: { users: (User & { _id?: string })[]; total: number } }>('/auth/users', { params: { limit: 500 } })
@@ -833,8 +834,6 @@ export default function AdminPage() {
       .then(({ data }) => setPlatformStats(data.data))
       .catch(() => {})
   }, [])
-
-  useEffect(() => { fetchMeetings() }, [fetchMeetings])
 
   // Overview summary only (failed sign-ins and recent activity in the last 200 entries); the Logs tab pages on the server.
   useEffect(() => {
@@ -1014,7 +1013,7 @@ export default function AdminPage() {
         {/* ── OVERVIEW ── */}
         {view === 'overview' && (
           <OverviewTab
-            users={users} meetingCount={meetings.length}
+            users={users}
             failedLogins={failedLogins} logs={logs} stats={platformStats}
             onNavigate={setView} onExportUsers={exportUsers} exportState={userExport}
             navigateTo={navigate}
