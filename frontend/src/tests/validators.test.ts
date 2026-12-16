@@ -173,10 +173,11 @@ describe('profileSchema', () => {
 
   it('accepts optional bio within limit', () => {
     expect(profileSchema.safeParse({ ...valid, bio: 'Short bio.' }).success).toBe(true)
+    expect(profileSchema.safeParse({ ...valid, bio: 'a'.repeat(1500) }).success).toBe(true)
   })
 
-  it('rejects bio longer than 400 characters', () => {
-    const longBio = 'a'.repeat(401)
+  it('rejects bio longer than 1500 characters', () => {
+    const longBio = 'a'.repeat(1501)
     expect(profileSchema.safeParse({ ...valid, bio: longBio }).success).toBe(false)
   })
 

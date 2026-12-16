@@ -561,7 +561,7 @@
       "city": "Cidade",
       "country": "País",
       "bio": "Biografia",
-      "bioHint": "Opcional - máx. 400 caracteres",
+      "bioHint": "Opcional - máx. 1500 caracteres",
       "bioPlaceholder": "Descreva brevemente o seu percurso e interesses…",
       "regionVisibility": "Visibilidade da região",
       "visibleToMembers": "Visível para os membros"
@@ -1401,7 +1401,7 @@
       "firstNameMin": "O primeiro nome deve ter pelo menos 2 caracteres",
       "lastNameMin": "O último nome deve ter pelo menos 2 caracteres",
       "institutionRequired": "A instituição é obrigatória",
-      "bioMax": "A biografia deve ter menos de 400 caracteres",
+      "bioMax": "A biografia deve ter menos de 1500 caracteres",
       "detailTooLong": "Isto é demasiado longo",
       "orcidInvalid": "Introduza um ORCID iD como 0000-0002-1825-0097",
       "websiteInvalid": "Introduza um endereço web que comece por https://",
@@ -1987,5 +1987,13 @@
       }
     },
     "lastUpdated": "Última atualização · 8 dez 2026"
+  },
+  "datePicker": {
+    "placeholder": "Selecione uma data",
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Mês seguinte",
+    "month": "Mês",
+    "year": "Ano",
+    "calendarLabel": "Calendário"
   }
 }

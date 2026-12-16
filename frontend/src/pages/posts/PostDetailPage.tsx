@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import TranslateButton from '../../components/ui/TranslateButton'
 import CommentsSection from '../../components/posts/CommentsSection'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
+import DatePicker from '../../components/ui/DatePicker'
 import PartnerFoundDialog from '../../components/posts/PartnerFoundDialog'
 import GiveFeedbackButton from '../../components/posts/GiveFeedbackButton'
 import { exportPostToPdf } from '../../utils/pdfExport'
@@ -62,6 +63,7 @@ export default function PostDetailPage() {
   const [dialogBusy, setDialogBusy] = useState(false)
   const [dialogError, setDialogError] = useState<string | null>(null)
   const [newExpiry, setNewExpiry] = useState('')
+  const reopenExpiryId = useId()
   // Set by the create page; without it, publishing or saving a draft ended in silence.
   const [notice, setNotice] = useState<'published' | 'draftSaved' | null>(
     () => (location.state as { notice?: 'published' | 'draftSaved' } | null)?.notice ?? null,
@@ -332,7 +334,7 @@ export default function PostDetailPage() {
                         </button>
                       )}
                       {canReopen && (
-                        <button onClick={() => { setDialogError(null); setDialog('reopen') }} className="h-[46px] rounded-full bg-hai-plum px-7 text-sm font-black text-white">
+                        <button onClick={() => { setDialogError(null); setNewExpiry(''); setDialog('reopen') }} className="h-[46px] rounded-full bg-hai-plum px-7 text-sm font-black text-white">
                           {t('postDetail.reopen')}
                         </button>
                       )}
@@ -489,7 +491,7 @@ export default function PostDetailPage() {
           confirmLabel={dialogBusy ? t('common.loading') : t('postDetail.reopen')}
           cancelLabel={t('common.cancel')}
           onConfirm={() => runDialog(() => reopen(post.id, expiredWhileClosed ? newExpiry : undefined))}
-          onCancel={() => setDialog(null)}
+          onCancel={() => { setDialog(null); setNewExpiry('') }}
           busy={dialogBusy}
           confirmDisabled={expiredWhileClosed && !newExpiry}
           error={dialogError}
@@ -498,16 +500,20 @@ export default function PostDetailPage() {
           {expiredWhileClosed && (
             <>
               <p>{t('postDetail.reopenExpired')}</p>
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-black text-hai-plum">{t('postDetail.newExpiry')}</span>
-                <input
-                  type="date"
+              <div>
+                <label htmlFor={reopenExpiryId} className="mb-1.5 block text-xs font-black text-hai-plum">
+                  {t('postDetail.newExpiry')}
+                </label>
+                <DatePicker
+                  id={reopenExpiryId}
                   value={newExpiry}
                   min={localDateInputValue(tomorrow)}
-                  onChange={event => setNewExpiry(event.target.value)}
-                  className="h-11 w-full rounded-xl border border-line-strong px-3 text-sm font-semibold text-hai-plum outline-none focus:border-hai-plum"
+                  onChange={setNewExpiry}
+                  placeholder={t('datePicker.placeholder', { defaultValue: 'Select a date' })}
+                  prevMonthLabel={t('datePicker.prevMonth', { defaultValue: 'Previous month' })}
+                  nextMonthLabel={t('datePicker.nextMonth', { defaultValue: 'Next month' })}
                 />
-              </label>
+              </div>
             </>
           )}
         </ConfirmDialog>
