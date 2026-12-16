@@ -455,6 +455,7 @@
     "saveSearchSuccess": "Search \"{{name}}\" saved! You'll be notified when new matching posts are published.",
     "saveSearchError": "Could not save search. Try again.",
     "deleteError": "The post could not be deleted. Please try again.",
+    "loadError": "Posts could not be loaded right now. Please try again.",
     "commitment": {
       "flexible": "Flexible",
       "low": "Light advisory",
@@ -509,6 +510,7 @@
     "summaryNextSteps": "Next Steps",
     "summaryOpenQuestions": "Open Questions",
     "summaryGenerated": "Generated",
+    "summaryEmpty": "Not enough messages were exchanged in this meeting to build a summary.",
     "exportPdf": "Export PDF"
   },
   "comments": {
@@ -519,6 +521,9 @@
     "reply": "Reply",
     "replyingTo": "Replying to",
     "cancelReply": "Cancel reply",
+    "deleteConfirmTitle": "Delete this comment?",
+    "deleteConfirmBody": "This comment will be removed permanently.",
+    "deleteFailed": "The comment could not be deleted. Please try again.",
     "loadMore": "Load more comments"
   },
   "profile": {
@@ -667,6 +672,7 @@
     "myPosts": "My posts",
     "totalCreated": "Total created",
     "noPostsYet": "No posts yet",
+    "postsLoadError": "Your posts could not be loaded right now.",
     "myMeetings": "My meetings",
     "pendingConfirmed": "Pending & confirmed",
     "noneScheduled": "None scheduled",
@@ -1731,7 +1737,7 @@
       "Transparent meeting workflow",
       "Clear closure of partner requests"
     ],
-    "objective": "The objective is to develop a secure, GDPR-compliant web platform that enables structured partner discovery between healthcare professionals and engineers, with usability as the highest priority requirement.",
+    "objective": "HealthAI is a secure, GDPR-compliant platform built to help healthcare professionals and engineers discover the right collaborators with clarity and ease.",
     "philosophyTitle": "Core Platform Philosophy",
     "notTitle": "What it is not",
     "notItems": [
@@ -1747,13 +1753,24 @@
       "A meeting initiation facilitator",
       "A trust-based interdisciplinary bridge"
     ],
-    "avoids": "The system intentionally avoids storing confidential technical material, intellectual property files, or patient data in order to reduce IP theft risks, legal exposure, GDPR risk, and ethical complications.",
-    "ux": "HEALTH AI is fundamentally a user experience platform. The system must feel safe, professional, simple, structured, and trustworthy.",
-    "usersMustTitle": "Users must:",
+    "avoids": "HealthAI intentionally does not store confidential technical documents, intellectual property files, or patient data—helping protect your ideas, privacy, and compliance from the very first conversation.",
+    "ux": "Everything on HealthAI is designed to feel safe, clear, and straightforward—so you can focus on meeting the right partner rather than navigating complex tools.",
+    "usersMustTitle": "Designed for a clear experience:",
     "usersMust": [
-      "Understand the platform's purpose within 20 seconds",
-      "Be able to post an announcement without confusion"
-    ]
+      "See how the platform works at a glance",
+      "Share a collaboration call in minutes without unnecessary complexity"
+    ],
+    "workflow": {
+      "ariaLabel": "How co-creation works on HealthAI",
+      "registerTitle": "Register",
+      "registerDesc": "Sign up with your institutional email",
+      "createTitle": "Create Post",
+      "createDesc": "Specify domain and expertise needs",
+      "browseTitle": "Browse",
+      "browseDesc": "Explore open collaboration calls",
+      "meetingTitle": "Request Meeting",
+      "meetingDesc": "Send a meeting request (with NDA)"
+    }
   },
   "privacyPage": {
     "badge": "Privacy policy",

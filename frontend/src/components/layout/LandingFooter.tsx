@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ROUTES } from '../../constants/routes'
-import { CONTACT_URL } from '../../constants/site'
+import { CONTACT_EMAIL, CONTACT_URL } from '../../constants/site'
 import { useAuthStore } from '../../store/authStore'
 import FundingNotice from './FundingNotice'
 
@@ -61,7 +61,7 @@ export default function LandingFooter() {
             <li><Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} state={{ role: 'healthcare_professional' }} className="hover:text-white transition-colors">{t('footer.forClinicians')}</Link></li>
             <li><Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} state={{ role: 'engineer' }} className="hover:text-white transition-colors">{t('footer.forEngineers')}</Link></li>
             <li><Link to={user ? ROUTES.POSTS : ROUTES.REGISTER} className="hover:text-white transition-colors">{t(user ? 'landing.nav.findProjects' : 'landing.actions.signUp')}</Link></li>
-            <li><a href="mailto:team@healthai.edu" className="hover:text-white transition-colors">{t('footer.contactTeam')}</a></li>
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white transition-colors">{t('footer.contactTeam')}</a></li>
           </ul>
         </div>
       </div>

@@ -1,5 +1,87 @@
+import { CalendarPlus, Megaphone, Search, UserCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import PageWrapper from '../components/layout/PageWrapper'
+
+function WorkflowDiagram() {
+  const { t } = useTranslation()
+  const steps = [
+    {
+      num: '01',
+      title: t('aboutPage.workflow.registerTitle'),
+      desc: t('aboutPage.workflow.registerDesc'),
+      icon: <UserCheck size={24} strokeWidth={2} aria-hidden="true" />,
+    },
+    {
+      num: '02',
+      title: t('aboutPage.workflow.createTitle'),
+      desc: t('aboutPage.workflow.createDesc'),
+      icon: <Megaphone size={24} strokeWidth={2} aria-hidden="true" />,
+    },
+    {
+      num: '03',
+      title: t('aboutPage.workflow.browseTitle'),
+      desc: t('aboutPage.workflow.browseDesc'),
+      icon: <Search size={24} strokeWidth={2} aria-hidden="true" />,
+    },
+    {
+      num: '04',
+      title: t('aboutPage.workflow.meetingTitle'),
+      desc: t('aboutPage.workflow.meetingDesc'),
+      icon: <CalendarPlus size={24} strokeWidth={2} aria-hidden="true" />,
+    },
+  ]
+
+  return (
+    <div
+      role="region"
+      aria-label={t('aboutPage.workflow.ariaLabel')}
+      className="relative z-10 mx-auto max-w-[960px] py-4 md:py-6"
+    >
+      {/* Decorative connecting curve on desktop */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 960 120"
+        fill="none"
+        className="pointer-events-none absolute inset-x-0 top-1/2 hidden w-full -translate-y-1/2 md:block"
+      >
+        <path
+          d="M 40 60 C 160 12, 260 12, 360 60 C 460 108, 560 108, 660 60 C 760 12, 840 12, 920 60"
+          stroke="#B8D5DA"
+          strokeWidth="20"
+          strokeLinecap="round"
+          opacity="0.45"
+        />
+        <path
+          d="M 40 60 C 160 12, 260 12, 360 60 C 460 108, 560 108, 660 60 C 760 12, 840 12, 920 60"
+          stroke="#528A95"
+          strokeWidth="2.5"
+          strokeDasharray="10 10"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <ol className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-5">
+        {steps.map((step, index) => (
+          <li
+            key={step.num}
+            className={`flex flex-col items-center rounded-2xl border border-white/85 bg-white/85 px-5 py-6 text-center shadow-[0_14px_34px_-24px_rgba(54,33,62,0.32)] backdrop-blur-sm ${
+              index % 2 === 1 ? 'md:mt-8' : 'md:mb-8'
+            }`}
+          >
+            <div className="mb-3 flex items-center gap-2">
+              <span className="font-mono text-[11px] font-black tracking-[0.14em] text-[#52717A]">{step.num}</span>
+            </div>
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#528A95] text-white shadow-[0_12px_24px_-12px_rgba(54,33,62,0.5)]">
+              {step.icon}
+            </div>
+            <h3 className="font-headline text-lg font-black leading-snug text-hai-plum">{step.title}</h3>
+            <p className="mt-2 text-sm font-semibold leading-5 text-neutral-600">{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
 
 function BulletList({ items, accent = 'teal' }: { items: string[]; accent?: 'teal' | 'plum' }) {
   return (
@@ -68,15 +150,7 @@ export default function AboutPage() {
               }}
             />
             <div aria-hidden className="pointer-events-none absolute inset-4 rotate-[0.6deg] rounded-[1.6rem] border border-white/65 md:inset-6" />
-            <img
-              src="/images/about-cocreation-workflow.png"
-              alt={t('aboutPage.imageAlt')}
-              className="relative z-10 mx-auto block h-auto w-full max-w-[900px] object-contain mix-blend-multiply drop-shadow-[0_18px_26px_rgba(54,33,62,0.08)] transition-transform duration-500 ease-out group-hover:-rotate-[0.2deg] group-hover:scale-[1.012]"
-              style={{
-                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
-                maskImage: 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
-              }}
-            />
+            <WorkflowDiagram />
           </div>
         </div>
       </section>

@@ -185,4 +185,16 @@ describe('PostListPage (server-side list)', () => {
 
     expect(inList('Cardiology').className).toBe(inList('Midwifery').className)
   })
+
+  it('shows a load error with retry instead of an empty state when the server fails', async () => {
+    vi.mocked(api.get).mockImplementation(async (url: string) => {
+      if (url.startsWith('/posts?')) throw new Error('Server down')
+      return { data: { success: true, data: [] } }
+    })
+    renderAt('/posts')
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/could not be loaded/i)
+    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
+    expect(screen.queryByText(i18n.t('posts.emptyState.opportunitiesTitle'))).not.toBeInTheDocument()
+  })
 })

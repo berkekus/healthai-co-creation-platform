@@ -782,6 +782,9 @@ function MeetingSummaryButton({ meetingId, postTitle }: { meetingId: string; pos
 
       {summary && open && (
         <div className="mt-3 rounded-xl border border-line-strong bg-[#F8FBFC] p-4 text-xs">
+          {summary.topics.length === 0 && summary.nextSteps.length === 0 && summary.openQuestions.length === 0 && (
+            <p className="font-semibold text-ink-muted">{t('meetings.summaryEmpty')}</p>
+          )}
           {summary.topics.length > 0 && (
             <div className="mb-3">
               <p className="mb-1.5 font-black uppercase tracking-wide text-hai-plum">{t('meetings.summaryTopics')}</p>

@@ -146,7 +146,7 @@
         "profile": {
           "name": "Profil",
           "tagline": "Platforma kim olduğunu öğret.",
-          "desc": "Rolünüzü, kurumunuzu, şehir ve ülkenizi, uzmanlığınızı ve iş birliği ilgi alanlarınızı tamamlayın. Bu alanlar, Proje Bul'te görülen profil eşleşme puanını besler.",
+          "desc": "Rolünüzü, kurumunuzu, şehir ve ülkenizi, uzmanlığınızı ve iş birliği ilgi alanlarınızı tamamlayın. Bu alanlar, Proje Bul'da görülen profil eşleşme puanını besler.",
           "screen": "Profil",
           "routeLabel": "Profili aç",
           "checkpoints": ["Rolünüzü seçin: Mühendis veya Sağlık Profesyoneli", "E-postanızı doğrulayın", "Şehir ve ülke ekleyin", "Uzmanlık ve ilgi alanlarını seçin"]
@@ -455,6 +455,7 @@
     "saveSearchSuccess": "\"{{name}}\" araması kaydedildi! Yeni eşleşen ilanlar yayınlandığında bilgilendirileceksiniz.",
     "saveSearchError": "Arama kaydedilemedi. Tekrar deneyin.",
     "deleteError": "İlan silinemedi. Lütfen tekrar deneyin.",
+    "loadError": "İlanlar şu anda yüklenemedi. Lütfen tekrar deneyin.",
     "commitment": {
       "flexible": "Esnek",
       "low": "Hafif danışmanlık",
@@ -509,6 +510,7 @@
     "summaryNextSteps": "Sonraki Adımlar",
     "summaryOpenQuestions": "Açık Sorular",
     "summaryGenerated": "Oluşturuldu",
+    "summaryEmpty": "Bu toplantıda özet oluşturacak kadar mesajlaşma yapılmamış.",
     "exportPdf": "PDF olarak indir"
   },
   "comments": {
@@ -519,6 +521,9 @@
     "reply": "Yanıtla",
     "replyingTo": "Yanıtlıyor:",
     "cancelReply": "Yanıtı iptal et",
+    "deleteConfirmTitle": "Bu yorum silinsin mi?",
+    "deleteConfirmBody": "Bu yorum kalıcı olarak kaldırılacaktır.",
+    "deleteFailed": "Yorum silinemedi. Lütfen tekrar deneyin.",
     "loadMore": "Daha fazla yorum yükle"
   },
   "profile": {
@@ -667,6 +672,7 @@
     "myPosts": "İlanlarım",
     "totalCreated": "Toplam oluşturulan",
     "noPostsYet": "Henüz ilan yok",
+    "postsLoadError": "İlanlarınız şu anda yüklenemedi.",
     "myMeetings": "Toplantılarım",
     "pendingConfirmed": "Bekleyen & onaylı",
     "noneScheduled": "Planlanmış yok",
@@ -1731,7 +1737,7 @@
       "Şeffaf toplantı süreci",
       "Ortak arayışlarının net biçimde kapatılması"
     ],
-    "objective": "Amaç, sağlık profesyonelleri ile mühendisler arasında düzenli ortak bulmayı sağlayan, güvenli ve GDPR ile uyumlu bir web platformu geliştirmek; en öncelikli gereksinim ise kullanılabilirlik.",
+    "objective": "HealthAI, sağlık profesyonelleri ile mühendislerin doğru işbirliği ortaklarını güvenle ve kolayca bulabilmesi için tasarlanmış, GDPR ve KVKK ile uyumlu bir platformdur.",
     "philosophyTitle": "Platformun Temel Felsefesi",
     "notTitle": "Ne değildir",
     "notItems": [
@@ -1747,13 +1753,24 @@
       "Toplantı başlatmayı kolaylaştıran bir araç",
       "Güvene dayalı, disiplinler arası bir köprü"
     ],
-    "avoids": "Sistem; fikri mülkiyet hırsızlığı riskini, hukuki sorumluluğu, GDPR riskini ve etik sorunları azaltmak için gizli teknik materyali, fikri mülkiyet dosyalarını veya hasta verilerini bilinçli olarak saklamaz.",
-    "ux": "HEALTH AI özünde bir kullanıcı deneyimi platformudur. Sistem güvenli, profesyonel, sade, düzenli ve güvenilir hissettirmelidir.",
-    "usersMustTitle": "Kullanıcılar:",
+    "avoids": "HealthAI; fikirlerinizi, gizliliğinizi ve yasal uyumu ilk görüşmeden itibaren korumak amacıyla gizli teknik dokümanları, fikri mülkiyet dosyalarını veya hasta verilerini bilinçli olarak saklamaz.",
+    "ux": "HealthAI'daki her adım güvenli, sade ve anlaşılır olacak biçimde tasarlanmıştır; karmaşık araçlarla uğraşmak yerine doğru ortağı bulmaya odaklanabilirsiniz.",
+    "usersMustTitle": "Sade ve anlaşılır bir deneyim:",
     "usersMust": [
-      "Platformun amacını 20 saniye içinde anlayabilmeli",
-      "Kafa karışıklığı yaşamadan ilan yayınlayabilmeli"
-    ]
+      "Platformun nasıl çalıştığını bir bakışta görün",
+      "Gereksiz karmaşıklık olmadan dakikalar içinde işbirliği ilanı yayınlayın"
+    ],
+    "workflow": {
+      "ariaLabel": "HealthAI ortak üretim akışı",
+      "registerTitle": "Kayıt Ol",
+      "registerDesc": "Kurumsal e-posta adresinizle kaydolun",
+      "createTitle": "İlan Oluştur",
+      "createDesc": "Alanı ve aranan uzmanlığı belirtin",
+      "browseTitle": "Keşfet",
+      "browseDesc": "Açık işbirliği ilanlarını inceleyin",
+      "meetingTitle": "Toplantı İste",
+      "meetingDesc": "Gizlilik sözleşmesiyle (NDA) toplantı talebi gönderin"
+    }
   },
   "privacyPage": {
     "badge": "Gizlilik politikası",

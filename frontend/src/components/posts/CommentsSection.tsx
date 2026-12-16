@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import api from '../../lib/api'
 import { useAuthStore } from '../../store/authStore'
 import { timeAgo } from '../../utils/timeAgo'
+import ConfirmDialog from '../ui/ConfirmDialog'
 
 interface Comment {
   id: string
@@ -34,6 +35,9 @@ export default function CommentsSection({ postId }: { postId: string }) {
   const [content, setContent] = useState('')
   const [replyTo, setReplyTo] = useState<{ id: string; name: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [commentToDelete, setCommentToDelete] = useState<Comment | null>(null)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const load = async (p = 1) => {
     setLoading(true)
@@ -73,10 +77,25 @@ export default function CommentsSection({ postId }: { postId: string }) {
     }
   }
 
-  const handleDelete = async (commentId: string) => {
-    await api.delete(`/comments/${commentId}`)
-    setComments(prev => prev.filter(c => c.id !== commentId))
-    setTotal(t => t - 1)
+  const requestDelete = (comment: Comment) => {
+    setDeleteError(null)
+    setCommentToDelete(comment)
+  }
+
+  const handleConfirmDelete = async () => {
+    if (!commentToDelete) return
+    setDeleting(true)
+    setDeleteError(null)
+    try {
+      await api.delete(`/comments/${commentToDelete.id}`)
+      setComments(prev => prev.filter(c => c.id !== commentToDelete.id))
+      setTotal(prev => Math.max(0, prev - 1))
+      setCommentToDelete(null)
+    } catch {
+      setDeleteError(t('comments.deleteFailed'))
+    } finally {
+      setDeleting(false)
+    }
   }
 
   const topLevel = comments.filter(c => !c.parentId)
@@ -165,7 +184,7 @@ export default function CommentsSection({ postId }: { postId: string }) {
                     {(user?.id === comment.authorId || user?.role === 'admin') && (
                       <button
                         type="button"
-                        onClick={() => handleDelete(comment.id)}
+                        onClick={() => requestDelete(comment)}
                         className="text-xs font-black text-ink-muted hover:text-red-500"
                       >
                         {t('common.delete', 'Delete')}
@@ -192,7 +211,7 @@ export default function CommentsSection({ postId }: { postId: string }) {
                         {(user?.id === reply.authorId || user?.role === 'admin') && (
                           <button
                             type="button"
-                            onClick={() => handleDelete(reply.id)}
+                            onClick={() => requestDelete(reply)}
                             className="mt-1 text-xs font-black text-ink-muted hover:text-red-500"
                           >
                             {t('common.delete', 'Delete')}
@@ -217,6 +236,19 @@ export default function CommentsSection({ postId }: { postId: string }) {
         >
           {loading ? '…' : t('comments.loadMore', 'Load more comments')}
         </button>
+      )}
+      {commentToDelete && (
+        <ConfirmDialog
+          title={t('comments.deleteConfirmTitle')}
+          confirmLabel={deleting ? t('common.loading') : t('common.delete')}
+          cancelLabel={t('common.cancel')}
+          onConfirm={handleConfirmDelete}
+          onCancel={() => { setCommentToDelete(null); setDeleteError(null) }}
+          busy={deleting}
+          error={deleteError}
+        >
+          <p>{t('comments.deleteConfirmBody')}</p>
+        </ConfirmDialog>
       )}
     </section>
   )

@@ -1,5 +1,5 @@
 import { beforeEach, describe, it, expect, vi } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import '../i18n'
 import api from '../lib/api'
 import CommentsSection from '../components/posts/CommentsSection'
@@ -26,6 +26,7 @@ describe('CommentsSection', () => {
     vi.mocked(api.post).mockReset().mockResolvedValue({
       data: { success: true, data: { ...elifsQuestion, id: 'c2', authorId: 'ana', authorName: 'Ana Costa', content: 'Six months, anonymised.', parentId: 'c1' } },
     })
+    vi.mocked(api.delete).mockReset().mockResolvedValue({ data: { success: true } })
   })
 
   it('sends a reply to the comment it answers, with a named way to cancel it', async () => {
@@ -39,5 +40,29 @@ describe('CommentsSection', () => {
 
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/posts/post-1/comments', { content: 'Six months, anonymised.', parentId: 'c1' }))
     expect(await screen.findByText('Six months, anonymised.')).toBeInTheDocument()
+  })
+
+  it('asks for confirmation before deleting a comment', async () => {
+    const ownComment = { ...elifsQuestion, id: 'c-own', authorId: ana.id, authorName: ana.name }
+    vi.mocked(api.get).mockResolvedValue({ data: { success: true, data: { comments: [ownComment], total: 1, page: 1, pages: 1 } } })
+
+    render(<CommentsSection postId="post-1" />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
+
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveTextContent('Delete this comment?')
+    expect(api.delete).not.toHaveBeenCalled()
+
+    // Cancelling leaves the comment intact.
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByText(ownComment.content)).toBeInTheDocument()
+
+    // Confirming deletes the comment.
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }))
+
+    await waitFor(() => expect(api.delete).toHaveBeenCalledWith('/comments/c-own'))
+    await waitFor(() => expect(screen.queryByText(ownComment.content)).not.toBeInTheDocument())
   })
 })

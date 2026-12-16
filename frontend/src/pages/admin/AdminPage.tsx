@@ -24,6 +24,7 @@ import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import type { ActivityLog } from '../../types/common.types'
 import type { User } from '../../types/auth.types'
 import { ROUTES } from '../../constants/routes'
+import { CONTACT_EMAIL } from '../../constants/site'
 
 type AdminView = 'overview' | 'users' | 'posts' | 'logs' | 'verification' | 'feedback'
 const USERS_PAGE_SIZES = [20, 50, 100] as const
@@ -180,7 +181,7 @@ function AdminSidebar({ view, onNavigate }: { view: AdminView; onNavigate: (v: A
           {t('admin.sidebar.supportBlurb')}
         </p>
         <a
-          href="mailto:support@healthai.edu"
+          href={`mailto:${CONTACT_EMAIL}`}
           className="flex items-center gap-1 text-xs font-bold text-admin-accent whitespace-nowrap opacity-0 group-hover/sb:opacity-100 group-focus-within/sb:opacity-100 lg:opacity-100 transition-opacity duration-150 delay-75 hover:underline"
         >
           {t('admin.sidebar.contactSupport')} <ChevronRight size={12} />
