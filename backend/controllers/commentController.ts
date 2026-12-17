@@ -68,7 +68,8 @@ export const createComment = asyncHandler<AuthenticatedRequest>(async (req, res)
  * Comments are the only way to reach the author of a closed post, so they must
  * not go unnoticed. The post author hears about every comment on their post,
  * the author of a replied-to comment hears about the reply, and nobody is told
- * about their own comment or told twice about the same one.
+ * about their own comment or told twice about the same one. Until they open the
+ * notice, later comments update it instead of piling up beside it.
  */
 async function notifyAboutComment(c: {
   postId: string
@@ -92,6 +93,7 @@ async function notifyAboutComment(c: {
       title: 'Yorumunuza yanıt',
       body: `${c.commenterName} "${c.postTitle}" ilanındaki yorumunuza yanıt verdi.`,
       linkTo,
+      collapse: true,
     })
   }
   if (c.postAuthorId !== c.commenterId && c.postAuthorId !== replyTarget) {
@@ -103,6 +105,7 @@ async function notifyAboutComment(c: {
       title: 'Yeni yorum',
       body: `${c.commenterName} "${c.postTitle}" ilanınıza yorum yaptı.`,
       linkTo,
+      collapse: true,
     })
   }
 

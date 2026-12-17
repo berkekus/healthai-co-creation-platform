@@ -89,7 +89,7 @@ Rules:
 - Base every item strictly on the transcript; never invent or guess topics, next steps, or open questions. If the transcript is empty or has no substantive discussion, return empty arrays for all three fields.
 - Keep all arrays to 2-4 items maximum`
 
-  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.2)
+  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.2, userId)
 
   if (response.status === 429) throw makeError('AI service is temporarily rate-limited. Please try again in a minute.', 429)
   if (!response.ok) throw makeError(`AI service error (${response.status}). Please try again later.`, 502)

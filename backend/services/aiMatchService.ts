@@ -109,7 +109,7 @@ ${JSON.stringify(candidates.map(post => ({
     location: `${post.city}, ${post.country}`,
   })))}`
 
-  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.2)
+  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.2, userId)
 
   if (response.status === 429) throw makeError(RATE_LIMITED_MESSAGE, 429)
   if (!response.ok) {

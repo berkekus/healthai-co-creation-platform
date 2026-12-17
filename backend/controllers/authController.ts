@@ -239,13 +239,24 @@ export const verifyEmail = asyncHandler(async (req, res) => {
 })
 
 export const resendVerification = asyncHandler(async (req, res) => {
-  const { email } = req.body
+  const { email, captchaToken } = req.body
   if (!email || typeof email !== 'string') {
     res.status(400).json({ success: false, message: 'Email is required' })
     return
   }
+  const captchaOk = await verifyTurnstile(captchaToken, req.ip)
+  if (!captchaOk) {
+    res.status(400).json({ success: false, message: 'Human verification failed. Please try again.' })
+    return
+  }
+  // The same answer whatever the address belongs to, so it cannot be used to look accounts up.
   await authService.resendVerification(email)
   res.json({ success: true, message: 'If the email is registered and unverified, a new link will be sent.' })
+})
+
+export const resendVerificationByAdmin = asyncHandler<AuthenticatedRequest>(async (req, res) => {
+  await authService.resendVerificationForUser(req.params.id)
+  res.json({ success: true, message: 'A new verification link was sent.' })
 })
 
 export const forgotPassword = asyncHandler(async (req, res) => {

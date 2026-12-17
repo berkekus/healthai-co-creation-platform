@@ -14,9 +14,22 @@ vi.mock('../lib/api', () => ({
 
 vi.mock('../lib/socket', () => ({ connectSocket: vi.fn(), disconnectSocket: vi.fn() }))
 
+// Off unless a test switches it on; the widget is a button that "solves" the challenge.
+const captcha = vi.hoisted(() => ({ configured: false }))
+vi.mock('../lib/turnstile', () => ({
+  TURNSTILE_SITE_KEY: 'test-site-key',
+  get captchaConfigured() { return captcha.configured },
+  captchaBlocks: (token: string | null) => captcha.configured && !token,
+}))
+vi.mock('@marsidev/react-turnstile', () => ({
+  Turnstile: ({ onSuccess }: { onSuccess: (token: string) => void }) =>
+    <button type="button" onClick={() => onSuccess('captcha-token')}>Solve captcha</button>,
+}))
+
 describe('VerifyEmailPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    captcha.configured = false
     useAuthStore.setState({ error: null, errorStatus: null, pendingVerificationEmail: null, verificationResent: false, registrationDraft: null })
   })
 
@@ -80,14 +93,29 @@ describe('VerifyEmailPage', () => {
     expect(screen.getByRole('link', { name: /reset/i })).toHaveAttribute('href', '/forgot-password')
   })
 
+  it('asks for the captcha before re-sending and sends its token along', async () => {
+    captcha.configured = true
+    vi.mocked(api.post).mockResolvedValue({ data: { success: true } })
+    useAuthStore.setState({ pendingVerificationEmail: 'alice@university.edu' })
+    render(<MemoryRouter><VerifyEmailPage /></MemoryRouter>)
+
+    const resend = screen.getByRole('button', { name: /resend verification/i })
+    expect(resend).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Solve captcha' }))
+    fireEvent.click(resend)
+
+    expect(await screen.findByText(/link sent/i)).toBeInTheDocument()
+    expect(api.post).toHaveBeenCalledWith('/auth/resend-verification', { email: 'alice@university.edu', captchaToken: 'captcha-token' })
+  })
+
   it('shows why resending failed instead of claiming the link was sent', async () => {
-    vi.mocked(api.post).mockRejectedValue(new Error('Account is already verified'))
+    vi.mocked(api.post).mockRejectedValue(new Error('Human verification failed. Please try again.'))
     render(<MemoryRouter><VerifyEmailPage /></MemoryRouter>)
 
     fireEvent.change(screen.getByPlaceholderText('your.email@university.edu'), { target: { value: 'alice@university.edu' } })
     fireEvent.click(screen.getByRole('button', { name: /resend verification/i }))
 
-    expect(await screen.findByText('Account is already verified')).toBeInTheDocument()
+    expect(await screen.findByText('Human verification failed. Please try again.')).toBeInTheDocument()
     expect(screen.queryByText(/link sent/i)).not.toBeInTheDocument()
   })
 

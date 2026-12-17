@@ -3,12 +3,14 @@ import {
   register, login, logout, getMe, updateProfile, updateNotifPrefs, changePassword,
   getUserById, getAllUsers, setSuspended, deleteUser, uploadAvatar,
   verifyEmail, resendVerification, deleteAccount, exportMyData,
-  forgotPassword, resetPassword, acceptTerms,
+  forgotPassword, resetPassword, acceptTerms, resendVerificationByAdmin,
 } from '../controllers/authController'
 import { getPlatformStats } from '../controllers/adminController'
 import { protect, adminOnly, AuthenticatedRequest } from '../middleware/authMiddleware'
 import { avatarUpload } from '../middleware/uploadMiddleware'
-import { authIpLimiter, emailActionLimiter, loginLimiter, verificationLimiter } from '../middleware/rateLimiter'
+import {
+  authIpLimiter, emailActionLimiter, loginLimiter, verificationLimiter, passwordConfirmLimiter,
+} from '../middleware/rateLimiter'
 import { asyncHandler } from '../utils/asyncHandler'
 import { recalculateBadges, BADGE_META } from '../services/badgeService'
 import User from '../models/User'
@@ -34,13 +36,14 @@ router.post('/me/terms', protect, acceptTerms)
 router.put('/me/profile', protect, updateProfile)
 router.put('/me/notif-prefs', protect, updateNotifPrefs)
 router.post('/me/avatar', protect, avatarUpload.single('avatar'), uploadAvatar)
-router.put('/me/password', protect, changePassword)
-router.delete('/me', protect, deleteAccount)
+router.put('/me/password', protect, passwordConfirmLimiter, changePassword)
+router.delete('/me', protect, passwordConfirmLimiter, deleteAccount)
 router.get('/me/export', protect, exportMyData)
 router.get('/stats', protect, adminOnly, getPlatformStats)
 router.get('/users', protect, adminOnly, getAllUsers)
 router.get('/users/:id', protect, getUserById)
 router.patch('/users/:id/suspend', protect, adminOnly, setSuspended)
+router.post('/users/:id/resend-verification', protect, adminOnly, resendVerificationByAdmin)
 router.delete('/users/:id', protect, adminOnly, deleteUser)
 
 // ─── OAuth account linking ──────────────────────────────────────────────────

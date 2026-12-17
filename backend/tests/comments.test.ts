@@ -49,8 +49,22 @@ describe('POST /api/posts/:id/comments — notifications', () => {
     const replyNotices = await Notification.find({ userId: first.user.id })
     expect(replyNotices).toHaveLength(1)
     expect(replyNotices[0].contentKey).toBe('comment_reply')
-    // The post author hears about both comments on their post.
-    expect(await Notification.countDocuments({ userId: owner.user.id, type: 'new_comment' })).toBe(2)
+    // The post author hears about both comments, in one unread notice naming the latest commenter.
+    const ownerNotices = await Notification.find({ userId: owner.user.id, type: 'new_comment' })
+    expect(ownerNotices).toHaveLength(1)
+    expect(ownerNotices[0].isRead).toBe(false)
+  })
+
+  it('keeps a flood of comments to one unread notice, and starts a new one once it is read', async () => {
+    const { owner, post } = await publishedPost()
+    const visitor = await createUser()
+    for (let i = 0; i < 5; i++) expect((await comment(visitor.token, post.id, `Comment ${i}`)).status).toBe(201)
+    expect(await Notification.countDocuments({ userId: owner.user.id })).toBe(1)
+
+    await Notification.updateMany({ userId: owner.user.id }, { isRead: true })
+    await comment(visitor.token, post.id, 'One more after you looked')
+    expect(await Notification.countDocuments({ userId: owner.user.id })).toBe(2)
+    expect(await Notification.countDocuments({ userId: owner.user.id, isRead: false })).toBe(1)
   })
 
   it('sends the post author a single notice when a reply lands on their own comment', async () => {

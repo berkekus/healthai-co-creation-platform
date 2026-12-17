@@ -17,6 +17,7 @@ import { escapeRegex } from '../constants/domains'
 import { emailDomainAcceptsMail } from '../utils/emailDomain'
 import { withSharedEmailsOnly } from '../utils/meetingEmails'
 import { TERMS_VERSION } from '../constants/terms'
+import { takeFromDailyBudget } from '../models/DailyCounter'
 import logger from '../src/logger'
 const VERIFY_TOKEN_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
 
@@ -127,9 +128,7 @@ export async function registerUser(data: {
     // password and details stay untouched: nothing yet proves the caller owns
     // this inbox, so letting a second registration overwrite them would let a
     // stranger plant a password on someone else's pending account.
-    const rawToken = issueVerifyToken(existing)
-    await existing.save()
-    await sendVerificationEmail(existing.email, rawToken, existing.name)
+    await sendAnotherVerification(existing)
     return { email: existing.email, requiresVerification: true, pendingVerification: true }
   }
 
@@ -175,18 +174,52 @@ export async function verifyEmail(token: string, password: unknown) {
   return { user: sanitize(verified), token: signToken(verified) }
 }
 
-export async function resendVerification(email: string) {
-  const user = await User.findOne({ email: email.toLowerCase() })
-  if (!user) {
-    // Don't reveal whether email is registered — silently succeed
-    return
-  }
-  if (user.isVerified) throw makeError('Account is already verified', 400)
+// Repeated verification mails. The mail provider allows only so many mails a day for the
+// whole site, so a repeat is refused quietly once an account or the site has had its share.
+const VERIFY_RESEND_COOLDOWN_MS = 2 * 60 * 1000
+// Links live for 24 hours, so the links still alive are the ones sent in the last 24 hours.
+const MAX_VERIFY_MAILS_PER_ACCOUNT_PER_DAY = 3
+const DEFAULT_VERIFY_RESENDS_PER_DAY = 30
 
+function verifyResendsPerDay(): number {
+  const configured = Number(process.env.VERIFY_RESEND_DAILY_LIMIT)
+  return Number.isInteger(configured) && configured >= 0 ? configured : DEFAULT_VERIFY_RESENDS_PER_DAY
+}
+
+/** Sends a new link unless this account had one moments ago or has had its share today. */
+async function sendAnotherVerification(user: IUser, { byAdmin = false } = {}): Promise<boolean> {
+  if (!byAdmin) {
+    const now = Date.now()
+    const lastSentAt = user.verifyTokenExpires ? user.verifyTokenExpires.getTime() - VERIFY_TOKEN_TTL_MS : 0
+    if (now - lastSentAt < VERIFY_RESEND_COOLDOWN_MS) return false
+    const linksAlive = [...(user.previousVerifyTokens ?? []).map(t => t.expires), user.verifyTokenExpires]
+      .filter(expires => expires && expires.getTime() > now).length
+    if (linksAlive >= MAX_VERIFY_MAILS_PER_ACCOUNT_PER_DAY) return false
+    if (!await takeFromDailyBudget('verification-resend', verifyResendsPerDay())) {
+      logger.warn('Daily budget for repeated verification mails is used up')
+      return false
+    }
+  }
   const rawToken = issueVerifyToken(user)
   await user.save()
-
   await sendVerificationEmail(user.email, rawToken, user.name)
+  return true
+}
+
+export async function resendVerification(email: string) {
+  // Same outcome for an unknown, a verified and an unverified address: the caller must not
+  // be able to tell them apart.
+  const user = await User.findOne({ email: email.toLowerCase() })
+  if (!user || user.isVerified) return
+  await sendAnotherVerification(user)
+}
+
+/** An admin re-sending the link from the pending-verification list; not counted against the limits. */
+export async function resendVerificationForUser(userId: string) {
+  const user = mongoose.isValidObjectId(userId) ? await User.findById(userId) : null
+  if (!user) throw makeError('User not found', 404)
+  if (user.isVerified) throw makeError('Account is already verified', 400)
+  await sendAnotherVerification(user, { byAdmin: true })
 }
 
 export async function loginUser(email: string, password: string) {

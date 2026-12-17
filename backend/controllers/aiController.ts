@@ -46,7 +46,7 @@ export const translateText = asyncHandler<AuthenticatedRequest>(async (req, res)
   }
 
   const prompt = `Translate the following text to ${lang}. Return ONLY the translated text, no explanations, no quotes:\n\n${source}`
-  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.1)
+  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.1, req.userId)
   if (response.status === 429) throw makeError(RATE_LIMITED_MESSAGE, 429)
   if (!response.ok) throw makeError(`Gemini ${response.status}`, 502)
 
@@ -88,7 +88,7 @@ Rules:
 - If a field is already good, return it unchanged.
 - Do NOT include patient data or IP.`
 
-  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.3)
+  const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.3, req.userId)
 
   if (response.status === 429) throw makeError(RATE_LIMITED_MESSAGE, 429)
   if (!response.ok) {

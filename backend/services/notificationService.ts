@@ -29,14 +29,29 @@ export async function pushNotification(data: {
   contentKey?: string
   metadata?: Record<string, string>
   linkTo?: string
+  /**
+   * While the recipient has not read an earlier notice of this kind about the same page
+   * (`linkTo`), update that one instead of adding another. A burst of comments or chat
+   * messages then leaves one notice, not hundreds.
+   */
+  collapse?: boolean
 }) {
+  const { collapse, ...notice } = data
   // A saved-search alert was asked for by saving the search; deleting the search stops it.
-  const pref = data.contentKey === 'saved_search_match' ? null : SWITCH_FOR[data.type]
+  const pref = notice.contentKey === 'saved_search_match' ? null : SWITCH_FOR[notice.type]
   if (pref) {
-    const recipient = await User.findById(data.userId).select('notifPrefs').lean()
+    const recipient = await User.findById(notice.userId).select('notifPrefs').lean()
     if (recipient?.notifPrefs?.[pref] === false) return null
   }
-  return Notification.create({ ...data, isRead: false })
+  if (collapse && notice.linkTo) {
+    const earlier = await Notification.findOneAndUpdate(
+      { userId: notice.userId, type: notice.type, contentKey: notice.contentKey, linkTo: notice.linkTo, isRead: false },
+      { $set: { title: notice.title, body: notice.body, metadata: notice.metadata } },
+      { sort: { createdAt: -1 }, returnDocument: 'after' },
+    )
+    if (earlier) return earlier
+  }
+  return Notification.create({ ...notice, isRead: false })
 }
 
 export async function getNotificationsByUser(

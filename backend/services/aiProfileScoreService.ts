@@ -107,7 +107,7 @@ Rules:
 - If profile is 100% complete, return an empty suggestions array`
 
   try {
-    const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.1)
+    const response = await fetchGeminiContent(GEMINI_MODEL, apiKey, prompt, 0.1, userId)
 
     if (!response.ok) return localScore(user)
 
