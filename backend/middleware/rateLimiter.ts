@@ -71,8 +71,9 @@ export const emailActionLimiter = limiter({
 })
 
 /**
- * /api/ai/* — calls per member per hour. The Gemini quota is shared by everyone,
- * so one person clicking through every page cannot spend it for the rest.
+ * /api/ai/* — requests per member per hour, cached answers included; only a flood guard.
+ * What protects the Gemini quota shared by everyone is the smaller daily allowance of
+ * real Gemini calls per member, in utils/geminiClient.ts.
  */
 export const aiLimiter = limiter({ windowMs: HOUR, limit: 100, keyGenerator: userKey })
 
@@ -88,3 +89,25 @@ export const meetingRequestLimiter = limiter({ windowMs: HOUR, limit: 20, keyGen
 
 /** POST /api/notifications (admins) — notifications per admin per minute. */
 export const notificationCreateLimiter = limiter({ windowMs: MINUTE, limit: 60, keyGenerator: userKey })
+
+/**
+ * PUT /api/auth/me/password and DELETE /api/auth/me — each one runs bcrypt, which shares a
+ * small worker queue with every sign-in. Counted per member and whether or not the password
+ * was right, so one account cannot keep the queue full and slow everyone's sign-in down.
+ */
+export const passwordConfirmLimiter = limiter({ windowMs: 15 * MINUTE, limit: 5, keyGenerator: userKey })
+
+/**
+ * POST /api/posts/:id/comments — a short burst limit stops a script, the hourly one stops
+ * a slow flood. A person writing by hand stays far below both.
+ */
+export const commentLimiter = [
+  limiter({ windowMs: MINUTE, limit: 5, keyGenerator: userKey }),
+  limiter({ windowMs: HOUR, limit: 60, keyGenerator: userKey }),
+]
+
+/** POST /api/conversations/:id/messages — chat is quicker than comments, so the limits are higher. */
+export const messageLimiter = [
+  limiter({ windowMs: MINUTE, limit: 20, keyGenerator: userKey }),
+  limiter({ windowMs: HOUR, limit: 300, keyGenerator: userKey }),
+]

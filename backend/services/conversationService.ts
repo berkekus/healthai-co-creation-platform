@@ -138,7 +138,8 @@ export async function sendMessage(conversationId: string, senderId: string, send
       message,
     })
 
-    pushNotification({
+    // Awaited, so the next message finds this notice and updates it instead of adding one.
+    await pushNotification({
       userId: otherId,
       type: 'new_message',
       contentKey: 'new_message',
@@ -146,6 +147,8 @@ export async function sendMessage(conversationId: string, senderId: string, send
       title: `${senderName} yeni bir mesaj gönderdi`,
       body: trimmed.length > 60 ? trimmed.slice(0, 60) + '…' : trimmed,
       linkTo: `/messages/${conversationId}`,
+      // One unread notice per conversation, showing the latest message.
+      collapse: true,
     }).catch(() => {})
   }
 

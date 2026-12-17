@@ -41,6 +41,8 @@ describe('POST /api/auth/register', () => {
     const first = await api.post('/api/auth/register').send(registration)
     expect(first.status).toBe(201)
     const before = await User.findOne({ email: email.toLowerCase() }).select('verifyToken name')
+    // A link sent moments ago is not sent again; pretend the first one went out 5 minutes ago.
+    await User.updateOne({ email: email.toLowerCase() }, { verifyTokenExpires: new Date(Date.now() + 86400_000 - 5 * 60_000) })
 
     const again = await api.post('/api/auth/register').send({
       ...registration,
@@ -303,7 +305,8 @@ describe('POST /api/auth/verify-email', () => {
     const rawToken = crypto.randomBytes(32).toString('hex')
     await User.findOneAndUpdate(
       { email: email.toLowerCase() },
-      { verifyToken: crypto.createHash('sha256').update(rawToken).digest('hex'), verifyTokenExpires: new Date(Date.now() + 86400_000) }
+      // Sent 5 minutes ago, so a re-send is not held back as too soon.
+      { verifyToken: crypto.createHash('sha256').update(rawToken).digest('hex'), verifyTokenExpires: new Date(Date.now() + 86400_000 - 5 * 60_000) }
     )
     return { email, rawToken }
   }
@@ -320,7 +323,9 @@ describe('POST /api/auth/verify-email', () => {
 
   it('keeps an earlier link working after a new one is sent', async () => {
     const { email, rawToken } = await registerWithKnownToken()
+    const before = await User.findOne({ email: email.toLowerCase() }).select('verifyToken')
     expect((await api.post('/api/auth/resend-verification').send({ email })).status).toBe(200)
+    expect((await User.findOne({ email: email.toLowerCase() }).select('verifyToken'))?.verifyToken).not.toBe(before?.verifyToken)
 
     const res = await api.post('/api/auth/verify-email').send({ token: rawToken, password: 'password123' })
     expect(res.status).toBe(200)

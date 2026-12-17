@@ -42,9 +42,11 @@ Canlı yapı:
 | `RESEND_API_KEY` | Resend API anahtarı |
 | `EMAIL_QUEUE_KEY` | Resend kullanılıyorsa zorunlu. Dağıtımdan önce bir kez `openssl rand -hex 32` ile üretin. 64 onaltılık karakteri yalnızca backend ortamına ve parola yöneticisine kaydedin. |
 | `RESEND_REQUESTS_PER_SECOND` | İsteğe bağlı, varsayılan 8. Takım limitine göre 1–10 arasında tam sayı seçin. |
+| `VERIFY_RESEND_DAILY_LIMIT` | İsteğe bağlı, varsayılan 30. Sitenin günde gönderebileceği tekrar doğrulama maili sayısı; günlük mail kotasının kalanını korur. |
 | `SMTP_FROM` | `"HEALTH AI" <noreply@healthcocreate.com>` — Resend'de **doğrulanmış domain** olmalı, yoksa hiçbir mail gitmez |
 | `GEMINI_API_KEY` | Google AI Studio anahtarı |
 | `GEMINI_MODEL` | AI Studio'da çalıştığı doğrulanmış güncel model (bkz. `backend/.env.example`) |
+| `AI_CALLS_PER_USER_PER_DAY` | İsteğe bağlı, varsayılan 25. Bir üyenin günde yapabileceği gerçek Gemini çağrısı (önbellekten gelen yanıtlar sayılmaz). |
 | `RATE_LIMIT_ENABLED` | Üretimde limitler her zaman açık |
 | `BCRYPT_CONCURRENCY` | Varsayılan 1. Çok çekirdekli ortamda 2 değerini önce provada ölçün |
 

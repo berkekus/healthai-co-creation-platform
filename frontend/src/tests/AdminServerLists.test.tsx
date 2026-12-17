@@ -39,7 +39,7 @@ describe('admin lists use the server', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Verification Queue' })[0])
     fireEvent.click(await screen.findByRole('button', { name: /Resend verification/ }))
     expect(await screen.findByRole('button', { name: /Link sent/ })).toBeDisabled()
-    expect(api.post).toHaveBeenCalledWith('/auth/resend-verification', { email: user.email })
+    expect(api.post).toHaveBeenCalledWith(`/auth/users/${user.id}/resend-verification`)
     expect(screen.getByText(user.email)).toBeVisible()
   })
 

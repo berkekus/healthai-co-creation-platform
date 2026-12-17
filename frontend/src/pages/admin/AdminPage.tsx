@@ -317,7 +317,8 @@ function VerificationQueueTab() {
   const resend = async (user: User) => {
     setDelivery(prev => ({ ...prev, [user.id]: 'sending' }))
     try {
-      await api.post('/auth/resend-verification', { email: user.email })
+      // The admin route: the public one asks for a captcha and limits re-sends per address.
+      await api.post(`/auth/users/${user.id}/resend-verification`)
       setDelivery(prev => ({ ...prev, [user.id]: 'sent' }))
     } catch {
       setDelivery(prev => ({ ...prev, [user.id]: 'error' }))

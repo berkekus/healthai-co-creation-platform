@@ -36,7 +36,7 @@ interface AuthState {
   register: (data: RegisterData) => Promise<{ requiresVerification: boolean }>
   verifyEmail: (token: string, password: string) => Promise<void>
   /** Resolves true when the link was sent; on failure the reason is left in `error`. */
-  resendVerification: (email: string) => Promise<boolean>
+  resendVerification: (email: string, captchaToken?: string) => Promise<boolean>
   updateProfile: (data: ProfileUpdate) => Promise<void>
   updateNotifPrefs: (prefs: Partial<NotifPrefs>) => Promise<void>
   uploadAvatar: (photo: Blob) => Promise<void>
@@ -155,10 +155,10 @@ export const useAuthStore = create<AuthState>()((set) => ({
     }
   },
 
-  resendVerification: async (email: string) => {
+  resendVerification: async (email: string, captchaToken?: string) => {
     set({ isLoading: true, error: null })
     try {
-      await api.post('/auth/resend-verification', { email })
+      await api.post('/auth/resend-verification', captchaToken ? { email, captchaToken } : { email })
       set({ isLoading: false })
       return true
     } catch (err) {

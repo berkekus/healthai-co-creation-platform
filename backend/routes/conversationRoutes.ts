@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { protect } from '../middleware/authMiddleware'
+import { messageLimiter } from '../middleware/rateLimiter'
 import {
   listConversations,
   getConversation,
@@ -20,7 +21,7 @@ router.get('/unread',                    unreadCount)
 router.get('/by-meeting/:meetingId',     getByMeeting)
 router.get('/:id',                       getConversation)
 router.get('/:id/messages',             listMessages)
-router.post('/:id/messages',            postMessage)
+router.post('/:id/messages',            messageLimiter, postMessage)
 router.put('/:id/read',                 markRead)
 router.delete('/:id',                   deleteConversation)
 

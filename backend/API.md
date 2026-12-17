@@ -37,6 +37,9 @@ Rate limits (`429` when exceeded). They are on in production and off elsewhere; 
 | `register`, `login`, `verify-email`, `forgot-password`, `resend-verification`, `reset-password` | 3000 requests / 15 min per IP, shared |
 | `login` | 10 failed attempts / 15 min per email and IP |
 | `register`, `forgot-password`, `resend-verification` | 5 mails / hour per email address |
+| `PUT /me/password`, `DELETE /me` | 5 requests / 15 min per account, right or wrong password |
+
+`register`, `forgot-password` and `resend-verification` need a Turnstile `captchaToken` in production. Repeated verification links are also held back quietly: none within 2 minutes of the last one, at most 3 links per account a day, and at most `VERIFY_RESEND_DAILY_LIMIT` (default 30) repeated links a day for the whole site, so they cannot use up the daily mail allowance. `resend-verification` answers `200` with the same message for unknown, verified and pending addresses.
 
 Password checks run one at a time by default. During a burst of sign-ins, a request that waits more than 30 s for its turn gets `503` and can be retried.
 
@@ -95,7 +98,7 @@ Send the link token and the original registration password together.
 { "token": "<email link token>", "password": "<registration password>" }
 ```
 
-A successful request returns `data.user` and `data.token`. Invalid links return 400, previously verified accounts return 409 and a missing or incorrect password returns 422. After 10 failed attempts per link in 15 minutes, the endpoint returns 429. The password reset flow can recover a pending account. Administrators can request another email via `/api/auth/resend-verification`.
+A successful request returns `data.user` and `data.token`. Invalid links return 400, previously verified accounts return 409 and a missing or incorrect password returns 422. After 10 failed attempts per link in 15 minutes, the endpoint returns 429. The password reset flow can recover a pending account. Administrators can request another email via `POST /api/auth/users/:id/resend-verification`.
 
 ---
 
@@ -182,7 +185,7 @@ Which account providers this server can link, so clients only offer working butt
 
 **Response 200** — `{ "success": true, "message": "Password updated" }`
 
-**Errors** — `400` missing fields / new password < 8 chars / wrong old password
+**Errors** — `400` missing fields / new password < 8 chars / wrong old password · `429` more than 5 attempts in 15 minutes
 
 ---
 
@@ -197,7 +200,7 @@ Permanently delete the authenticated account after confirming the current passwo
 
 **Response 200** — `{ "success": true, "message": "Account permanently deleted" }`
 
-**Errors** — `400` missing or incorrect password · `401` invalid or expired authentication token
+**Errors** — `400` missing or incorrect password · `401` invalid or expired authentication token · `429` more than 5 attempts in 15 minutes
 
 ---
 
@@ -248,6 +251,14 @@ Get a single user by ID (any authenticated user).
 ```
 
 **Response 200** — `{ "success": true, "data": { ...user } }`
+
+### POST `/api/auth/users/:id/resend-verification` 🔒 Admin
+
+Send a pending account a new verification link. Not subject to the per-account and daily limits of the public endpoint.
+
+**Response 200** — `{ "success": true, "message": "A new verification link was sent." }`
+
+**Errors** — `400` account already verified · `404` no such user
 
 ---
 
@@ -509,6 +520,10 @@ The conversation of a meeting. For an accepted, scheduled or held meeting withou
 
 **Errors** — `403` not a participant · `404` no such meeting, or the request has not been accepted
 
+### POST `/api/conversations/:id/messages` 🔒
+
+**Body** — `{ "content": "Hello" }`. At most 20 messages a minute and 300 an hour per member (`429` beyond). The other participant keeps one unread `new_message` notice per conversation, showing the latest message.
+
 ---
 
 ## Comments — `/api/posts/:id/comments`
@@ -525,9 +540,9 @@ Twenty comments per page, oldest first: `?page=2`. Each comment has an `id`; rep
 
 **Body** — `{ "content": "Is this open to engineers in Portugal?", "parentId": null }`
 
-Notifies the post author (`new_comment`) and, for a reply, the author of the parent comment (`comment_reply`); nobody is notified about their own comment.
+Notifies the post author (`new_comment`) and, for a reply, the author of the parent comment (`comment_reply`); nobody is notified about their own comment. While such a notice is unread, later comments on the same post update it instead of adding another.
 
-**Errors** — `400` empty/too long content or unknown parent · `404` post not found
+**Errors** — `400` empty/too long content or unknown parent · `404` post not found · `429` more than 5 comments a minute or 60 an hour
 
 ---
 

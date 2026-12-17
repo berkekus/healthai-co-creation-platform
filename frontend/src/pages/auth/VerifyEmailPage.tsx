@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
+import { TURNSTILE_SITE_KEY, captchaConfigured, captchaBlocks } from '../../lib/turnstile'
 import { ROUTES } from '../../constants/routes'
 import { useAuthStore } from '../../store/authStore'
 
@@ -19,6 +21,8 @@ export default function VerifyEmailPage() {
   const [resendSent, setResendSent] = useState(false)
   const [resendError, setResendError] = useState<string | null>(null)
   const [resending, setResending] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const captchaRef = useRef<TurnstileInstance>(null)
 
   const confirm = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -47,8 +51,11 @@ export default function VerifyEmailPage() {
     e.preventDefault()
     if (!resendEmail.trim()) return
     setResending(true); setResendSent(false); setResendError(null)
-    const sent = await resendVerification(resendEmail.trim())
+    const sent = await resendVerification(resendEmail.trim(), captchaToken ?? undefined)
     setResending(false)
+    // A Turnstile token works once; get a fresh one for another try.
+    captchaRef.current?.reset()
+    setCaptchaToken(null)
     if (sent) setResendSent(true)
     else setResendError(useAuthStore.getState().error ?? t('authPage.verify.resendFailed'))
   }
@@ -135,7 +142,8 @@ export default function VerifyEmailPage() {
             {t('authPage.verify.failTitle')}
           </h1>
           <p className="text-base text-ink-muted mb-8">{errorMsg ?? t('authPage.verify.failDesc')}</p>
-          <ResendForm email={resendEmail} onChange={setResendEmail} onSubmit={handleResend} loading={resending} sent={resendSent} error={resendError} />
+          <ResendForm email={resendEmail} onChange={setResendEmail} onSubmit={handleResend} loading={resending} sent={resendSent} error={resendError}
+            captchaRef={captchaRef} captchaToken={captchaToken} onCaptcha={setCaptchaToken} />
           <Link to={ROUTES.LOGIN} className="inline-flex items-center gap-1.5 text-hai-teal-dark font-bold text-sm hover:text-hai-plum transition-colors mt-6">
             {t('authPage.verify.alreadyVerified')}
           </Link>
@@ -212,6 +220,9 @@ export default function VerifyEmailPage() {
             sent={resendSent}
             error={resendError}
             locked={Boolean(pendingVerificationEmail)}
+            captchaRef={captchaRef}
+            captchaToken={captchaToken}
+            onCaptcha={setCaptchaToken}
           />
 
           <Link
@@ -250,10 +261,13 @@ function StepBadge() {
   )
 }
 
-function ResendForm({ email, onChange, onSubmit, loading, sent, error, locked = false }: {
+function ResendForm({ email, onChange, onSubmit, loading, sent, error, locked = false, captchaRef, captchaToken, onCaptcha }: {
   email: string; onChange: (v: string) => void; onSubmit: (e: React.FormEvent) => void; loading: boolean; sent: boolean; error: string | null
   /** Send to the address just registered instead of asking for one. */
   locked?: boolean
+  captchaRef: React.RefObject<TurnstileInstance>
+  captchaToken: string | null
+  onCaptcha: (token: string | null) => void
 }) {
   const { t } = useTranslation()
   return (
@@ -264,8 +278,20 @@ function ResendForm({ email, onChange, onSubmit, loading, sent, error, locked = 
       ) : (
         <input type="email" value={email} onChange={e => onChange(e.target.value)} placeholder={t('authPage.verify.emailPlaceholder')} required className="w-full bg-hai-offwhite border border-line rounded-xl px-4 py-3 text-sm font-mono text-hai-plum outline-none focus:border-hai-focus focus:bg-white focus:ring-2 focus:ring-hai-teal/20 transition-all mb-3" />
       )}
+      {captchaConfigured && (
+        <div className="mb-3">
+          <Turnstile
+            ref={captchaRef}
+            siteKey={TURNSTILE_SITE_KEY as string}
+            onSuccess={onCaptcha}
+            onExpire={() => onCaptcha(null)}
+            onError={() => onCaptcha(null)}
+            options={{ theme: 'light', size: 'normal' }}
+          />
+        </div>
+      )}
       <div className="flex items-center gap-3 flex-wrap">
-        <button type="submit" disabled={loading || !email.trim()} className="inline-flex items-center gap-2.5 bg-hai-plum text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+        <button type="submit" disabled={loading || !email.trim() || captchaBlocks(captchaToken)} className="inline-flex items-center gap-2.5 bg-hai-plum text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M7 1l6 6-6 6" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           {loading ? t('common.loading') : t('authPage.verify.resend')}
         </button>

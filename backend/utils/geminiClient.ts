@@ -1,4 +1,5 @@
 import logger from '../src/logger'
+import { makeError } from './AppError'
 
 const RETRYABLE_STATUSES = new Set([503, 504])
 const MAX_ATTEMPTS = 3
@@ -44,6 +45,35 @@ export function quotaPauseMs(body: string): number {
 /** For tests: lift a pause right away. */
 export function resetGeminiPause(): void {
   pausedUntil = 0
+  callsToday.clear()
+}
+
+/**
+ * Gemini's free quota is shared by the whole site, so each member may send only so many
+ * requests to it a day. Answers served from a cache never get here and cost nothing.
+ * The API runs as one instance, so a count in memory is enough; a restart only forgives
+ * the rest of that day.
+ */
+const DEFAULT_CALLS_PER_MEMBER_PER_DAY = 25
+export const DAILY_ALLOWANCE_MESSAGE =
+  'You have used your AI allowance for today. It renews at midnight (UTC).'
+const callsToday = new Map<string, number>()
+let countedDay = ''
+
+function callsPerMemberPerDay(): number {
+  const configured = Number(process.env.AI_CALLS_PER_USER_PER_DAY)
+  return Number.isInteger(configured) && configured > 0 ? configured : DEFAULT_CALLS_PER_MEMBER_PER_DAY
+}
+
+function spendMemberAllowance(userId: string): void {
+  const today = new Date().toISOString().slice(0, 10)
+  if (today !== countedDay) {
+    callsToday.clear()
+    countedDay = today
+  }
+  const used = callsToday.get(userId) ?? 0
+  if (used >= callsPerMemberPerDay()) throw makeError(DAILY_ALLOWANCE_MESSAGE, 429)
+  callsToday.set(userId, used + 1)
 }
 
 /**
@@ -54,15 +84,18 @@ export function resetGeminiPause(): void {
  * is capped at ATTEMPT_TIMEOUT_MS and aborted if it doesn't respond in time.
  * A 429 pauses every call for a while (see quotaPauseMs); while paused, the
  * answer is a 429 straight away. Returns the raw Response so callers keep
- * their existing status-code handling.
+ * their existing status-code handling. Throws a 429 error once `userId` has
+ * used up today's allowance (see spendMemberAllowance).
  */
 export async function fetchGeminiContent(
   model: string,
   apiKey: string,
   prompt: string,
   temperature: number,
+  userId: string,
 ): Promise<Response> {
   if (Date.now() < pausedUntil) return pausedResponse()
+  spendMemberAllowance(userId)
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
   const body = JSON.stringify({
